@@ -16,6 +16,7 @@ const approvedExamples = [
   ['floor', 'spc', 500, 'sqft', 'promo', 5450, 5450, 'fixed'],
   ['floor', 'spc', 500, 'sqft', 'regular', 5950, 5950, 'fixed'],
   ['floor', 'epoxy-antislip', 100, 'sqft', undefined, 1800, 2500, 'range'],
+  ['partition', 'gypsum-moisture', 100, 'sqft', undefined, 2400, 3200, 'range'],
   ['ceiling', 'pvc-standard', 400, 'sqft', undefined, 3960, 3960, 'fixed'],
   ['ceiling', 'l-box', 100, 'kaki panjang', undefined, 1800, 2800, 'range'],
   ['aircond', 'regular-service', 3, 'unit', undefined, 240, 360, 'range'],
@@ -30,8 +31,8 @@ for (const [group, variant, quantity, unit, rate, low, high, kind] of approvedEx
   });
 }
 
-test('all five catalogs expose their approved variants and stable identifiers', () => {
-  assert.deepEqual(Object.values(catalog).map(({ variants }) => variants.length), [5, 4, 5, 12, 5]);
+test('all six catalogs expose their approved variants and stable identifiers', () => {
+  assert.deepEqual(Object.values(catalog).map(({ variants }) => variants.length), [5, 4, 5, 4, 8, 5]);
   for (const [group, service] of Object.entries(catalog)) {
     assert.equal(new Set(service.variants.map(({ id }) => id)).size, service.variants.length);
     for (const variant of service.variants) {
@@ -43,7 +44,13 @@ test('all five catalogs expose their approved variants and stable identifiers', 
   }
 });
 
-test('SPC enforces minimum area in either area unit and defaults to the ordinary poster rate', () => {
+test('partition and ceiling reject the other service’s variants', () => {
+  assert.equal(calculate({ group: 'ceiling', variant: 'gypsum-standard', quantity: 100 }).code, 'variant');
+  assert.equal(calculate({ group: 'partition', variant: 'pvc-standard', quantity: 100 }).code, 'variant');
+  assert.equal(calculate({ group: 'partition', variant: 'l-box', quantity: 100 }).code, 'variant');
+});
+
+test('SPC enforces minimum area in either area unit and defaults to the ordinary rate', () => {
   const input = { group: 'floor', variant: 'spc' };
   const below = calculate({ ...input, quantity: 299, unit: 'sqft' });
   const belowMetric = calculate({ ...input, quantity: 27.8, unit: 'm2' });
@@ -66,7 +73,7 @@ test('indicative minimums clamp each endpoint and retain the from label at a col
   const epoxy = calculate({ group: 'floor', variant: 'epoxy-basic', quantity: 20 });
   const halfClamped = calculate({ group: 'floor', variant: 'epoxy-basic', quantity: 40 });
   const plaster = calculate({ group: 'ceiling', variant: 'plaster-flat', quantity: 10 });
-  const partition = calculate({ group: 'ceiling', variant: 'gypsum-standard', quantity: 10 });
+  const partition = calculate({ group: 'partition', variant: 'gypsum-standard', quantity: 10 });
   const linear = calculate({ group: 'ceiling', variant: 'l-box', quantity: 10 });
   const pvc = calculate({ group: 'ceiling', variant: 'pvc-standard', quantity: 10 });
   const aircond = calculate({ group: 'aircond', variant: 'regular-service', quantity: 1 });
@@ -114,7 +121,8 @@ test('a WhatsApp enquiry preserves chosen figures, scope, location and qualifica
   assert.match(summary, /500 kps × RM10\.90\/kps/);
   assert.match(summary, /RM5,450\.00/);
   assert.match(summary, /Minimum tempahan: 300 kps/);
-  assert.match(summary, /rujukan poster dan tertakluk kepada pengesahan/);
+  assert.match(summary, /Kadar promosi tertakluk kepada pengesahan/);
+  assert.doesNotMatch(summary, /poster/i);
   assert.match(summary, /Sebut harga akhir selepas penilaian/);
   assert.equal(estimateSummary(calculate({})), '');
 });

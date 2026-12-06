@@ -15,3 +15,12 @@ The first pass found that the mobile menu retained its open state after switchin
 The final visual spot checks confirmed the civil range on one line and the coverage locator icon at 1024 px, plus the homepage inset and wide layout at 875, 1920 and 2560 px. [Civil and coverage captures](../qa/final-spot/routes/capture.json) · [Homepage captures](../qa/final-spot/home/capture.json)
 
 Run `npm run build` and `npm run test:browser` to reproduce the Node preview checks. To check a running local Wrangler preview, set `PLAYWRIGHT_BASE_URL` to its URL before running the same browser command.
+
+## Revised 20-page site
+
+All 20 unit tests passed. The 17 Playwright cases passed against the revised Node preview and against the Cloudflare Workers local runtime with the final stylesheet. The browser runs used headless Edge and included 20-route traversal, content image uniqueness within each page, public copy, canonical and structured data, valid anchors, clean URL handling, mobile layout, and browser error checks. Both retired service URLs redirect with HTTP 301 to their active destinations. The revised error page returns an actual HTTP 404.
+
+- Partition and Siling expose separate calculators and send the corresponding service in quotation drafts. The six calculators preserve the approved rates, measurement units and minimums.
+- The floor tabs and calculator selectors stay synchronized. Browser checks loaded all four SPC tones and all four epoxy finishes and confirmed the image loading state before completion.
+- The services menu exposes all thirteen destinations with hover, touch and keyboard navigation. The service flip cards reveal reachable links with keyboard and touch without navigating on a flip.
+- The two live Google Maps embeds on the contact page loaded from Google, with each query redirecting to a 200 embed document. The WhatsApp handoff remained intercepted during form testing.

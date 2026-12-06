@@ -1,0 +1,154 @@
+[
+  {
+    "name": "floor-spc-natural",
+    "width": 1536,
+    "height": 1024,
+    "pngBytes": 3306967,
+    "webpBytes": 2006828,
+    "compression": "lossless"
+  },
+  {
+    "name": "floor-spc-light",
+    "width": 1536,
+    "height": 1024,
+    "pngBytes": 2834371,
+    "webpBytes": 1770980,
+    "compression": "lossless"
+  },
+  {
+    "name": "floor-spc-grey",
+    "width": 1536,
+    "height": 1024,
+    "pngBytes": 2977692,
+    "webpBytes": 1764210,
+    "compression": "lossless"
+  },
+  {
+    "name": "floor-spc-dark",
+    "width": 1536,
+    "height": 1024,
+    "pngBytes": 2982839,
+    "webpBytes": 1859530,
+    "compression": "lossless"
+  },
+  {
+    "name": "floor-epoxy-basic",
+    "width": 1536,
+    "height": 1024,
+    "pngBytes": 2329504,
+    "webpBytes": 1540954,
+    "compression": "lossless"
+  },
+  {
+    "name": "floor-epoxy-antislip",
+    "width": 1536,
+    "height": 1024,
+    "pngBytes": 2953548,
+    "webpBytes": 1883476,
+    "compression": "lossless"
+  },
+  {
+    "name": "floor-epoxy-uv",
+    "width": 1536,
+    "height": 1024,
+    "pngBytes": 2389395,
+    "webpBytes": 1605680,
+    "compression": "lossless"
+  },
+  {
+    "name": "floor-epoxy-flake",
+    "width": 1536,
+    "height": 1024,
+    "pngBytes": 3760646,
+    "webpBytes": 2398424,
+    "compression": "lossless"
+  },
+  {
+    "name": "hero-aircond-v2",
+    "width": 1536,
+    "height": 1024,
+    "pngBytes": 2327475,
+    "webpBytes": 1506844,
+    "compression": "lossless"
+  },
+  {
+    "name": "hero-plumbing",
+    "width": 1536,
+    "height": 1024,
+    "pngBytes": 2686154,
+    "webpBytes": 1889834,
+    "compression": "lossless"
+  },
+  {
+    "name": "hero-cabinets",
+    "width": 1536,
+    "height": 1024,
+    "pngBytes": 2752452,
+    "webpBytes": 1973564,
+    "compression": "lossless"
+  },
+  {
+    "name": "hero-tinted",
+    "width": 1536,
+    "height": 1024,
+    "pngBytes": 3151869,
+    "webpBytes": 2173640,
+    "compression": "lossless"
+  },
+  {
+    "name": "concrete-sharp",
+    "width": 1536,
+    "height": 1024,
+    "pngBytes": 3200721,
+    "webpBytes": 2155910,
+    "compression": "lossless"
+  },
+  {
+    "name": "premix-sharp",
+    "width": 1536,
+    "height": 1024,
+    "pngBytes": 3857450,
+    "webpBytes": 2597562,
+    "compression": "lossless"
+  },
+  {
+    "name": "crusher-sharp",
+    "width": 1536,
+    "height": 1024,
+    "pngBytes": 4358127,
+    "webpBytes": 2804158,
+    "compression": "lossless"
+  },
+  {
+    "name": "hero-ceiling-v2",
+    "width": 1536,
+    "height": 1024,
+    "pngBytes": 2601825,
+    "webpBytes": 1752654,
+    "compression": "lossless"
+  },
+  {
+    "name": "hero-floor-overview",
+    "width": 1536,
+    "height": 1024,
+    "pngBytes": 3121631,
+    "webpBytes": 2067554,
+    "compression": "lossless"
+  },
+  {
+    "name": "hotel-suite",
+    "width": 1536,
+    "height": 1024,
+    "pngBytes": 2763252,
+    "webpBytes": 1885966,
+    "compression": "lossless"
+  },
+  {
+    "name": "plumbing-tank",
+    "width": 1536,
+    "height": 1024,
+    "pngBytes": 3039930,
+    "webpBytes": 2069010,
+    "compression": "lossless"
+  }
+]

@@ -1,8 +1,8 @@
 import { expect, test } from '@playwright/test';
-import { routes } from '../src/data.mjs';
+import { business, gallery, routes } from '../src/data.mjs';
 
-const origin = new URL(process.env.SITE_URL || 'https://terajukinabalu.techstudio.site').origin;
-const serviceRoutes = new Set(['build', 'interior', 'renovation', 'civil', 'hotel', 'floor', 'ceiling', 'aircond']);
+const origin = new URL(business.site).origin;
+const serviceRoutes = new Set(routes.filter(({ path }) => path.startsWith('/servis/')).map(({ id }) => id));
 
 function calculator(page) {
   const form = page.locator('[data-calculator]');
@@ -38,7 +38,7 @@ async function expectPublishablePage(page, route) {
   if (serviceRoutes.has(route.id)) expect(graph.some((entry) => entry['@type'] === 'Service')).toBe(true);
 }
 
-test('all 17 pages have crawlable links, valid anchors, distinct metadata, and load without client errors', async ({ page, request, baseURL }) => {
+test('all 20 pages have crawlable links, distinct images, clean copy, and load without client errors', async ({ page, request, baseURL }) => {
   const errors = [];
   const missingAssets = [];
   const titles = new Set();
@@ -52,11 +52,16 @@ test('all 17 pages have crawlable links, valid anchors, distinct metadata, and l
   });
 
   const knownRoutes = new Set(routes.map((route) => route.path));
+  expect(knownRoutes.size).toBe(20);
   for (const route of routes) {
     await expectPublishablePage(page, route);
     titles.add(await page.title());
     descriptions.add(route.description);
     ids.set(route.path, await page.locator('[id]').evaluateAll((elements) => elements.map((element) => element.id)));
+    expect(await page.content(), route.path).not.toMatch(/\bposter\b|visual\s+konsep/i);
+    const photos = await page.locator('main img:not(.icon)').evaluateAll((images) => images.map((image) => image.getAttribute('src')).filter(Boolean));
+    const duplicates = photos.filter((photo, index) => photos.indexOf(photo) !== index);
+    expect(duplicates, `${route.path} repeats a content image`).toEqual([]);
     for (const href of await page.locator('a[href]').evaluateAll((anchors) => anchors.map((anchor) => anchor.href))) {
       const url = new URL(href);
       if (url.origin === new URL(baseURL).origin) links.push({ source: route.path, url });
@@ -84,17 +89,23 @@ test('clean URLs redirect consistently and an unknown route serves an actual noi
     expect(supported).toContain(redirect.status());
     expect(redirect.headers().location).toBe('/servis?rujukan=qa');
   }
+  for (const [oldPath, newPath] of [['/servis/sokongan', '/servis'], ['/servis/partition-siling', '/servis/siling']]) {
+    const redirect = await request.get(`${oldPath}?rujukan=qa`, { maxRedirects: 0 });
+    expect([301, 308]).toContain(redirect.status());
+    expect(redirect.headers().location).toBe(`${newPath}?rujukan=qa`);
+  }
   const response = await page.goto('/halaman-ujian-yang-tiada');
   expect(response.status()).toBe(404);
   expect(response.headers()['content-security-policy']).toContain("script-src 'self'");
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Halaman tidak ditemui.');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Halaman Tidak Ditemui.');
   await expect(page.locator('meta[name=robots]')).toHaveAttribute('content', 'noindex');
   const robots = await (await request.get('/robots.txt')).text();
   const sitemap = await (await request.get('/sitemap.xml')).text();
   expect(robots).toContain(`Sitemap: ${origin}/sitemap.xml`);
-  expect(sitemap.match(/<loc>/g)).toHaveLength(16);
+  expect(sitemap.match(/<loc>/g)).toHaveLength(19);
   expect(sitemap).not.toContain('/privasi');
-  expect(sitemap).toContain(`${origin}/servis/partition-siling`);
+  expect(sitemap).toContain(`${origin}/servis/partition`);
+  expect(sitemap).toContain(`${origin}/servis/siling`);
 });
 
 test('keyboard users can skip the header, open and close mobile navigation, and toggle an FAQ', async ({ page }) => {
@@ -185,6 +196,7 @@ test('flooring uses an SPC threshold and independent tone/rate choices, then swi
   await expect(calc.error).toBeHidden();
   await page.locator('[data-floor-tab="epoxy"]').click();
   await expect(calc.field('tone')).toBeHidden();
+  await expect(calc.field('variant').locator('option')).toHaveCount(4);
   await calc.field('unit').selectOption('sqft');
   await calc.field('quantity').fill('20');
   await expect(calc.result).toHaveText('Dari RM650.00');
@@ -192,14 +204,26 @@ test('flooring uses an SPC threshold and independent tone/rate choices, then swi
   await expect(calc.result).toHaveText('RM650.00 – RM880.00');
 });
 
-test('ceiling switches to linear units for L-Box and leaves PVC exempt from the indicative minimum', async ({ page }) => {
-  await page.goto('/servis/partition-siling');
+test('partition has its own four materials and indicative minimum', async ({ page }) => {
+  await page.goto('/servis/partition');
   const calc = calculator(page);
+  await expect(calc.field('variant').locator('option')).toHaveCount(4);
+  await calc.field('variant').selectOption('gypsum-moisture');
+  await calc.field('quantity').fill('100');
+  await expect(calc.result).toHaveText('RM2,400.00 – RM3,200.00');
+  await calc.field('quantity').fill('10');
+  await expect(calc.result).toHaveText('Dari RM650.00');
+  expect(new URL(await calc.contact.getAttribute('href')).searchParams.get('text')).toContain('Servis: Partition');
+});
+
+test('ceiling switches to linear units for L-Box and leaves PVC exempt from the indicative minimum', async ({ page }) => {
+  await page.goto('/servis/siling');
+  const calc = calculator(page);
+  await expect(calc.field('category').locator('option')).toHaveCount(2);
   await calc.field('quantity').fill('10');
   await expect(calc.result).toHaveText('RM99.00');
-  await calc.field('category').selectOption('partition');
-  await expect(calc.result).toHaveText('Dari RM650.00');
   await calc.field('category').selectOption('plaster');
+  await expect(calc.result).toHaveText('Dari RM650.00');
   await calc.field('variant').selectOption('l-box');
   await expect(calc.field('unit')).toHaveValue('ft');
   await expect(calc.field('unit').locator('option')).toHaveText(['kaki panjang', 'm']);
@@ -211,6 +235,116 @@ test('ceiling switches to linear units for L-Box and leaves PVC exempt from the 
   await calc.field('category').selectOption('pvc');
   await expect(calc.field('unit')).toHaveValue('sqft');
   await expect(page.locator('[data-quantity-label]')).toHaveText('Keluasan');
+});
+
+test('SPC and Epoxy tabs show only their own panels and update the room preview', async ({ page }) => {
+  await page.goto('/servis/lantai');
+  const calc = calculator(page);
+  const spc = page.getByRole('tab', { name: /SPC/i });
+  const epoxy = page.getByRole('tab', { name: /Epoxy/i });
+  const preview = page.locator('img#floor-preview');
+  const shownPanel = (category) => page.locator(`[data-floor-panel="${category}"]:visible`);
+  await expect(spc).toHaveAttribute('aria-selected', 'true');
+  expect(await shownPanel('spc').count()).toBeGreaterThan(0);
+  await expect(shownPanel('epoxy')).toHaveCount(0);
+
+  for (const [tone, file] of [['Cerah', 'light'], ['Natural', 'natural'], ['Kelabu', 'grey'], ['Gelap', 'dark']]) {
+    await page.locator(`[data-tone="${tone}"]`).click();
+    const source = `/assets/floor-spc-${file}.webp`;
+    await expect(preview).toHaveAttribute('src', source);
+    await expect.poll(() => preview.evaluate((image, expected) => image.complete && image.naturalWidth > 0 && image.currentSrc.endsWith(expected), source)).toBe(true);
+    await expect(calc.result).toHaveText('RM5,450.00');
+  }
+
+  await spc.press('ArrowRight');
+  await expect(epoxy).toBeFocused();
+  await expect(epoxy).toHaveAttribute('aria-selected', 'true');
+  await expect(shownPanel('spc')).toHaveCount(0);
+  expect(await shownPanel('epoxy').count()).toBeGreaterThan(0);
+  await expect(calc.field('category')).toHaveValue('epoxy');
+  for (const variant of ['basic', 'antislip', 'uv', 'flake']) {
+    await page.locator(`[data-select-variant="epoxy-${variant}"]`).click();
+    const source = `/assets/floor-epoxy-${variant}.webp`;
+    await expect(preview).toHaveAttribute('src', source);
+    await expect.poll(() => preview.evaluate((image, expected) => image.complete && image.naturalWidth > 0 && image.currentSrc.endsWith(expected), source)).toBe(true);
+  }
+  await calc.field('category').selectOption('spc');
+  await expect(preview).toHaveAttribute('src', '/assets/floor-spc-dark.webp');
+  await expect(calc.field('variant').locator('option')).toHaveCount(1);
+});
+
+test('the room preview exposes a skeleton while a requested floor image loads', async ({ page }) => {
+  let finish;
+  const pending = new Promise((resolve) => { finish = resolve; });
+  await page.route('**/assets/floor-spc-grey.webp', async (route) => {
+    await pending;
+    await route.continue();
+  });
+  await page.goto('/servis/lantai', { waitUntil: 'domcontentloaded' });
+  const media = page.locator('#floor-preview').locator('..');
+  try {
+    await page.locator('[data-tone="Kelabu"]').click();
+    await expect(media).toHaveClass(/\bis-loading\b/);
+  } finally {
+    finish();
+  }
+  await expect(media).toHaveClass(/\bis-loaded\b/);
+});
+
+test('the services menu contains thirteen destinations and supports hover and keyboard navigation', async ({ page }) => {
+  await page.goto('/');
+  const control = page.locator('.services-toggle');
+  const dropdown = page.locator('#services-dropdown');
+  await expect(dropdown).toBeHidden();
+  await page.locator('.service-menu').hover();
+  await expect(dropdown).toBeVisible();
+  await expect(dropdown.locator('a')).toHaveCount(13);
+  await page.getByRole('heading', { level: 1 }).click();
+  await expect(dropdown).toBeHidden();
+
+  await control.press('ArrowDown');
+  await expect(dropdown.locator('a').first()).toBeFocused();
+  await page.keyboard.press('End');
+  await expect(dropdown.locator('a').last()).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(dropdown).toBeHidden();
+  await expect(control).toBeFocused();
+});
+
+test('services cards reveal a reachable action and touch toggling never navigates early', async ({ page, browser, baseURL }) => {
+  await page.goto('/servis');
+  const cards = page.locator('.service-flip');
+  await expect(cards).toHaveCount(12);
+  const card = cards.first();
+  const back = card.locator('.service-flip-back');
+  const control = card.locator('.flip-toggle');
+  await expect(back).toHaveAttribute('inert');
+  await card.hover();
+  await expect(card).toHaveClass(/is-flipped/);
+  await page.getByRole('heading', { level: 1 }).hover();
+  await expect(card).not.toHaveClass(/is-flipped/);
+  await control.press('Enter');
+  await expect(back.getByRole('link')).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(control).toBeFocused();
+  await expect(back).toHaveAttribute('inert');
+
+  const touch = await browser.newContext({ baseURL, hasTouch: true, viewport: { width: 390, height: 844 } });
+  try {
+    const phone = await touch.newPage();
+    await phone.goto('/servis');
+    await phone.locator('.menu-toggle').tap();
+    await phone.locator('.services-toggle').tap();
+    await expect(phone.locator('#services-dropdown')).toBeVisible();
+    await phone.locator('.services-toggle').tap();
+    await expect(phone.locator('#services-dropdown')).toBeHidden();
+    await phone.locator('.menu-toggle').tap();
+    await phone.locator('.flip-toggle').first().tap();
+    await expect(phone).toHaveURL(/\/servis$/);
+    await expect(phone.locator('.service-flip').first()).toHaveClass(/is-flipped/);
+  } finally {
+    await touch.close();
+  }
 });
 
 test('aircond stepper respects integer quantities and relocation retains its starting price', async ({ page }) => {
@@ -286,11 +420,11 @@ test('coverage and consent validation prepare the correct WhatsApp fallback with
 
 test('gallery categories are keyboard-selectable and Semua restores all concept cards', async ({ page }) => {
   await page.goto('/inspirasi');
-  await expect(page.locator('[data-category]:visible')).toHaveCount(6);
+  await expect(page.locator('[data-category]:visible')).toHaveCount(gallery.length);
   const filter = page.getByRole('button', { name: 'Interior', exact: true });
   await filter.press('Enter');
   await expect(filter).toHaveAttribute('aria-pressed', 'true');
-  await expect(page.locator('[data-category]:visible')).toHaveCount(3);
+  await expect(page.locator('[data-category]:visible')).toHaveCount(gallery.filter(({ category }) => category === 'Interior').length);
   await page.getByRole('button', { name: 'Semua', exact: true }).press('Space');
-  await expect(page.locator('[data-category]:visible')).toHaveCount(6);
+  await expect(page.locator('[data-category]:visible')).toHaveCount(gallery.length);
 });

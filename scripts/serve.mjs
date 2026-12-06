@@ -82,6 +82,12 @@ const server = createServer(async (request, response) => {
     }
 
     const clean = canonicalPath(path);
+    const retired = {'/servis/sokongan':'/servis', '/servis/partition-siling':'/servis/siling'};
+    if (retired[clean]) {
+      response.writeHead(301, { Location: retired[clean] + url.search });
+      response.end();
+      return;
+    }
     if (pagePaths.has(clean) && url.pathname !== clean) {
       response.writeHead(308, { Location: clean + url.search });
       response.end();

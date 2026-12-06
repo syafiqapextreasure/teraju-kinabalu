@@ -23,7 +23,11 @@ const serviceByRoute = {
   civil: 'Kejuruteraan Awam',
   hotel: 'Renovasi Hotel & Hospitaliti',
   floor: 'Lantai SPC & Epoxy',
-  ceiling: 'Partition & Siling',
+  ceiling: 'Siling',
+  partition: 'Partition',
+  plumbing: 'Paip, Pam & Tangki',
+  cabinets: 'Kabinet & Wardrobe',
+  tinted: 'Tinted',
   aircond: 'Servis Aircond',
 };
 const pagePresentation = {
@@ -34,16 +38,19 @@ const pagePresentation = {
   renovation: ['Full Renovation', 'hero-renovation'],
   civil: ['Kejuruteraan Awam', 'hero-civil'],
   hotel: ['Renovasi Hotel', 'hero-hotel'],
-  support: ['Servis Sokongan', 'hero-support'],
   inspiration: ['Inspirasi', 'kitchen'],
   detail: ['Banglo Moden', 'hero-home-1024'],
   about: ['Tentang Kami', 'hero-about'],
   coverage: ['Liputan Sabah', 'sabah-map'],
   contact: ['Hubungi', 'hero-contact'],
   privacy: ['Privasi', 'hero-privacy'],
-  floor: ['Lantai SPC & Epoxy', 'hero-floor'],
-  ceiling: ['Partition & Siling', 'hero-ceiling'],
-  aircond: ['Servis Aircond', 'hero-aircond'],
+  floor: ['Lantai SPC & Epoxy', 'hero-floor-overview'],
+  ceiling: ['Siling', 'hero-ceiling-v2'],
+  partition: ['Partition', 'hero-ceiling'],
+  plumbing: ['Paip, Pam & Tangki', 'hero-plumbing'],
+  cabinets: ['Kabinet & Wardrobe', 'hero-cabinets'],
+  tinted: ['Tinted', 'hero-tinted'],
+  aircond: ['Servis Aircond', 'hero-aircond-v2'],
 };
 const fontFiles = [
   ['inter', '400', 'normal'], ['inter', '500', 'normal'], ['inter', '600', 'normal'], ['inter', '700', 'normal'],
@@ -122,7 +129,7 @@ function documentHead(route, jsonLd, indexable) {
   const title = route.id === 'home' ? `${route.title} | ${business.name}` : route.title;
   const [label, image] = pagePresentation[route.id];
   const imageUrl = absolute(`/assets/${image}.webp`);
-  const imageAlt = route.id === 'coverage' ? 'Peta liputan Sabah' : `Visual konsep ${label}`;
+  const imageAlt = route.id === 'coverage' ? 'Peta Liputan Sabah' : label;
 
   return `<title>${esc(title)}</title>
   <meta name="description" content="${esc(route.description)}">
@@ -141,6 +148,8 @@ function documentHead(route, jsonLd, indexable) {
 }
 
 function document(page, head, content) {
+  // Capitalize heading words while retaining acronyms, numbers and markup.
+  content = content.replace(/(<h[1-6]\b[^>]*>)([\s\S]*?)(<\/h[1-6]>)/g, (_, open, text, close) => open + text.split(/(<[^>]*>)/g).map(part => part.startsWith('<') ? part : part.replace(/(^|[\s—–/])([a-zà-ž])/g, (match, space, char) => space + char.toLocaleUpperCase('ms-MY'))).join('') + close);
   return `<!doctype html>
 <html lang="ms-MY">
 <head>
@@ -170,6 +179,7 @@ export function securityHeaders(hashes = []) {
       "img-src 'self' data:",
       "font-src 'self'",
       "connect-src 'self'",
+      "frame-src https://www.google.com https://maps.google.com",
       "base-uri 'none'",
       "object-src 'none'",
       "frame-ancestors 'none'",
@@ -232,7 +242,7 @@ export async function build() {
       writeFile(join(stage, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${absolute('/sitemap.xml')}\n`),
       writeFile(join(stage, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemap}\n</urlset>\n`),
       writeFile(join(stage, '_headers'), generatedHeaders(hashes)),
-      writeFile(join(stage, '_redirects'), ['/index.html / 301', ...routes.filter(route => route.path !== '/').flatMap(route => [`${route.path}.html ${route.path} 301`, `${route.path}/index.html ${route.path} 301`])].join('\n') + '\n'),
+      writeFile(join(stage, '_redirects'), ['/index.html / 301', ...['/servis/sokongan','/servis/sokongan/','/servis/sokongan.html','/servis/sokongan/index.html'].map(path => `${path} /servis 301`), ...['/servis/partition-siling','/servis/partition-siling/','/servis/partition-siling.html','/servis/partition-siling/index.html'].map(path => `${path} /servis/siling 301`), ...routes.filter(route => route.path !== '/').flatMap(route => [`${route.path}.html ${route.path} 301`, `${route.path}/index.html ${route.path} 301`])].join('\n') + '\n'),
     ]);
 
     await removeGenerated(outputDirectory);

@@ -4,25 +4,160 @@ const $=(selector,root=document)=>root.querySelector(selector);
 const $$=(selector,root=document)=>[...root.querySelectorAll(selector)];
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const scrollToNode=node=>node?.scrollIntoView({behavior:reduced.matches?'instant':'smooth',block:'start'});
-const serviceNames={build:'Design & Build',interior:'Interior Design',renovation:'Full Renovation',pavement:'Kejuruteraan Awam',civil:'Kejuruteraan Awam',hotel:'Renovasi Hotel',floor:'Lantai SPC & Epoxy',ceiling:'Partition & Siling',aircond:'Aircond',kabinet:'Kabinet & Wardrobe','paip-pam':'Paip, Pam & Tangki',tinted:'Tinted'};
+const serviceNames={build:'Design & Build',interior:'Interior Design',renovation:'Full Renovation',pavement:'Kejuruteraan Awam',civil:'Kejuruteraan Awam',hotel:'Renovasi Hotel',floor:'Lantai SPC & Epoxy',partition:'Partition',ceiling:'Siling',aircond:'Aircond',cabinets:'Kabinet & Wardrobe',kabinet:'Kabinet & Wardrobe',plumbing:'Paip, Pam & Tangki','paip-pam':'Paip, Pam & Tangki',tinted:'Tinted'};
 const contacts={kk:'60168641233',semporna:'60138525688'};
 const branchForLocation=location=>location==='Semporna'?'semporna':'kk';
 const branchNames={kk:'Kota Kinabalu',semporna:'Semporna'};
 const storage={get(){try{return sessionStorage.getItem('tk-estimate')}catch{return null}},set(value){try{sessionStorage.setItem('tk-estimate',value)}catch{}},clear(){try{sessionStorage.removeItem('tk-estimate')}catch{}}};
 
-// Navigation remains ordinary links; enhancements only manage the mobile disclosure.
-const toggle=$('.menu-toggle'), menu=$('#main-menu');
-function closeMenu(){toggle?.setAttribute('aria-expanded','false');toggle?.setAttribute('aria-label','Buka menu');menu?.classList.remove('is-open')}
-toggle?.addEventListener('click',()=>{const open=toggle.getAttribute('aria-expanded')!=='true';toggle.setAttribute('aria-expanded',String(open));toggle.setAttribute('aria-label',open?'Tutup menu':'Buka menu');menu.classList.toggle('is-open',open)});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&toggle?.getAttribute('aria-expanded')==='true'){closeMenu();toggle.focus()}});
-document.addEventListener('click',e=>{if(!e.target.closest('.site-header'))closeMenu()});
-$$('a',menu||document.createElement('div')).forEach(a=>a.addEventListener('click',closeMenu));
-matchMedia('(min-width: 875px)').addEventListener('change',e=>{if(e.matches)closeMenu()});
+const toggle = $('.menu-toggle');
+const menu = $('#main-menu');
+const serviceMenu = $('.service-menu');
+const servicesToggle = $('.services-toggle');
+const servicesDropdown = $('#services-dropdown');
+const serviceLinks = servicesDropdown ? $$('a[href]', servicesDropdown) : [];
+const desktopNavigation = matchMedia('(min-width: 875px)');
+let closeServicesTimer;
+
+function setServicesOpen(open) {
+  clearTimeout(closeServicesTimer);
+  if (!servicesToggle || !servicesDropdown) return;
+  servicesToggle.setAttribute('aria-expanded', String(open));
+  servicesDropdown.hidden = !open;
+}
+
+function setMenuOpen(open) {
+  toggle?.setAttribute('aria-expanded', String(open));
+  toggle?.setAttribute('aria-label', open ? 'Tutup menu' : 'Buka menu');
+  menu?.classList.toggle('is-open', open);
+  if (!open) setServicesOpen(false);
+}
+
+toggle?.addEventListener('click', () => setMenuOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+servicesToggle?.addEventListener('click', () => setServicesOpen(servicesToggle.getAttribute('aria-expanded') !== 'true'));
+
+serviceMenu?.addEventListener('pointerenter', (event) => {
+  if (desktopNavigation.matches && event.pointerType === 'mouse') setServicesOpen(true);
+});
+serviceMenu?.addEventListener('pointerleave', (event) => {
+  if (!desktopNavigation.matches || event.pointerType !== 'mouse') return;
+  closeServicesTimer = setTimeout(() => {
+    if (!servicesDropdown.contains(document.activeElement) && !servicesToggle.matches(':focus-visible')) setServicesOpen(false);
+  }, 140);
+});
+serviceMenu?.addEventListener('focusout', (event) => {
+  if (!serviceMenu.contains(event.relatedTarget)) setServicesOpen(false);
+});
+serviceMenu?.addEventListener('keydown', (event) => {
+  const ends = { Home: 0, End: serviceLinks.length - 1 };
+  const directions = { ArrowDown: 1, ArrowUp: -1 };
+  if (event.target === servicesToggle && Object.hasOwn(directions, event.key)) {
+    event.preventDefault();
+    setServicesOpen(true);
+    serviceLinks.at(directions[event.key] > 0 ? 0 : -1)?.focus();
+    return;
+  }
+  const index = serviceLinks.indexOf(event.target);
+  if (index < 0 || (!Object.hasOwn(ends, event.key) && !Object.hasOwn(directions, event.key))) return;
+  event.preventDefault();
+  const next = ends[event.key] ?? (index + directions[event.key] + serviceLinks.length) % serviceLinks.length;
+  serviceLinks[next]?.focus();
+});
+
+document.addEventListener('keydown', (event) => {
+  if (event.key !== 'Escape') return;
+  if (servicesToggle?.getAttribute('aria-expanded') === 'true') {
+    const returnFocus = serviceMenu.contains(document.activeElement);
+    setServicesOpen(false);
+    if (returnFocus) servicesToggle.focus();
+  } else if (toggle?.getAttribute('aria-expanded') === 'true') {
+    setMenuOpen(false);
+    toggle.focus();
+  }
+});
+document.addEventListener('click', (event) => {
+  if (!event.target.closest('.site-header')) setMenuOpen(false);
+  else if (!event.target.closest('.service-menu')) setServicesOpen(false);
+});
+if (menu) $$('a', menu).forEach((link) => link.addEventListener('click', () => setMenuOpen(false)));
+desktopNavigation.addEventListener('change', () => setMenuOpen(false));
+
+for (const card of $$('.service-flip')) {
+  const front = $('.service-flip-front', card);
+  const back = $('.service-flip-back', card);
+  const control = $('.flip-toggle', card);
+  if (!front || !back || !control) continue;
+
+  let hovered = false;
+  let keyboardFocus = false;
+  let pinned = false;
+  function updateFlip() {
+    const flipped = hovered || keyboardFocus || pinned;
+    card.classList.toggle('is-flipped', flipped);
+    front.inert = flipped;
+    back.inert = !flipped;
+    front.setAttribute('aria-hidden', String(flipped));
+    back.setAttribute('aria-hidden', String(!flipped));
+    control.setAttribute('aria-expanded', String(flipped));
+  }
+
+  card.addEventListener('pointerenter', (event) => {
+    if (event.pointerType !== 'mouse') return;
+    hovered = true;
+    updateFlip();
+  });
+  card.addEventListener('pointerleave', () => {
+    hovered = false;
+    updateFlip();
+  });
+  card.addEventListener('focusin', (event) => {
+    keyboardFocus = event.target.matches(':focus-visible') || back.contains(event.target);
+    updateFlip();
+  });
+  card.addEventListener('focusout', (event) => {
+    if (card.contains(event.relatedTarget)) return;
+    keyboardFocus = false;
+    updateFlip();
+  });
+  card.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape' || !card.classList.contains('is-flipped')) return;
+    event.stopPropagation();
+    control.focus();
+    hovered = keyboardFocus = pinned = false;
+    updateFlip();
+  });
+  control.addEventListener('click', (event) => {
+    pinned = !pinned;
+    if (!pinned) hovered = keyboardFocus = false;
+    updateFlip();
+    if (pinned && event.detail === 0) $('a[href]', back)?.focus();
+  });
+  updateFlip();
+}
+
+function setImageState(image, state) {
+  const target = image.closest('.media') ?? image;
+  target.classList.toggle('is-loading', state === 'loading');
+  target.classList.toggle('is-loaded', state === 'loaded');
+  target.classList.toggle('is-error', state === 'error');
+}
+
+for (const image of document.images) {
+  const finish = () => setImageState(image, image.naturalWidth ? 'loaded' : 'error');
+  image.addEventListener('load', finish);
+  image.addEventListener('error', finish);
+  if (image.complete) finish();
+  else setImageState(image, 'loading');
+}
 
 // Material choices and the calculator always share one selected variant.
 const calculator=$('[data-calculator]');
 const calculatorGroup=calculator ? catalog[calculator.dataset.calculator] : null;
 const selectedByCategory=new Map();
+const floorTabs = $$('[data-floor-tab]');
+const floorPanels = $$('[data-floor-panel]');
+const floorPreview = $('img#floor-preview') || $('#floor-preview img');
+const toneImages = { Cerah: 'light', Natural: 'natural', Kelabu: 'grey', Gelap: 'dark' };
 let lastResult=null;
 function setPressed(elements,selected,attribute){elements.forEach(el=>{const active=el.dataset[attribute]===selected;el.classList.toggle('selected',active);el.classList.toggle('active',active);el.setAttribute('aria-pressed',String(active))})}
 function variant(){return calculatorGroup?.variants.find(v=>v.id===calculator.elements.variant.value)}
@@ -44,15 +179,41 @@ function setUnitOptions(v){
  }
  if(calculator.dataset.calculator==='ceiling')$('[data-quantity-label]',calculator).textContent=v.unit==='ft'?'Panjang':'Keluasan';
 }
+
+function updateFloorPreview(variant) {
+  const category = variant.category;
+  for (const tab of floorTabs) {
+    const active = tab.dataset.floorTab === category;
+    tab.classList.toggle('active', active);
+    tab.setAttribute('aria-selected', String(active));
+    if (tab.hasAttribute('aria-pressed')) tab.setAttribute('aria-pressed', String(active));
+    tab.tabIndex = active ? 0 : -1;
+  }
+  for (const panel of floorPanels) panel.hidden = panel.dataset.floorPanel !== category;
+  if (!floorPreview) return;
+
+  const tone = calculator.elements.tone.value;
+  const file = category === 'spc' ? `floor-spc-${toneImages[tone] || 'natural'}` : `floor-${variant.id}`;
+  const source = `/assets/${file}.webp`;
+  floorPreview.alt = category === 'spc' ? `Ruang dengan lantai SPC tona ${tone}` : `Ruang dengan kemasan ${variant.label}`;
+  if (floorPreview.getAttribute('src') === source) return;
+  floorPreview.removeAttribute('srcset');
+  floorPreview.removeAttribute('sizes');
+  setImageState(floorPreview, 'loading');
+  floorPreview.src = source;
+}
+
 function syncSelection(){
  const v=variant();
  if(!v)return;
  if(calculator.elements.category)selectedByCategory.set(v.category,v.id);
  setPressed($$('[data-select-variant]'),v.id,'selectVariant');
  setPressed($$('[data-ceiling-tab]'),v.category,'ceilingTab');
- setPressed($$('[data-floor-tab]'),v.category,'floorTab');
  $$('[data-spc-field]',calculator).forEach(el=>{el.hidden=v.id!=='spc';$('select',el).disabled=v.id!=='spc'});
- if(calculator.elements.tone)setPressed($$('[data-tone]'),calculator.elements.tone.value,'tone');
+ if(calculatorGroup.id==='floor'){
+  setPressed($$('[data-tone]'),calculator.elements.tone.value,'tone');
+  updateFloorPreview(v);
+ }
 }
 function calculationInput(){return {group:calculator.dataset.calculator,variant:calculator.elements.variant.value,quantity:calculator.elements.quantity.value,unit:calculator.elements.unit.value,rate:variant()?.id==='spc'?calculator.elements.rate.value:undefined}}
 function updateEstimate(){
@@ -74,7 +235,7 @@ function updateEstimate(){
   const short=[];
   if(result.minimumArea)short.push(`Minimum tempahan ${result.minimumArea} kps.`);
   if(result.minimumApplied)short.push(`Caj minimum indikatif dari ${formatCurrency(result.minimumCharge)} digunakan.`);
-  if(result.rate.referenceOnly)short.push('Promo poster tertakluk kepada pengesahan.');
+  if(result.rate.needsConfirmation)short.push('Kadar promosi tertakluk kepada pengesahan.');
   short.push(...result.notes);
   for(const text of short){const p=document.createElement('p');p.textContent=text;notes.append(p)}
   const location=calculator.elements.location.value;
@@ -98,6 +259,13 @@ function chooseVariant(id,{scroll=false}={}){
  updateEstimate();
  if(scroll)scrollToNode($('#kalkulator'));
 }
+
+function chooseCategory(category) {
+  setCategory(category);
+  setUnitOptions(variant());
+  updateEstimate();
+}
+
 if(calculator){
  calculator.addEventListener('submit',e=>{e.preventDefault();updateEstimate();if(!lastResult.valid)calculator.elements.quantity.focus()});
  calculator.addEventListener('input',e=>{if(e.target.name==='quantity')updateEstimate()});
@@ -115,10 +283,26 @@ if(calculator){
   updateEstimate();
  }));
  $('.estimate-form-link',calculator).addEventListener('click',e=>{if(!lastResult?.valid){e.preventDefault();return}storage.set(JSON.stringify({input:calculationInput(),location:calculator.elements.location.value,tone:calculator.elements.tone?.value}))});
- $$('[data-select-variant]').forEach(el=>el.addEventListener('click',()=>chooseVariant(el.dataset.selectVariant,{scroll:true})));
- $$('[data-tone]').forEach(el=>el.addEventListener('click',()=>{chooseVariant('spc');calculator.elements.tone.value=el.dataset.tone;updateEstimate()}));
- $$('[data-floor-tab]').forEach(el=>el.addEventListener('click',()=>{const isSPC=el.dataset.floorTab==='spc';chooseVariant(isSPC?'spc':'epoxy-basic');scrollToNode($(isSPC?'#spc':'#epoxy'))}));
- $$('[data-ceiling-tab]').forEach(el=>el.addEventListener('click',()=>{chooseVariant({partition:'gypsum-standard',plaster:'plaster-flat',pvc:'pvc-standard'}[el.dataset.ceilingTab],{scroll:true})}));
+ $$('[data-select-variant]').forEach(el=>el.addEventListener('click',()=>chooseVariant(el.dataset.selectVariant,{scroll:calculatorGroup.id!=='floor'})));
+ $$('[data-tone]').forEach(el=>el.addEventListener('click',()=>{
+  calculator.elements.tone.value=el.dataset.tone;
+  chooseVariant('spc');
+ }));
+ floorTabs.forEach((tab,index)=>{
+  tab.addEventListener('click',()=>chooseCategory(tab.dataset.floorTab));
+  tab.addEventListener('keydown',event=>{
+   const next={ArrowLeft:(index-1+floorTabs.length)%floorTabs.length,ArrowRight:(index+1)%floorTabs.length,Home:0,End:floorTabs.length-1}[event.key];
+   if(next===undefined)return;
+   event.preventDefault();
+   const target=floorTabs[next];
+   chooseCategory(target.dataset.floorTab);
+   target.focus();
+  });
+ });
+ $$('[data-ceiling-tab]').forEach(el=>el.addEventListener('click',()=>{
+  chooseCategory(el.dataset.ceilingTab);
+  scrollToNode($('#kalkulator'));
+ }));
  updateEstimate();
 }
 
@@ -126,7 +310,7 @@ const filters=$$('[data-gallery-filter]');
 filters.forEach(button=>button.addEventListener('click',()=>{
  const category=button.dataset.galleryFilter;setPressed(filters,category,'galleryFilter');
  let count=0;$$('[data-category]').forEach(card=>{card.hidden=category!=='Semua'&&card.dataset.category!==category;if(!card.hidden)count++});
- $('#gallery-status').textContent=`${count} visual konsep dipaparkan.`;
+ $('#gallery-status').textContent=`${count} inspirasi dipaparkan.`;
 }));
 
 $('#coverage-form')?.addEventListener('submit',e=>{

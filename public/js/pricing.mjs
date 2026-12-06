@@ -1,4 +1,4 @@
-export const estimateNotice = 'Anggaran berdasarkan kadar poster.';
+export const estimateNotice = 'Anggaran awal untuk perancangan projek.';
 export const quotationNotice = 'Sebut harga akhir selepas penilaian.';
 
 export const units = {
@@ -21,7 +21,6 @@ const unitAliases = {
   meter: 'm',
 };
 
-const poster = 'Poster terdahulu';
 const smallJob = { minimumCharge: 650 };
 
 export const catalog = {
@@ -30,11 +29,11 @@ export const catalog = {
     label: 'Design & Build',
     notes: ['Jumlahkan keluasan lantai semua tingkat. Spesifikasi binaan dan keadaan tapak disahkan melalui sebut harga.'],
     variants: [
-      { id: 'single-storey', label: 'Rumah 1 Tingkat', category: 'house', low: 250, high: null, kind: 'from', unit: 'sqft', source: poster },
-      { id: 'bungalow-standard', label: 'Modern Standard', category: 'bungalow', low: 350, high: 350, kind: 'fixed', unit: 'sqft', source: poster },
-      { id: 'bungalow-premium', label: 'Modern Premium', category: 'bungalow', low: 420, high: 420, kind: 'fixed', unit: 'sqft', source: poster },
-      { id: 'bungalow-luxury', label: 'Luxury Design', category: 'bungalow', low: 480, high: 480, kind: 'fixed', unit: 'sqft', source: poster },
-      { id: 'shop-three-storey', label: 'Kedai 3 Tingkat', category: 'shop', low: 420, high: 420, kind: 'fixed', unit: 'sqft', source: poster },
+      { id: 'single-storey', label: 'Rumah 1 Tingkat', category: 'house', low: 250, high: null, kind: 'from', unit: 'sqft' },
+      { id: 'bungalow-standard', label: 'Modern Standard', category: 'bungalow', low: 350, high: 350, kind: 'fixed', unit: 'sqft' },
+      { id: 'bungalow-premium', label: 'Modern Premium', category: 'bungalow', low: 420, high: 420, kind: 'fixed', unit: 'sqft' },
+      { id: 'bungalow-luxury', label: 'Luxury Design', category: 'bungalow', low: 480, high: 480, kind: 'fixed', unit: 'sqft' },
+      { id: 'shop-three-storey', label: 'Kedai 3 Tingkat', category: 'shop', low: 420, high: 420, kind: 'fixed', unit: 'sqft' },
     ],
   },
   pavement: {
@@ -45,10 +44,10 @@ export const catalog = {
       'Keadaan tanah, ketebalan, penyediaan tapak dan akses jentera mempengaruhi skop.',
     ],
     variants: [
-      { id: 'interlocking-80', label: 'Interlocking Paver 80mm', low: 110, high: 140, kind: 'range', unit: 'm2', source: 'Poster N10' },
-      { id: 'concrete-100', label: 'Concrete 100mm', low: 95, high: 125, kind: 'range', unit: 'm2', source: 'Poster N10' },
-      { id: 'premix-50', label: 'Premix 50mm', low: 45, high: 60, kind: 'range', unit: 'm2', source: 'Poster N10' },
-      { id: 'premix-crusher-run', label: 'Premix + Crusher Run', low: 120, high: 155, kind: 'range', unit: 'm2', source: 'Poster N10' },
+      { id: 'interlocking-80', label: 'Interlocking Paver 80mm', low: 110, high: 140, kind: 'range', unit: 'm2' },
+      { id: 'concrete-100', label: 'Concrete 100mm', low: 95, high: 125, kind: 'range', unit: 'm2' },
+      { id: 'premix-50', label: 'Premix 50mm', low: 45, high: 60, kind: 'range', unit: 'm2' },
+      { id: 'premix-crusher-run', label: 'Premix + Crusher Run', low: 120, high: 155, kind: 'range', unit: 'm2' },
     ],
   },
   floor: {
@@ -57,38 +56,45 @@ export const catalog = {
     notes: ['Pembongkaran, penyediaan, pembaikan lantai dan kerja tambahan dinilai berasingan.'],
     variants: [
       {
-        id: 'spc', label: 'SPC Flooring', category: 'spc', low: 11.9, high: 11.9, kind: 'fixed', unit: 'sqft', source: poster,
+        id: 'spc', label: 'SPC Flooring', category: 'spc', low: 11.9, high: 11.9, kind: 'fixed', unit: 'sqft',
         minimumArea: 300,
         included: ['PVC skirting padu', 'Foam 1 mm', 'Profile ending', 'Plastic sheet', 'Silikon sepadan warna'],
         notes: ['SPC 4.5 mm + foam 1 mm. Bekal & pasang. Warna dan stok disahkan semasa sebut harga.'],
         rates: {
-          regular: { label: 'Harga biasa poster', low: 11.9, high: 11.9, kind: 'fixed' },
-          promo: { label: 'Promo poster', low: 10.9, high: 10.9, kind: 'fixed', referenceOnly: true },
+          regular: { label: 'Harga biasa', low: 11.9, high: 11.9, kind: 'fixed' },
+          promo: { label: 'Harga promosi', low: 10.9, high: 10.9, kind: 'fixed', needsConfirmation: true },
         },
       },
-      { id: 'epoxy-basic', label: 'Epoxy Asas', category: 'epoxy', low: 15, high: 22, kind: 'range', unit: 'sqft', source: 'Poster N06', ...smallJob },
-      { id: 'epoxy-antislip', label: 'Epoxy Anti-Slip', category: 'epoxy', low: 18, high: 25, kind: 'range', unit: 'sqft', source: 'Poster N06', ...smallJob },
-      { id: 'epoxy-uv', label: 'Epoxy UV Topcoat', category: 'epoxy', low: 22, high: 30, kind: 'range', unit: 'sqft', source: 'Poster N06', ...smallJob },
-      { id: 'epoxy-flake', label: 'Epoxy Flake', category: 'epoxy', low: 28, high: 38, kind: 'range', unit: 'sqft', source: 'Poster N06', ...smallJob },
+      { id: 'epoxy-basic', label: 'Epoxy Asas', category: 'epoxy', low: 15, high: 22, kind: 'range', unit: 'sqft', ...smallJob },
+      { id: 'epoxy-antislip', label: 'Epoxy Anti-Slip', category: 'epoxy', low: 18, high: 25, kind: 'range', unit: 'sqft', ...smallJob },
+      { id: 'epoxy-uv', label: 'Epoxy UV Topcoat', category: 'epoxy', low: 22, high: 30, kind: 'range', unit: 'sqft', ...smallJob },
+      { id: 'epoxy-flake', label: 'Epoxy Flake', category: 'epoxy', low: 28, high: 38, kind: 'range', unit: 'sqft', ...smallJob },
+    ],
+  },
+  partition: {
+    id: 'partition',
+    label: 'Partition',
+    notes: ['Ketinggian, akses, elektrik dan kemasan mempengaruhi harga.'],
+    variants: [
+      { id: 'gypsum-standard', label: 'Gypsum Standard', category: 'partition', low: 18, high: 25, kind: 'range', unit: 'sqft', ...smallJob },
+      { id: 'gypsum-moisture', label: 'Moisture-Resistant', category: 'partition', low: 24, high: 32, kind: 'range', unit: 'sqft', ...smallJob },
+      { id: 'acoustic-rockwool', label: 'Acoustic + Rockwool', category: 'partition', low: 30, high: 40, kind: 'range', unit: 'sqft', ...smallJob },
+      { id: 'cement-board', label: 'Cement Board', category: 'partition', low: 28, high: 38, kind: 'range', unit: 'sqft', ...smallJob },
     ],
   },
   ceiling: {
     id: 'ceiling',
-    label: 'Partition & Siling',
+    label: 'Siling',
     notes: ['Ketinggian, akses, elektrik dan kemasan mempengaruhi harga.'],
     variants: [
-      { id: 'gypsum-standard', label: 'Gypsum Standard', category: 'partition', low: 18, high: 25, kind: 'range', unit: 'sqft', source: 'Poster N07 dan N08', ...smallJob },
-      { id: 'gypsum-moisture', label: 'Moisture-Resistant', category: 'partition', low: 24, high: 32, kind: 'range', unit: 'sqft', source: 'Poster N07 dan N08', ...smallJob },
-      { id: 'acoustic-rockwool', label: 'Acoustic + Rockwool', category: 'partition', low: 30, high: 40, kind: 'range', unit: 'sqft', source: 'Poster N07 dan N08', ...smallJob },
-      { id: 'cement-board', label: 'Cement Board', category: 'partition', low: 28, high: 38, kind: 'range', unit: 'sqft', source: 'Poster N07 dan N08', ...smallJob },
-      { id: 'plaster-flat', label: 'Flat Plaster', category: 'plaster', low: 12, high: 18, kind: 'range', unit: 'sqft', source: poster, ...smallJob },
-      { id: 'plaster-decorative', label: 'Decorative Ceiling', category: 'plaster', low: 25, high: 40, kind: 'range', unit: 'sqft', source: poster, ...smallJob },
-      { id: 'l-box', label: 'L-Box', category: 'plaster', low: 18, high: 28, kind: 'range', unit: 'ft', source: poster, ...smallJob },
-      { id: 'pvc-standard', label: 'Standard PVC', category: 'pvc', low: 9.9, high: 9.9, kind: 'fixed', unit: 'sqft', source: poster },
-      { id: 'pvc-wood', label: 'Wood Grain PVC', category: 'pvc', low: 11.9, high: 11.9, kind: 'fixed', unit: 'sqft', source: poster },
-      { id: 'pvc-premium', label: 'Premium PVC', category: 'pvc', low: 13.9, high: 13.9, kind: 'fixed', unit: 'sqft', source: poster },
-      { id: 'pvc-fluted', label: 'Fluted / 3D PVC', category: 'pvc', low: 15.9, high: 15.9, kind: 'fixed', unit: 'sqft', source: poster },
-      { id: 'pvc-soffit', label: 'Soffit PVC', category: 'pvc', low: 13.9, high: 13.9, kind: 'fixed', unit: 'sqft', source: poster },
+      { id: 'plaster-flat', label: 'Flat Plaster', category: 'plaster', low: 12, high: 18, kind: 'range', unit: 'sqft', ...smallJob },
+      { id: 'plaster-decorative', label: 'Decorative Ceiling', category: 'plaster', low: 25, high: 40, kind: 'range', unit: 'sqft', ...smallJob },
+      { id: 'l-box', label: 'L-Box', category: 'plaster', low: 18, high: 28, kind: 'range', unit: 'ft', ...smallJob },
+      { id: 'pvc-standard', label: 'Standard PVC', category: 'pvc', low: 9.9, high: 9.9, kind: 'fixed', unit: 'sqft' },
+      { id: 'pvc-wood', label: 'Wood Grain PVC', category: 'pvc', low: 11.9, high: 11.9, kind: 'fixed', unit: 'sqft' },
+      { id: 'pvc-premium', label: 'Premium PVC', category: 'pvc', low: 13.9, high: 13.9, kind: 'fixed', unit: 'sqft' },
+      { id: 'pvc-fluted', label: 'Fluted / 3D PVC', category: 'pvc', low: 15.9, high: 15.9, kind: 'fixed', unit: 'sqft' },
+      { id: 'pvc-soffit', label: 'Soffit PVC', category: 'pvc', low: 13.9, high: 13.9, kind: 'fixed', unit: 'sqft' },
     ],
   },
   aircond: {
@@ -96,11 +102,11 @@ export const catalog = {
     label: 'Servis Aircond',
     notes: ['Paip, bahan dan gas tambahan jika diperlukan dikira berasingan.'],
     variants: [
-      { id: 'regular-service', label: 'Servis Biasa', low: 80, high: 120, kind: 'range', unit: 'unit', source: poster },
-      { id: 'chemical-wash', label: 'Chemical Wash', low: 150, high: 250, kind: 'range', unit: 'unit', source: poster },
-      { id: 'install-1hp', label: 'Pasang 1.0HP', low: 250, high: 350, kind: 'range', unit: 'unit', source: poster, notes: ['Harga pemasangan ialah upah sahaja. Unit aircond dikira berasingan.'] },
-      { id: 'install-1-5hp', label: 'Pasang 1.5HP', low: 300, high: 400, kind: 'range', unit: 'unit', source: poster, notes: ['Harga pemasangan ialah upah sahaja. Unit aircond dikira berasingan.'] },
-      { id: 'relocate', label: 'Buka & Pasang Semula', low: 180, high: null, kind: 'from', unit: 'unit', source: poster },
+      { id: 'regular-service', label: 'Servis Biasa', low: 80, high: 120, kind: 'range', unit: 'unit' },
+      { id: 'chemical-wash', label: 'Chemical Wash', low: 150, high: 250, kind: 'range', unit: 'unit' },
+      { id: 'install-1hp', label: 'Pasang 1.0HP', low: 250, high: 350, kind: 'range', unit: 'unit', notes: ['Harga pemasangan ialah upah sahaja. Unit aircond dikira berasingan.'] },
+      { id: 'install-1-5hp', label: 'Pasang 1.5HP', low: 300, high: 400, kind: 'range', unit: 'unit', notes: ['Harga pemasangan ialah upah sahaja. Unit aircond dikira berasingan.'] },
+      { id: 'relocate', label: 'Buka & Pasang Semula', low: 180, high: null, kind: 'from', unit: 'unit' },
     ],
   },
 };
@@ -123,9 +129,9 @@ function unitId(value) {
 }
 
 function selectedRate(variant, rate) {
-  const { label, low, high, kind, unit, source } = variant;
-  const selected = { id: 'poster', label: 'Kadar poster', low, high, kind, unit, source };
-  if (!variant.rates) return rate == null || rate === 'poster' ? selected : null;
+  const { low, high, kind, unit } = variant;
+  const selected = { id: 'standard', low, high, kind, unit };
+  if (!variant.rates) return rate == null || rate === 'standard' ? selected : null;
 
   const id = rate ?? 'regular';
   if (!Object.hasOwn(variant.rates, id)) return null;
@@ -164,7 +170,7 @@ export function formatRate(variant, rate) {
 }
 
 /**
- * Calculate a poster-based estimate. group and variant are catalog IDs.
+ * Calculate an estimate. group and variant are catalog IDs.
  * quantity is the input number or a decimal string (grouped commas supported).
  * unit defaults to the catalog unit. SPC rate is either regular (default) or promo.
  * A valid result exposes original and billing quantities, rate, formula and amounts.
@@ -255,14 +261,14 @@ export function estimateSummary(result, { location, branch, tone } = {}) {
 
   lines.push(
     `Ukuran: ${formatQuantity(result.quantity, result.unit)}`,
-    `Kadar rujukan: ${formatRate(result.rate)} (${result.rate.label}, ${result.rate.source})`,
+    `Kadar rujukan: ${formatRate(result.rate)}${result.rate.label ? ` (${result.rate.label})` : ''}`,
     `Kiraan asas: ${result.formula}`,
     `Anggaran: ${formatEstimate(result)}`,
   );
   if (result.minimumArea) lines.push(`Minimum tempahan: ${formatQuantity(result.minimumArea, result.billingUnit)}`);
   if (result.minimumApplied) lines.push(`Minimum indikatif digunakan: dari ${formatCurrency(result.minimumCharge)}`);
   if (result.included.length) lines.push(`Termasuk: ${result.included.join(', ')}`);
-  if (result.rate.referenceOnly) lines.push('Kadar promo digunakan sebagai rujukan poster dan tertakluk kepada pengesahan.');
+  if (result.rate.needsConfirmation) lines.push('Kadar promosi tertakluk kepada pengesahan.');
   lines.push(...result.notes, estimateNotice, quotationNotice);
   return lines.join('\n');
 }
