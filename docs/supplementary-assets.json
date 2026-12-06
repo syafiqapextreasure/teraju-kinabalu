@@ -1,0 +1,170 @@
+{
+  "assets": [
+    {
+      "name": "icon-skirting",
+      "source": "assets/raw/icon-extras.png",
+      "originalDimensions": {
+        "width": 1536,
+        "height": 1024
+      },
+      "crop": {
+        "left": 0,
+        "top": 0,
+        "width": 512,
+        "height": 512
+      },
+      "output": "public/assets/icon-skirting.webp",
+      "processing": "Transparent quadrant, trimmed and resized to 128 × 128, lossless WebP."
+    },
+    {
+      "name": "icon-foam",
+      "source": "assets/raw/icon-extras.png",
+      "originalDimensions": {
+        "width": 1536,
+        "height": 1024
+      },
+      "crop": {
+        "left": 512,
+        "top": 0,
+        "width": 512,
+        "height": 512
+      },
+      "output": "public/assets/icon-foam.webp",
+      "processing": "Transparent quadrant, trimmed and resized to 128 × 128, lossless WebP."
+    },
+    {
+      "name": "icon-profile-ending",
+      "source": "assets/raw/icon-extras.png",
+      "originalDimensions": {
+        "width": 1536,
+        "height": 1024
+      },
+      "crop": {
+        "left": 1024,
+        "top": 0,
+        "width": 512,
+        "height": 512
+      },
+      "output": "public/assets/icon-profile-ending.webp",
+      "processing": "Transparent quadrant, trimmed and resized to 128 × 128, lossless WebP."
+    },
+    {
+      "name": "icon-plastic-sheet",
+      "source": "assets/raw/icon-extras.png",
+      "originalDimensions": {
+        "width": 1536,
+        "height": 1024
+      },
+      "crop": {
+        "left": 0,
+        "top": 512,
+        "width": 512,
+        "height": 512
+      },
+      "output": "public/assets/icon-plastic-sheet.webp",
+      "processing": "Transparent quadrant, trimmed and resized to 128 × 128, lossless WebP."
+    },
+    {
+      "name": "icon-people",
+      "source": "assets/raw/icon-extras.png",
+      "originalDimensions": {
+        "width": 1536,
+        "height": 1024
+      },
+      "crop": {
+        "left": 512,
+        "top": 512,
+        "width": 512,
+        "height": 512
+      },
+      "output": "public/assets/icon-people.webp",
+      "processing": "Transparent quadrant, trimmed and resized to 128 × 128, lossless WebP."
+    },
+    {
+      "name": "icon-whatsapp",
+      "source": "assets/raw/icon-extras.png",
+      "originalDimensions": {
+        "width": 1536,
+        "height": 1024
+      },
+      "crop": {
+        "left": 1024,
+        "top": 512,
+        "width": 512,
+        "height": 512
+      },
+      "output": "public/assets/icon-whatsapp.webp",
+      "processing": "Transparent quadrant, trimmed and resized to 128 × 128, lossless WebP."
+    },
+    {
+      "name": "office-kk-concept",
+      "source": "../outputs/V4-10-Tentang-Kami.png",
+      "originalDimensions": {
+        "width": 1024,
+        "height": 1536
+      },
+      "crop": {
+        "left": 35,
+        "top": 1125,
+        "width": 238,
+        "height": 130
+      },
+      "output": "public/assets/office-kk-concept.webp",
+      "processing": "Native-pixel crop, lossless WebP, no resizing.",
+      "provenance": "Illustrative concept image from approved reference, not evidence of an actual office.",
+      "supersededBy": "docs/final-assets.json"
+    },
+    {
+      "name": "office-semporna-concept",
+      "source": "../outputs/V4-10-Tentang-Kami.png",
+      "originalDimensions": {
+        "width": 1024,
+        "height": 1536
+      },
+      "crop": {
+        "left": 525,
+        "top": 1125,
+        "width": 238,
+        "height": 130
+      },
+      "output": "public/assets/office-semporna-concept.webp",
+      "processing": "Native-pixel crop, lossless WebP, no resizing.",
+      "provenance": "Illustrative concept image from approved reference, not evidence of an actual office.",
+      "supersededBy": "docs/final-assets.json"
+    },
+    {
+      "name": "coverage-kk-concept",
+      "source": "../outputs/V4-11-Liputan-Sabah.png",
+      "originalDimensions": {
+        "width": 1024,
+        "height": 1536
+      },
+      "crop": {
+        "left": 34,
+        "top": 488,
+        "width": 240,
+        "height": 175
+      },
+      "output": "public/assets/coverage-kk-concept.webp",
+      "processing": "Native-pixel crop, lossless WebP, no resizing.",
+      "provenance": "Illustrative concept image from approved reference, not evidence of an actual office."
+    },
+    {
+      "name": "coverage-semporna-concept",
+      "source": "../outputs/V4-11-Liputan-Sabah.png",
+      "originalDimensions": {
+        "width": 1024,
+        "height": 1536
+      },
+      "crop": {
+        "left": 528,
+        "top": 488,
+        "width": 255,
+        "height": 175
+      },
+      "output": "public/assets/coverage-semporna-concept.webp",
+      "processing": "Native-pixel crop, lossless WebP, no resizing.",
+      "provenance": "Illustrative concept image from approved reference, not evidence of an actual office."
+    }
+  ]
+}

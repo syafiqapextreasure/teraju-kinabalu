@@ -1,0 +1,104 @@
+[
+  {
+    "id": "hero-home",
+    "ref": "V4-00-Homepage-Dikemas-Kini.png",
+    "prompt": "Generate a standalone high-resolution photorealistic website IMAGE ASSET, not a website mockup. Reconstruct and enhance the requested photograph from the approved website reference, preserving its visual character, architecture, warm golden lighting and navy/ivory palette. Full bleed landscape image approximately 1920x1280, crisp materials, realistic details, premium architectural photography, natural perspective. NO text, no logo, no borders, no UI, no watermark, no added typography. The reference is a composite page: output ONLY the requested photograph as a complete clean image including areas hidden by typography or curved masks. Preserve the approved subject closely. This is a concept visualization, not documentation of a completed project.\nREQUESTED ASSET: Reconstruct the top hero modern two-storey tropical villa at dusk, white cantilevered structure, glass balcony, dark stone vertical pillars, warm interior lights, palm trees, driveway. Match the original three-quarter corner perspective with a carport at the left. Whole house comfortably inside frame, no text.",
+    "transparent": false
+  },
+  {
+    "id": "hero-build",
+    "ref": "V5-02-Design-Build-Kalkulator.png",
+    "prompt": "Generate a standalone high-resolution photorealistic website IMAGE ASSET, not a website mockup. Reconstruct and enhance the requested photograph from the approved website reference, preserving its visual character, architecture, warm golden lighting and navy/ivory palette. Full bleed landscape image approximately 1920x1280, crisp materials, realistic details, premium architectural photography, natural perspective. NO text, no logo, no borders, no UI, no watermark, no added typography. The reference is a composite page: output ONLY the requested photograph as a complete clean image including areas hidden by typography or curved masks. Preserve the approved subject closely. This is a concept visualization, not documentation of a completed project.\nREQUESTED ASSET: Reconstruct the top hero house, but use a subtly more frontal view of this luxury modern two-storey bungalow, broad glass balcony, warm limestone pillars, tropical garden, elegant covered driveway. Visibly distinct camera angle from homepage, same luxury family.",
+    "transparent": false
+  },
+  {
+    "id": "hero-interior",
+    "ref": "V4-03-Interior-Design.png",
+    "prompt": "Generate a standalone high-resolution photorealistic website IMAGE ASSET, not a website mockup. Reconstruct and enhance the requested photograph from the approved website reference, preserving its visual character, architecture, warm golden lighting and navy/ivory palette. Full bleed landscape image approximately 1920x1280, crisp materials, realistic details, premium architectural photography, natural perspective. NO text, no logo, no borders, no UI, no watermark, no added typography. The reference is a composite page: output ONLY the requested photograph as a complete clean image including areas hidden by typography or curved masks. Preserve the approved subject closely. This is a concept visualization, not documentation of a completed project.\nREQUESTED ASSET: Reconstruct the top hero cream living room: ivory sofa navy cushions, round marble coffee tables with brass, gold circular chandelier, warm linear ceiling, marble TV feature wall, greenery, floor-to-ceiling curtains. Wide three-quarter view.",
+    "transparent": false
+  },
+  {
+    "id": "hero-renovation",
+    "ref": "V4-04-Full-Renovation.png",
+    "prompt": "Generate a standalone high-resolution photorealistic website IMAGE ASSET, not a website mockup. Reconstruct and enhance the requested photograph from the approved website reference, preserving its visual character, architecture, warm golden lighting and navy/ivory palette. Full bleed landscape image approximately 1920x1280, crisp materials, realistic details, premium architectural photography, natural perspective. NO text, no logo, no borders, no UI, no watermark, no added typography. The reference is a composite page: output ONLY the requested photograph as a complete clean image including areas hidden by typography or curved masks. Preserve the approved subject closely. This is a concept visualization, not documentation of a completed project.\nREQUESTED ASSET: Standalone renovated modern warm ivory and walnut living room inspired by reference. Distinct angle: view from near window looking along pale sectional sofa toward feature wall and kitchen beyond; wood slats, warm ceiling coves and navy cushions. Complete furnished interior, no before-after inset.",
+    "transparent": false
+  },
+  {
+    "id": "hero-civil",
+    "ref": "V5-05-Kejuruteraan-Awam-Kalkulator.png",
+    "prompt": "Generate a standalone high-resolution photorealistic website IMAGE ASSET, not a website mockup. Reconstruct and enhance the requested photograph from the approved website reference, preserving its visual character, architecture, warm golden lighting and navy/ivory palette. Full bleed landscape image approximately 1920x1280, crisp materials, realistic details, premium architectural photography, natural perspective. NO text, no logo, no borders, no UI, no watermark, no added typography. The reference is a composite page: output ONLY the requested photograph as a complete clean image including areas hidden by typography or curved masks. Preserve the approved subject closely. This is a concept visualization, not documentation of a completed project.\nREQUESTED ASSET: Reconstruct hero professional workers wearing navy and fluorescent yellow PPE laying grey interlocking concrete pavers in a commercial forecourt. Small road roller in rear, low-rise modern facade. Correct hand anatomy and safe realistic work arrangement, strong detail of textured pavers.",
+    "transparent": false
+  },
+  {
+    "id": "hero-hotel",
+    "ref": "V4-06-Renovasi-Hotel.png",
+    "prompt": "Generate a standalone high-resolution photorealistic website IMAGE ASSET, not a website mockup. Reconstruct and enhance the requested photograph from the approved website reference, preserving its visual character, architecture, warm golden lighting and navy/ivory palette. Full bleed landscape image approximately 1920x1280, crisp materials, realistic details, premium architectural photography, natural perspective. NO text, no logo, no borders, no UI, no watermark, no added typography. The reference is a composite page: output ONLY the requested photograph as a complete clean image including areas hidden by typography or curved masks. Preserve the approved subject closely. This is a concept visualization, not documentation of a completed project.\nREQUESTED ASSET: Reconstruct hero premium hotel bedroom: beige upholstered king bed, navy folded bedding, illuminated golden wood bedside feature panels, vertical gold wall art, generous curtains and window daylight. Frame from foot-left corner looking across bed and palm-view balcony.",
+    "transparent": false
+  },
+  {
+    "id": "hero-support",
+    "ref": "V5-07-Sokongan-Pilihan-Kalkulator.png",
+    "prompt": "Generate a standalone high-resolution photorealistic website IMAGE ASSET, not a website mockup. Reconstruct and enhance the requested photograph from the approved website reference, preserving its visual character, architecture, warm golden lighting and navy/ivory palette. Full bleed landscape image approximately 1920x1280, crisp materials, realistic details, premium architectural photography, natural perspective. NO text, no logo, no borders, no UI, no watermark, no added typography. The reference is a composite page: output ONLY the requested photograph as a complete clean image including areas hidden by typography or curved masks. Preserve the approved subject closely. This is a concept visualization, not documentation of a completed project.\nREQUESTED ASSET: A distinct wide architectural interior view inspired by top hero: luxe cream open plan lounge looking toward modern dining area, round chandelier, warm light and wood screens, polished marble table, navy cushions. Different camera position from interior design hero, focus on room finishes.",
+    "transparent": false
+  },
+  {
+    "id": "hero-about",
+    "ref": "V4-10-Tentang-Kami.png",
+    "prompt": "Generate a standalone high-resolution photorealistic website IMAGE ASSET, not a website mockup. Reconstruct and enhance the requested photograph from the approved website reference, preserving its visual character, architecture, warm golden lighting and navy/ivory palette. Full bleed landscape image approximately 1920x1280, crisp materials, realistic details, premium architectural photography, natural perspective. NO text, no logo, no borders, no UI, no watermark, no added typography. The reference is a composite page: output ONLY the requested photograph as a complete clean image including areas hidden by typography or curved masks. Preserve the approved subject closely. This is a concept visualization, not documentation of a completed project.\nREQUESTED ASSET: Reconstruct hero close-up architect worktable with a miniature modern house model, white construction helmet, rolled blueprint plans, pencil and neat wood/stone material samples. Warm blurred interior background. No text legible on papers.",
+    "transparent": false
+  },
+  {
+    "id": "hero-contact",
+    "ref": "V4-12-Hubungi-Sebut-Harga.png",
+    "prompt": "Generate a standalone high-resolution photorealistic website IMAGE ASSET, not a website mockup. Reconstruct and enhance the requested photograph from the approved website reference, preserving its visual character, architecture, warm golden lighting and navy/ivory palette. Full bleed landscape image approximately 1920x1280, crisp materials, realistic details, premium architectural photography, natural perspective. NO text, no logo, no borders, no UI, no watermark, no added typography. The reference is a composite page: output ONLY the requested photograph as a complete clean image including areas hidden by typography or curved masks. Preserve the approved subject closely. This is a concept visualization, not documentation of a completed project.\nREQUESTED ASSET: A distinct contemporary tropical two-storey home with white walls, warm glowing windows and balcony. View from garden gate through a landscaped approach at blue hour; welcoming entrance emphasized, warm interior, palm silhouettes. Match luxurious approved architecture, clearly different view from home/build heroes.",
+    "transparent": false
+  },
+  {
+    "id": "hero-privacy",
+    "ref": "V4-13-Privasi.png",
+    "prompt": "Generate a standalone high-resolution photorealistic website IMAGE ASSET, not a website mockup. Reconstruct and enhance the requested photograph from the approved website reference, preserving its visual character, architecture, warm golden lighting and navy/ivory palette. Full bleed landscape image approximately 1920x1280, crisp materials, realistic details, premium architectural photography, natural perspective. NO text, no logo, no borders, no UI, no watermark, no added typography. The reference is a composite page: output ONLY the requested photograph as a complete clean image including areas hidden by typography or curved masks. Preserve the approved subject closely. This is a concept visualization, not documentation of a completed project.\nREQUESTED ASSET: A unique quieter architecture photo matching approved house: close architectural view of an elegant modern home facade, wooden entry screen, illuminated doorway, courtyard planting and warm interior through glass. Dusk, intimate scale, no cars. Visually distinct from every other house hero.",
+    "transparent": false
+  },
+  {
+    "id": "hero-floor",
+    "ref": "V5-14-Lantai-SPC-Epoxy-Kalkulator.png",
+    "prompt": "Generate a standalone high-resolution photorealistic website IMAGE ASSET, not a website mockup. Reconstruct and enhance the requested photograph from the approved website reference, preserving its visual character, architecture, warm golden lighting and navy/ivory palette. Full bleed landscape image approximately 1920x1280, crisp materials, realistic details, premium architectural photography, natural perspective. NO text, no logo, no borders, no UI, no watermark, no added typography. The reference is a composite page: output ONLY the requested photograph as a complete clean image including areas hidden by typography or curved masks. Preserve the approved subject closely. This is a concept visualization, not documentation of a completed project.\nREQUESTED ASSET: Reconstruct hero and main product natural oak wood flooring room: floor dominates lower two-thirds, light cream sofa along left, sheer curtains, tall dark-framed garden windows, leafy plants, warm daylight. Show immaculate realistic SPC plank grain and joins. Low wide camera.",
+    "transparent": false
+  },
+  {
+    "id": "hero-ceiling",
+    "ref": "V5-15-Partition-Siling-Kalkulator.png",
+    "prompt": "Generate a standalone high-resolution photorealistic website IMAGE ASSET, not a website mockup. Reconstruct and enhance the requested photograph from the approved website reference, preserving its visual character, architecture, warm golden lighting and navy/ivory palette. Full bleed landscape image approximately 1920x1280, crisp materials, realistic details, premium architectural photography, natural perspective. NO text, no logo, no borders, no UI, no watermark, no added typography. The reference is a composite page: output ONLY the requested photograph as a complete clean image including areas hidden by typography or curved masks. Preserve the approved subject closely. This is a concept visualization, not documentation of a completed project.\nREQUESTED ASSET: Reconstruct hero contemporary light commercial interior with black framed glass office partitions, warm white cove ceiling and downlights, beige lounge in foreground, open meeting room and plants. Ceiling and partitions prominent.",
+    "transparent": false
+  },
+  {
+    "id": "hero-aircond",
+    "ref": "V5-16-Aircond-Kalkulator.png",
+    "prompt": "Generate a standalone high-resolution photorealistic website IMAGE ASSET, not a website mockup. Reconstruct and enhance the requested photograph from the approved website reference, preserving its visual character, architecture, warm golden lighting and navy/ivory palette. Full bleed landscape image approximately 1920x1280, crisp materials, realistic details, premium architectural photography, natural perspective. NO text, no logo, no borders, no UI, no watermark, no added typography. The reference is a composite page: output ONLY the requested photograph as a complete clean image including areas hidden by typography or curved masks. Preserve the approved subject closely. This is a concept visualization, not documentation of a completed project.\nREQUESTED ASSET: Reconstruct technician hero: Malaysian adult technician in clean navy work shirt and navy cap cleaning a wall mounted white split airconditioner with yellow cloth and protective gloves in a bright home. Correct equipment, safe plausible posture, no text or logo on uniform.",
+    "transparent": false
+  },
+  {
+    "id": "brand-mark",
+    "ref": "V4-00-Homepage-Dikemas-Kini.png",
+    "transparent": true,
+    "prompt": "Create a clean transparent-background standalone gold house/roof SYMBOL from the upper-left logo in the provided website reference. Output ONLY the roof and four-pane window symbol, absolutely no text or letters. Preserve double-peaked roof shape and asymmetrical long left eave, gold champagne metallic shading very subtle, crisp edges, minimalist architectural brand. Symbol centered with modest transparent margins, 1024x1024. This is faithful extraction/reconstruction of user's brand reference, not a new logo."
+  },
+  {
+    "id": "icon-atlas",
+    "ref": "V5-15-Partition-Siling-Kalkulator.png",
+    "transparent": true,
+    "prompt": "Generate a precisely aligned 6-column by 5-row ICON SPRITE SHEET on transparent background, canvas 1536x1280, each equal cell 256x256, icon centered in each cell with at least 50px padding. Thirty gold line-art icons closely matching the approved website's elegant architectural outline icons. Identical warm ochre gold #b78019 single line weight around6px, no black fills, no letters, no captions, no shadows, no cell dividers, transparent interiors. Row1 left to right: house, sofa, crossed hammer-and-wrench, hardhat, map location pin, calculator. Row2: wardrobe cabinet, stacked floorboards, ceiling grid, water faucet with drop, wall airconditioner, tinted window with diagonal reflections. Row3: water pump, shower, bed, office building, paint roller, blueprint sheet. Row4: shield check, clock, ruler, stacked material layers, delivery key, dialogue bubbles. Row5: sun, leaf, excavator, car parking, telephone handset, simple outlined map. These are 30 independent isolated icons, evenly spaced in a strict 6x5 grid, preserve empty margins."
+  },
+  {
+    "id": "sabah-map",
+    "ref": "V4-11-Liputan-Sabah.png",
+    "transparent": true,
+    "prompt": "Extract and recreate as a high-resolution transparent PNG the beautiful GOLD SABAH MAP from the approved page hero. Output only Sabah's accurate state silhouette, metallic gold subtle shaded fill, thin flowing white connection arcs between Kota Kinabalu west coast and Semporna southeast and luminous small coverage nodes. No words, no place labels, no title, no navy rectangle, no UI. Two navy-and-gold pin markers may remain at geographically appropriate west coast Kota Kinabalu and southeast Semporna; labels will be HTML. All rest fully transparent. Wide landscape 1536x1024. Match reference silhouette/texture, preserve Sabah recognition."
+  },
+  {
+    "id": "navy-contours",
+    "ref": "V4-11-Liputan-Sabah.png",
+    "transparent": false,
+    "prompt": "Create a standalone seamless subtle navy topographic contour texture matching the blue background of the provided website. Deep ink navy #061D49, extremely fine muted blue contour lines at low contrast, elegant calm topographical flow, no map silhouette, no labels, no objects, no gold, no vignette, no large gradients. Wide 1536x1024, clean repeatable texture, intended decorative website background behind readable ivory/gold text."
+  }
+]

@@ -1,0 +1,257 @@
+import { createHash } from 'node:crypto';
+import { cp, mkdir, mkdtemp, readFile, rename, rm, writeFile } from 'node:fs/promises';
+import { basename, dirname, join, resolve } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { business, routes } from '../src/data.mjs';
+import { esc, footer, header } from '../src/components.mjs';
+import { pageRenderers } from '../src/pages.mjs';
+
+const projectDirectory = fileURLToPath(new URL('../', import.meta.url));
+const outputDirectory = resolve(projectDirectory, 'dist');
+const site = new URL(business.site);
+if (!['https:', 'http:'].includes(site.protocol) || site.pathname !== '/' || site.search || site.hash || site.username || site.password) {
+  throw new Error('SITE_URL must be the site origin, such as https://terajukinabalu.techstudio.site.');
+}
+
+const businessId = `${site.origin}/#organization`;
+const websiteId = `${site.origin}/#website`;
+const sabah = { '@type': 'AdministrativeArea', name: 'Sabah' };
+const serviceByRoute = {
+  build: 'Design & Build',
+  interior: 'Interior Design',
+  renovation: 'Full Renovation',
+  civil: 'Kejuruteraan Awam',
+  hotel: 'Renovasi Hotel & Hospitaliti',
+  floor: 'Lantai SPC & Epoxy',
+  ceiling: 'Partition & Siling',
+  aircond: 'Servis Aircond',
+};
+const pagePresentation = {
+  home: ['Utama', 'hero-home'],
+  services: ['Servis', 'office'],
+  build: ['Design & Build', 'hero-build'],
+  interior: ['Interior Design', 'hero-interior'],
+  renovation: ['Full Renovation', 'hero-renovation'],
+  civil: ['Kejuruteraan Awam', 'hero-civil'],
+  hotel: ['Renovasi Hotel', 'hero-hotel'],
+  support: ['Servis Sokongan', 'hero-support'],
+  inspiration: ['Inspirasi', 'kitchen'],
+  detail: ['Banglo Moden', 'hero-home-1024'],
+  about: ['Tentang Kami', 'hero-about'],
+  coverage: ['Liputan Sabah', 'sabah-map'],
+  contact: ['Hubungi', 'hero-contact'],
+  privacy: ['Privasi', 'hero-privacy'],
+  floor: ['Lantai SPC & Epoxy', 'hero-floor'],
+  ceiling: ['Partition & Siling', 'hero-ceiling'],
+  aircond: ['Servis Aircond', 'hero-aircond'],
+};
+const fontFiles = [
+  ['inter', '400', 'normal'], ['inter', '500', 'normal'], ['inter', '600', 'normal'], ['inter', '700', 'normal'],
+  ['libre-baskerville', '400', 'normal'], ['libre-baskerville', '700', 'normal'], ['libre-baskerville', '400', 'italic'],
+];
+
+function absolute(path) {
+  return new URL(path, site).href;
+}
+
+function breadcrumbs(route) {
+  const parents = ['/'];
+  const pieces = route.path.slice(1).split('/');
+  for (let index = 1; index <= pieces.length; index += 1) {
+    parents.push(`/${pieces.slice(0, index).join('/')}`);
+  }
+
+  return {
+    '@type': 'BreadcrumbList',
+    '@id': `${absolute(route.path)}#breadcrumb`,
+    itemListElement: parents.map((path, index) => {
+      const { id } = routes.find((candidate) => candidate.path === path);
+      return { '@type': 'ListItem', position: index + 1, name: pagePresentation[id][0], item: absolute(path) };
+    }),
+  };
+}
+
+function structuredData(route) {
+  const url = absolute(route.path);
+  const organization = {
+    '@type': 'Organization',
+    '@id': businessId,
+    name: business.name,
+    url: absolute('/'),
+    logo: absolute('/assets/brand-mark.webp'),
+    areaServed: sabah,
+    location: business.branches.map((branch) => ({ '@id': `${absolute('/hubungi')}#${branch.id}` })),
+  };
+  const locations = business.branches.map((branch) => ({
+    '@type': 'GeneralContractor',
+    '@id': `${absolute('/hubungi')}#${branch.id}`,
+    name: `${business.name} – ${branch.title}`,
+    url: absolute('/hubungi'),
+    parentOrganization: { '@id': businessId },
+    telephone: branch.tel,
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: branch.address.replace(/, \d{5} [^,]+, Sabah$/, ''),
+      postalCode: branch.id === 'kk' ? '88100' : '91308',
+      addressLocality: branch.name,
+      addressRegion: 'Sabah',
+      addressCountry: 'MY',
+    },
+    areaServed: sabah,
+  }));
+  const website = { '@type': 'WebSite', '@id': websiteId, url: absolute('/'), name: business.name, inLanguage: 'ms-MY', publisher: { '@id': businessId } };
+  const webpage = { '@type': 'WebPage', '@id': `${url}#webpage`, url, name: route.title, description: route.description, inLanguage: 'ms-MY', isPartOf: { '@id': websiteId } };
+  const graph = [organization, ...locations, website, webpage];
+
+  if (route.path !== '/') {
+    const trail = breadcrumbs(route);
+    webpage.breadcrumb = { '@id': trail['@id'] };
+    graph.push(trail);
+  }
+  const service = serviceByRoute[route.id];
+  if (service) {
+    const id = `${url}#service`;
+    webpage.mainEntity = { '@id': id };
+    graph.push({ '@type': 'Service', '@id': id, name: service, serviceType: service, url, description: route.description, areaServed: sabah, provider: { '@id': businessId } });
+  }
+  return JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replaceAll('<', '\\u003c');
+}
+
+function documentHead(route, jsonLd, indexable) {
+  const url = absolute(route.path);
+  const title = route.id === 'home' ? `${route.title} | ${business.name}` : route.title;
+  const [label, image] = pagePresentation[route.id];
+  const imageUrl = absolute(`/assets/${image}.webp`);
+  const imageAlt = route.id === 'coverage' ? 'Peta liputan Sabah' : `Visual konsep ${label}`;
+
+  return `<title>${esc(title)}</title>
+  <meta name="description" content="${esc(route.description)}">
+  ${indexable ? '' : '<meta name="robots" content="noindex">'}
+  <link rel="canonical" href="${esc(url)}">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ms_MY">
+  <meta property="og:site_name" content="${esc(business.name)}">
+  <meta property="og:title" content="${esc(title)}">
+  <meta property="og:description" content="${esc(route.description)}">
+  <meta property="og:url" content="${esc(url)}">
+  <meta property="og:image" content="${esc(imageUrl)}">
+  <meta property="og:image:alt" content="${esc(imageAlt)}">
+  <meta name="twitter:card" content="summary_large_image">
+  ${jsonLd ? `<script type="application/ld+json">${jsonLd}</script>` : ''}`;
+}
+
+function document(page, head, content) {
+  return `<!doctype html>
+<html lang="ms-MY">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#061d49">
+  <link rel="icon" href="/assets/brand-mark.webp" type="image/webp">
+  <link rel="stylesheet" href="/css/site.css">
+  <script type="module" src="/js/site.mjs"></script>
+  ${head}
+</head>
+<body data-page="${esc(page)}">
+  ${header(page)}
+  <main id="main" tabindex="-1">${content}</main>
+  ${footer()}
+</body>
+</html>
+`;
+}
+
+export function securityHeaders(hashes = []) {
+  return {
+    'Content-Security-Policy': [
+      "default-src 'self'",
+      `script-src 'self'${hashes.length ? ` ${hashes.join(' ')}` : ''}`,
+      "style-src 'self'",
+      "img-src 'self' data:",
+      "font-src 'self'",
+      "connect-src 'self'",
+      "base-uri 'none'",
+      "object-src 'none'",
+      "frame-ancestors 'none'",
+      "form-action 'self'",
+    ].join('; '),
+    'Referrer-Policy': 'strict-origin-when-cross-origin',
+    'X-Content-Type-Options': 'nosniff',
+  };
+}
+
+function generatedHeaders(hashes) {
+  const common = Object.entries(securityHeaders(hashes)).map(([name, value]) => `  ${name}: ${value}`).join('\n');
+  const cache = ['/assets/*', '/css/*', '/js/*'].map((pattern) => `${pattern}\n  Cache-Control: public, max-age=3600`).join('\n\n');
+  return `/*\n${common}\n\n${cache}\n`;
+}
+
+async function copyFonts(stage) {
+  const target = join(stage, 'assets', 'fonts');
+  await mkdir(target, { recursive: true });
+  const fromPackage = (name, ...parts) => join(projectDirectory, 'node_modules', '@fontsource', name, ...parts);
+  await Promise.all(fontFiles.map(([name, weight, style]) => {
+    const filename = `${name}-${weight}${style === 'italic' ? '-italic' : ''}.woff2`;
+    return cp(fromPackage(name, 'files', `${name}-latin-${weight}-${style}.woff2`), join(target, filename));
+  }));
+  await Promise.all(['inter', 'libre-baskerville'].map((name) => cp(fromPackage(name, 'LICENSE'), join(target, `${name}-LICENSE.txt`))));
+}
+
+async function removeGenerated(directory) {
+  const target = resolve(directory);
+  const name = basename(target);
+  if (dirname(target) !== resolve(projectDirectory) || (name !== 'dist' && !name.startsWith('.site-build-'))) {
+    throw new Error(`Refusing to remove a directory outside the generated site paths: ${target}`);
+  }
+  await rm(target, { recursive: true, force: true });
+}
+
+export async function build() {
+  const stage = await mkdtemp(join(projectDirectory, '.site-build-'));
+  const hashes = [];
+  const indexableRoutes = routes.filter(({ id }) => id !== 'privacy');
+
+  try {
+    await cp(join(projectDirectory, 'public'), stage, { recursive: true });
+    await copyFonts(stage);
+
+    for (const route of routes) {
+      const indexable = route.id !== 'privacy';
+      const jsonLd = indexable ? structuredData(route) : '';
+      if (jsonLd) hashes.push(`'sha256-${createHash('sha256').update(jsonLd).digest('base64')}'`);
+      const folder = join(stage, route.path.slice(1));
+      await mkdir(folder, { recursive: true });
+      await writeFile(join(folder, 'index.html'), document(route.id, documentHead(route, jsonLd, indexable), pageRenderers[route.id]()));
+    }
+
+    const notFound = '<section class="section"><div class="shell"><p>404</p><h1>Halaman tidak ditemui.</h1><p>Pilih Utama atau terokai servis kami untuk meneruskan.</p><a class="button" href="/">Kembali ke Utama</a></div></section>';
+    await writeFile(join(stage, '404.html'), document('404', `<title>Halaman tidak ditemui | ${esc(business.name)}</title>\n  <meta name="robots" content="noindex">`, notFound));
+
+    const sitemap = indexableRoutes.map(({ path }) => `  <url><loc>${esc(absolute(path))}</loc></url>`).join('\n');
+    await Promise.all([
+      writeFile(join(stage, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${absolute('/sitemap.xml')}\n`),
+      writeFile(join(stage, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemap}\n</urlset>\n`),
+      writeFile(join(stage, '_headers'), generatedHeaders(hashes)),
+      writeFile(join(stage, '_redirects'), ['/index.html / 301', ...routes.filter(route => route.path !== '/').flatMap(route => [`${route.path}.html ${route.path} 301`, `${route.path}/index.html ${route.path} 301`])].join('\n') + '\n'),
+    ]);
+
+    await removeGenerated(outputDirectory);
+    await rename(stage, outputDirectory);
+  } finally {
+    await removeGenerated(stage);
+  }
+
+  console.log(`Built ${routes.length} pages plus the 404 page in ${outputDirectory}`);
+  return outputDirectory;
+}
+
+export async function previewHeaders() {
+  const text = await readFile(join(outputDirectory, '_headers'), 'utf8');
+  const general = text.split('\n\n')[0].split('\n').slice(1);
+  return Object.fromEntries(general.map((line) => {
+    const separator = line.indexOf(':');
+    return [line.slice(0, separator).trim(), line.slice(separator + 1).trim()];
+  }));
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) await build();

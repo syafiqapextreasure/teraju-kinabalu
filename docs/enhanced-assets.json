@@ -1,0 +1,436 @@
+{
+  "assets": [
+    {
+      "name": "kitchen",
+      "source": "assets/raw/gallery-enhanced.png",
+      "originalDimensions": {
+        "width": 1536,
+        "height": 1024
+      },
+      "crop": {
+        "left": 0,
+        "top": 0,
+        "width": 768,
+        "height": 512
+      },
+      "output": "public/assets/kitchen.webp",
+      "bytes": 434314,
+      "provenance": "Generated illustrative concept sheet; extracted quadrant; not a photograph of a completed project.",
+      "processing": "Native 768 × 512 pixel quadrant, lossless WebP, no resizing or retouching."
+    },
+    {
+      "name": "bedroom",
+      "source": "assets/raw/gallery-enhanced.png",
+      "originalDimensions": {
+        "width": 1536,
+        "height": 1024
+      },
+      "crop": {
+        "left": 768,
+        "top": 0,
+        "width": 768,
+        "height": 512
+      },
+      "output": "public/assets/bedroom.webp",
+      "bytes": 471156,
+      "provenance": "Generated illustrative concept sheet; extracted quadrant; not a photograph of a completed project.",
+      "processing": "Native 768 × 512 pixel quadrant, lossless WebP, no resizing or retouching."
+    },
+    {
+      "name": "bathroom",
+      "source": "assets/raw/gallery-enhanced.png",
+      "originalDimensions": {
+        "width": 1536,
+        "height": 1024
+      },
+      "crop": {
+        "left": 0,
+        "top": 512,
+        "width": 768,
+        "height": 512
+      },
+      "output": "public/assets/bathroom.webp",
+      "bytes": 466392,
+      "provenance": "Generated illustrative concept sheet; extracted quadrant; not a photograph of a completed project.",
+      "processing": "Native 768 × 512 pixel quadrant, lossless WebP, no resizing or retouching."
+    },
+    {
+      "name": "wardrobe",
+      "source": "assets/raw/gallery-enhanced.png",
+      "originalDimensions": {
+        "width": 1536,
+        "height": 1024
+      },
+      "crop": {
+        "left": 768,
+        "top": 512,
+        "width": 768,
+        "height": 512
+      },
+      "output": "public/assets/wardrobe.webp",
+      "bytes": 489614,
+      "provenance": "Generated illustrative concept sheet; extracted quadrant; not a photograph of a completed project.",
+      "processing": "Native 768 × 512 pixel quadrant, lossless WebP, no resizing or retouching."
+    },
+    {
+      "name": "single-storey",
+      "source": "assets/raw/property-enhanced.png",
+      "originalDimensions": {
+        "width": 1536,
+        "height": 1024
+      },
+      "crop": {
+        "left": 0,
+        "top": 0,
+        "width": 768,
+        "height": 512
+      },
+      "output": "public/assets/single-storey.webp",
+      "bytes": 582114,
+      "provenance": "Generated illustrative concept sheet; extracted quadrant; not a photograph of a completed project.",
+      "processing": "Native 768 × 512 pixel quadrant, lossless WebP, no resizing or retouching."
+    },
+    {
+      "name": "commercial",
+      "source": "assets/raw/property-enhanced.png",
+      "originalDimensions": {
+        "width": 1536,
+        "height": 1024
+      },
+      "crop": {
+        "left": 768,
+        "top": 0,
+        "width": 768,
+        "height": 512
+      },
+      "output": "public/assets/commercial.webp",
+      "bytes": 571804,
+      "provenance": "Generated illustrative concept sheet; extracted quadrant; not a photograph of a completed project.",
+      "processing": "Native 768 × 512 pixel quadrant, lossless WebP, no resizing or retouching."
+    },
+    {
+      "name": "office",
+      "source": "assets/raw/property-enhanced.png",
+      "originalDimensions": {
+        "width": 1536,
+        "height": 1024
+      },
+      "crop": {
+        "left": 0,
+        "top": 512,
+        "width": 768,
+        "height": 512
+      },
+      "output": "public/assets/office.webp",
+      "bytes": 458398,
+      "provenance": "Generated illustrative concept sheet; extracted quadrant; not a photograph of a completed project.",
+      "processing": "Native 768 × 512 pixel quadrant, lossless WebP, no resizing or retouching."
+    },
+    {
+      "name": "paver",
+      "source": "assets/raw/property-enhanced.png",
+      "originalDimensions": {
+        "width": 1536,
+        "height": 1024
+      },
+      "crop": {
+        "left": 768,
+        "top": 512,
+        "width": 768,
+        "height": 512
+      },
+      "output": "public/assets/paver.webp",
+      "bytes": 589988,
+      "provenance": "Generated illustrative concept sheet; extracted quadrant; not a photograph of a completed project.",
+      "processing": "Native 768 × 512 pixel quadrant, lossless WebP, no resizing or retouching."
+    },
+    {
+      "name": "epoxy-basic",
+      "source": "assets/raw/epoxy-enhanced.png",
+      "originalDimensions": {
+        "width": 1536,
+        "height": 1024
+      },
+      "crop": {
+        "left": 0,
+        "top": 0,
+        "width": 768,
+        "height": 512
+      },
+      "output": "public/assets/epoxy-basic.webp",
+      "bytes": 376612,
+      "provenance": "Generated illustrative concept sheet; extracted quadrant; not a photograph of a completed project.",
+      "processing": "Native 768 × 512 pixel quadrant, lossless WebP, no resizing or retouching."
+    },
+    {
+      "name": "epoxy-antislip",
+      "source": "assets/raw/epoxy-enhanced.png",
+      "originalDimensions": {
+        "width": 1536,
+        "height": 1024
+      },
+      "crop": {
+        "left": 768,
+        "top": 0,
+        "width": 768,
+        "height": 512
+      },
+      "output": "public/assets/epoxy-antislip.webp",
+      "bytes": 472532,
+      "provenance": "Generated illustrative concept sheet; extracted quadrant; not a photograph of a completed project.",
+      "processing": "Native 768 × 512 pixel quadrant, lossless WebP, no resizing or retouching."
+    },
+    {
+      "name": "epoxy-uv",
+      "source": "assets/raw/epoxy-enhanced.png",
+      "originalDimensions": {
+        "width": 1536,
+        "height": 1024
+      },
+      "crop": {
+        "left": 0,
+        "top": 512,
+        "width": 768,
+        "height": 512
+      },
+      "output": "public/assets/epoxy-uv.webp",
+      "bytes": 502078,
+      "provenance": "Generated illustrative concept sheet; extracted quadrant; not a photograph of a completed project.",
+      "processing": "Native 768 × 512 pixel quadrant, lossless WebP, no resizing or retouching."
+    },
+    {
+      "name": "epoxy-flake",
+      "source": "assets/raw/epoxy-enhanced.png",
+      "originalDimensions": {
+        "width": 1536,
+        "height": 1024
+      },
+      "crop": {
+        "left": 768,
+        "top": 512,
+        "width": 768,
+        "height": 512
+      },
+      "output": "public/assets/epoxy-flake.webp",
+      "bytes": 561430,
+      "provenance": "Generated illustrative concept sheet; extracted quadrant; not a photograph of a completed project.",
+      "processing": "Native 768 × 512 pixel quadrant, lossless WebP, no resizing or retouching."
+    },
+    {
+      "name": "pvc-standard",
+      "source": "assets/raw/ceiling-enhanced.png",
+      "originalDimensions": {
+        "width": 1536,
+        "height": 1024
+      },
+      "crop": {
+        "left": 0,
+        "top": 0,
+        "width": 768,
+        "height": 512
+      },
+      "output": "public/assets/pvc-standard.webp",
+      "bytes": 341290,
+      "provenance": "Generated illustrative concept sheet; extracted quadrant; not a photograph of a completed project.",
+      "processing": "Native 768 × 512 pixel quadrant, lossless WebP, no resizing or retouching."
+    },
+    {
+      "name": "pvc-wood",
+      "source": "assets/raw/ceiling-enhanced.png",
+      "originalDimensions": {
+        "width": 1536,
+        "height": 1024
+      },
+      "crop": {
+        "left": 768,
+        "top": 0,
+        "width": 768,
+        "height": 512
+      },
+      "output": "public/assets/pvc-wood.webp",
+      "bytes": 458968,
+      "provenance": "Generated illustrative concept sheet; extracted quadrant; not a photograph of a completed project.",
+      "processing": "Native 768 × 512 pixel quadrant, lossless WebP, no resizing or retouching."
+    },
+    {
+      "name": "pvc-premium",
+      "source": "assets/raw/ceiling-enhanced.png",
+      "originalDimensions": {
+        "width": 1536,
+        "height": 1024
+      },
+      "crop": {
+        "left": 0,
+        "top": 512,
+        "width": 768,
+        "height": 512
+      },
+      "output": "public/assets/pvc-premium.webp",
+      "bytes": 320474,
+      "provenance": "Generated illustrative concept sheet; extracted quadrant; not a photograph of a completed project.",
+      "processing": "Native 768 × 512 pixel quadrant, lossless WebP, no resizing or retouching."
+    },
+    {
+      "name": "pvc-fluted",
+      "source": "assets/raw/ceiling-enhanced.png",
+      "originalDimensions": {
+        "width": 1536,
+        "height": 1024
+      },
+      "crop": {
+        "left": 768,
+        "top": 512,
+        "width": 768,
+        "height": 512
+      },
+      "output": "public/assets/pvc-fluted.webp",
+      "bytes": 400742,
+      "provenance": "Generated illustrative concept sheet; extracted quadrant; not a photograph of a completed project.",
+      "processing": "Native 768 × 512 pixel quadrant, lossless WebP, no resizing or retouching."
+    },
+    {
+      "name": "pvc-soffit",
+      "source": "assets/raw/utility-enhanced.png",
+      "originalDimensions": {
+        "width": 1536,
+        "height": 1024
+      },
+      "crop": {
+        "left": 0,
+        "top": 0,
+        "width": 768,
+        "height": 512
+      },
+      "output": "public/assets/pvc-soffit.webp",
+      "bytes": 480892,
+      "provenance": "Generated illustrative concept sheet; extracted quadrant; not a photograph of a completed project.",
+      "processing": "Native 768 × 512 pixel quadrant, lossless WebP, no resizing or retouching."
+    },
+    {
+      "name": "pump",
+      "source": "assets/raw/utility-enhanced.png",
+      "originalDimensions": {
+        "width": 1536,
+        "height": 1024
+      },
+      "crop": {
+        "left": 768,
+        "top": 0,
+        "width": 768,
+        "height": 512
+      },
+      "output": "public/assets/pump.webp",
+      "bytes": 505570,
+      "provenance": "Generated illustrative concept sheet; extracted quadrant; not a photograph of a completed project.",
+      "processing": "Native 768 × 512 pixel quadrant, lossless WebP, no resizing or retouching."
+    },
+    {
+      "name": "tinted",
+      "source": "assets/raw/utility-enhanced.png",
+      "originalDimensions": {
+        "width": 1536,
+        "height": 1024
+      },
+      "crop": {
+        "left": 0,
+        "top": 512,
+        "width": 768,
+        "height": 512
+      },
+      "output": "public/assets/tinted.webp",
+      "bytes": 520736,
+      "provenance": "Generated illustrative concept sheet; extracted quadrant; not a photograph of a completed project.",
+      "processing": "Native 768 × 512 pixel quadrant, lossless WebP, no resizing or retouching."
+    },
+    {
+      "name": "unfinished",
+      "source": "assets/raw/utility-enhanced.png",
+      "originalDimensions": {
+        "width": 1536,
+        "height": 1024
+      },
+      "crop": {
+        "left": 768,
+        "top": 512,
+        "width": 768,
+        "height": 512
+      },
+      "output": "public/assets/unfinished.webp",
+      "bytes": 421854,
+      "provenance": "Generated illustrative concept sheet; extracted quadrant; not a photograph of a completed project.",
+      "processing": "Native 768 × 512 pixel quadrant, lossless WebP, no resizing or retouching."
+    },
+    {
+      "name": "construction-frame",
+      "source": "assets/raw/rooms-enhanced.png",
+      "originalDimensions": {
+        "width": 1536,
+        "height": 1024
+      },
+      "crop": {
+        "left": 0,
+        "top": 0,
+        "width": 768,
+        "height": 512
+      },
+      "output": "public/assets/construction-frame.webp",
+      "bytes": 547930,
+      "provenance": "Generated illustrative concept sheet; extracted quadrant; not a photograph of a completed project.",
+      "processing": "Native 768 × 512 pixel quadrant, lossless WebP, no resizing or retouching."
+    },
+    {
+      "name": "plaster-room",
+      "source": "assets/raw/rooms-enhanced.png",
+      "originalDimensions": {
+        "width": 1536,
+        "height": 1024
+      },
+      "crop": {
+        "left": 768,
+        "top": 0,
+        "width": 768,
+        "height": 512
+      },
+      "output": "public/assets/plaster-room.webp",
+      "bytes": 413706,
+      "provenance": "Generated illustrative concept sheet; extracted quadrant; not a photograph of a completed project.",
+      "processing": "Native 768 × 512 pixel quadrant, lossless WebP, no resizing or retouching."
+    },
+    {
+      "name": "hotel-lobby",
+      "source": "assets/raw/rooms-enhanced.png",
+      "originalDimensions": {
+        "width": 1536,
+        "height": 1024
+      },
+      "crop": {
+        "left": 0,
+        "top": 512,
+        "width": 768,
+        "height": 512
+      },
+      "output": "public/assets/hotel-lobby.webp",
+      "bytes": 501726,
+      "provenance": "Generated illustrative concept sheet; extracted quadrant; not a photograph of a completed project.",
+      "processing": "Native 768 × 512 pixel quadrant, lossless WebP, no resizing or retouching."
+    },
+    {
+      "name": "hotel-corridor",
+      "source": "assets/raw/rooms-enhanced.png",
+      "originalDimensions": {
+        "width": 1536,
+        "height": 1024
+      },
+      "crop": {
+        "left": 768,
+        "top": 512,
+        "width": 768,
+        "height": 512
+      },
+      "output": "public/assets/hotel-corridor.webp",
+      "bytes": 441418,
+      "provenance": "Generated illustrative concept sheet; extracted quadrant; not a photograph of a completed project.",
+      "processing": "Native 768 × 512 pixel quadrant, lossless WebP, no resizing or retouching."
+    }
+  ]
+}

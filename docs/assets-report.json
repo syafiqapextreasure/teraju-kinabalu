@@ -1,0 +1,857 @@
+{
+  "source": "assets/raw",
+  "processing": "Lossless WebP, responsive hero variants downsampled from original; atlas cells extracted and alpha retained.",
+  "images": [
+    {
+      "source": "brand-mark.png",
+      "output": "public/assets/brand-mark.webp",
+      "kind": "trimmed brand",
+      "width": 999,
+      "height": 415,
+      "alpha": true,
+      "bytes": 119970
+    },
+    {
+      "source": "hero-about.png",
+      "output": "public/assets/hero-about.webp",
+      "kind": "original dimensions",
+      "width": 1536,
+      "height": 1024,
+      "alpha": false,
+      "bytes": 1539118
+    },
+    {
+      "source": "hero-about.png",
+      "output": "public/assets/hero-about-640.webp",
+      "kind": "responsive",
+      "width": 640,
+      "height": 427,
+      "alpha": false,
+      "bytes": 327772
+    },
+    {
+      "source": "hero-about.png",
+      "output": "public/assets/hero-about-1024.webp",
+      "kind": "responsive",
+      "width": 1024,
+      "height": 683,
+      "alpha": false,
+      "bytes": 778076
+    },
+    {
+      "source": "hero-aircond.png",
+      "output": "public/assets/hero-aircond.webp",
+      "kind": "original dimensions",
+      "width": 1536,
+      "height": 1024,
+      "alpha": false,
+      "bytes": 1429814
+    },
+    {
+      "source": "hero-aircond.png",
+      "output": "public/assets/hero-aircond-640.webp",
+      "kind": "responsive",
+      "width": 640,
+      "height": 427,
+      "alpha": false,
+      "bytes": 266762
+    },
+    {
+      "source": "hero-aircond.png",
+      "output": "public/assets/hero-aircond-1024.webp",
+      "kind": "responsive",
+      "width": 1024,
+      "height": 683,
+      "alpha": false,
+      "bytes": 679032
+    },
+    {
+      "source": "hero-build.png",
+      "output": "public/assets/hero-build.webp",
+      "kind": "original dimensions",
+      "width": 1536,
+      "height": 1024,
+      "alpha": false,
+      "bytes": 2076200
+    },
+    {
+      "source": "hero-build.png",
+      "output": "public/assets/hero-build-640.webp",
+      "kind": "responsive",
+      "width": 640,
+      "height": 427,
+      "alpha": false,
+      "bytes": 403476
+    },
+    {
+      "source": "hero-build.png",
+      "output": "public/assets/hero-build-1024.webp",
+      "kind": "responsive",
+      "width": 1024,
+      "height": 683,
+      "alpha": false,
+      "bytes": 987644
+    },
+    {
+      "source": "hero-ceiling.png",
+      "output": "public/assets/hero-ceiling.webp",
+      "kind": "original dimensions",
+      "width": 1536,
+      "height": 1024,
+      "alpha": false,
+      "bytes": 1573126
+    },
+    {
+      "source": "hero-ceiling.png",
+      "output": "public/assets/hero-ceiling-640.webp",
+      "kind": "responsive",
+      "width": 640,
+      "height": 427,
+      "alpha": false,
+      "bytes": 296832
+    },
+    {
+      "source": "hero-ceiling.png",
+      "output": "public/assets/hero-ceiling-1024.webp",
+      "kind": "responsive",
+      "width": 1024,
+      "height": 683,
+      "alpha": false,
+      "bytes": 752522
+    },
+    {
+      "source": "hero-civil.png",
+      "output": "public/assets/hero-civil.webp",
+      "kind": "original dimensions",
+      "width": 1536,
+      "height": 1024,
+      "alpha": false,
+      "bytes": 2136860
+    },
+    {
+      "source": "hero-civil.png",
+      "output": "public/assets/hero-civil-640.webp",
+      "kind": "responsive",
+      "width": 640,
+      "height": 427,
+      "alpha": false,
+      "bytes": 419926
+    },
+    {
+      "source": "hero-civil.png",
+      "output": "public/assets/hero-civil-1024.webp",
+      "kind": "responsive",
+      "width": 1024,
+      "height": 683,
+      "alpha": false,
+      "bytes": 1031320
+    },
+    {
+      "source": "hero-contact.png",
+      "output": "public/assets/hero-contact.webp",
+      "kind": "original dimensions",
+      "width": 1536,
+      "height": 1024,
+      "alpha": false,
+      "bytes": 2302108
+    },
+    {
+      "source": "hero-contact.png",
+      "output": "public/assets/hero-contact-640.webp",
+      "kind": "responsive",
+      "width": 640,
+      "height": 427,
+      "alpha": false,
+      "bytes": 431870
+    },
+    {
+      "source": "hero-contact.png",
+      "output": "public/assets/hero-contact-1024.webp",
+      "kind": "responsive",
+      "width": 1024,
+      "height": 683,
+      "alpha": false,
+      "bytes": 1082712
+    },
+    {
+      "source": "hero-floor.png",
+      "output": "public/assets/hero-floor.webp",
+      "kind": "original dimensions",
+      "width": 1536,
+      "height": 1024,
+      "alpha": false,
+      "bytes": 2025830
+    },
+    {
+      "source": "hero-floor.png",
+      "output": "public/assets/hero-floor-640.webp",
+      "kind": "responsive",
+      "width": 640,
+      "height": 427,
+      "alpha": false,
+      "bytes": 356288
+    },
+    {
+      "source": "hero-floor.png",
+      "output": "public/assets/hero-floor-1024.webp",
+      "kind": "responsive",
+      "width": 1024,
+      "height": 683,
+      "alpha": false,
+      "bytes": 928532
+    },
+    {
+      "source": "hero-home.png",
+      "output": "public/assets/hero-home.webp",
+      "kind": "original dimensions",
+      "width": 1536,
+      "height": 1024,
+      "alpha": false,
+      "bytes": 2229582
+    },
+    {
+      "source": "hero-home.png",
+      "output": "public/assets/hero-home-640.webp",
+      "kind": "responsive",
+      "width": 640,
+      "height": 427,
+      "alpha": false,
+      "bytes": 432270
+    },
+    {
+      "source": "hero-home.png",
+      "output": "public/assets/hero-home-1024.webp",
+      "kind": "responsive",
+      "width": 1024,
+      "height": 683,
+      "alpha": false,
+      "bytes": 1063778
+    },
+    {
+      "source": "hero-hotel.png",
+      "output": "public/assets/hero-hotel.webp",
+      "kind": "original dimensions",
+      "width": 1536,
+      "height": 1024,
+      "alpha": false,
+      "bytes": 1874580
+    },
+    {
+      "source": "hero-hotel.png",
+      "output": "public/assets/hero-hotel-640.webp",
+      "kind": "responsive",
+      "width": 640,
+      "height": 427,
+      "alpha": false,
+      "bytes": 330526
+    },
+    {
+      "source": "hero-hotel.png",
+      "output": "public/assets/hero-hotel-1024.webp",
+      "kind": "responsive",
+      "width": 1024,
+      "height": 683,
+      "alpha": false,
+      "bytes": 859722
+    },
+    {
+      "source": "hero-interior.png",
+      "output": "public/assets/hero-interior.webp",
+      "kind": "original dimensions",
+      "width": 1536,
+      "height": 1024,
+      "alpha": false,
+      "bytes": 1992260
+    },
+    {
+      "source": "hero-interior.png",
+      "output": "public/assets/hero-interior-640.webp",
+      "kind": "responsive",
+      "width": 640,
+      "height": 427,
+      "alpha": false,
+      "bytes": 384518
+    },
+    {
+      "source": "hero-interior.png",
+      "output": "public/assets/hero-interior-1024.webp",
+      "kind": "responsive",
+      "width": 1024,
+      "height": 683,
+      "alpha": false,
+      "bytes": 960536
+    },
+    {
+      "source": "hero-privacy.png",
+      "output": "public/assets/hero-privacy.webp",
+      "kind": "original dimensions",
+      "width": 1536,
+      "height": 1024,
+      "alpha": false,
+      "bytes": 2192980
+    },
+    {
+      "source": "hero-privacy.png",
+      "output": "public/assets/hero-privacy-640.webp",
+      "kind": "responsive",
+      "width": 640,
+      "height": 427,
+      "alpha": false,
+      "bytes": 422680
+    },
+    {
+      "source": "hero-privacy.png",
+      "output": "public/assets/hero-privacy-1024.webp",
+      "kind": "responsive",
+      "width": 1024,
+      "height": 683,
+      "alpha": false,
+      "bytes": 1039400
+    },
+    {
+      "source": "hero-renovation.png",
+      "output": "public/assets/hero-renovation.webp",
+      "kind": "original dimensions",
+      "width": 1536,
+      "height": 1024,
+      "alpha": false,
+      "bytes": 1951820
+    },
+    {
+      "source": "hero-renovation.png",
+      "output": "public/assets/hero-renovation-640.webp",
+      "kind": "responsive",
+      "width": 640,
+      "height": 427,
+      "alpha": false,
+      "bytes": 365178
+    },
+    {
+      "source": "hero-renovation.png",
+      "output": "public/assets/hero-renovation-1024.webp",
+      "kind": "responsive",
+      "width": 1024,
+      "height": 683,
+      "alpha": false,
+      "bytes": 925366
+    },
+    {
+      "source": "hero-support.png",
+      "output": "public/assets/hero-support.webp",
+      "kind": "original dimensions",
+      "width": 1536,
+      "height": 1024,
+      "alpha": false,
+      "bytes": 1995318
+    },
+    {
+      "source": "hero-support.png",
+      "output": "public/assets/hero-support-640.webp",
+      "kind": "responsive",
+      "width": 640,
+      "height": 427,
+      "alpha": false,
+      "bytes": 375436
+    },
+    {
+      "source": "hero-support.png",
+      "output": "public/assets/hero-support-1024.webp",
+      "kind": "responsive",
+      "width": 1024,
+      "height": 683,
+      "alpha": false,
+      "bytes": 944824
+    },
+    {
+      "source": "navy-contours.png",
+      "output": "public/assets/navy-contours.webp",
+      "kind": "original dimensions",
+      "width": 1536,
+      "height": 1024,
+      "alpha": false,
+      "bytes": 913640
+    },
+    {
+      "source": "sabah-map.png",
+      "output": "public/assets/sabah-map.webp",
+      "kind": "original dimensions",
+      "width": 1536,
+      "height": 1024,
+      "alpha": true,
+      "bytes": 792194
+    }
+  ],
+  "icons": [
+    {
+      "name": "home",
+      "source": "icon-atlas.png",
+      "cell": {
+        "left": 0,
+        "top": 0,
+        "width": 229,
+        "height": 229
+      },
+      "output": "public/assets/icon-home.webp",
+      "width": 128,
+      "height": 128,
+      "alpha": true
+    },
+    {
+      "name": "sofa",
+      "source": "icon-atlas.png",
+      "cell": {
+        "left": 229,
+        "top": 0,
+        "width": 229,
+        "height": 229
+      },
+      "output": "public/assets/icon-sofa.webp",
+      "width": 128,
+      "height": 128,
+      "alpha": true
+    },
+    {
+      "name": "tools",
+      "source": "icon-atlas.png",
+      "cell": {
+        "left": 458,
+        "top": 0,
+        "width": 229,
+        "height": 229
+      },
+      "output": "public/assets/icon-tools.webp",
+      "width": 128,
+      "height": 128,
+      "alpha": true
+    },
+    {
+      "name": "hardhat",
+      "source": "icon-atlas.png",
+      "cell": {
+        "left": 687,
+        "top": 0,
+        "width": 229,
+        "height": 229
+      },
+      "output": "public/assets/icon-hardhat.webp",
+      "width": 128,
+      "height": 128,
+      "alpha": true
+    },
+    {
+      "name": "location",
+      "source": "icon-atlas.png",
+      "cell": {
+        "left": 916,
+        "top": 0,
+        "width": 229,
+        "height": 229
+      },
+      "output": "public/assets/icon-location.webp",
+      "width": 128,
+      "height": 128,
+      "alpha": true
+    },
+    {
+      "name": "calculator",
+      "source": "icon-atlas.png",
+      "cell": {
+        "left": 1145,
+        "top": 0,
+        "width": 229,
+        "height": 229
+      },
+      "output": "public/assets/icon-calculator.webp",
+      "width": 128,
+      "height": 128,
+      "alpha": true
+    },
+    {
+      "name": "cabinet",
+      "source": "icon-atlas.png",
+      "cell": {
+        "left": 0,
+        "top": 229,
+        "width": 229,
+        "height": 229
+      },
+      "output": "public/assets/icon-cabinet.webp",
+      "width": 128,
+      "height": 128,
+      "alpha": true
+    },
+    {
+      "name": "floor",
+      "source": "icon-atlas.png",
+      "cell": {
+        "left": 229,
+        "top": 229,
+        "width": 229,
+        "height": 229
+      },
+      "output": "public/assets/icon-floor.webp",
+      "width": 128,
+      "height": 128,
+      "alpha": true
+    },
+    {
+      "name": "ceiling",
+      "source": "icon-atlas.png",
+      "cell": {
+        "left": 458,
+        "top": 229,
+        "width": 229,
+        "height": 229
+      },
+      "output": "public/assets/icon-ceiling.webp",
+      "width": 128,
+      "height": 128,
+      "alpha": true
+    },
+    {
+      "name": "faucet",
+      "source": "icon-atlas.png",
+      "cell": {
+        "left": 687,
+        "top": 229,
+        "width": 229,
+        "height": 229
+      },
+      "output": "public/assets/icon-faucet.webp",
+      "width": 128,
+      "height": 128,
+      "alpha": true
+    },
+    {
+      "name": "aircond",
+      "source": "icon-atlas.png",
+      "cell": {
+        "left": 916,
+        "top": 229,
+        "width": 229,
+        "height": 229
+      },
+      "output": "public/assets/icon-aircond.webp",
+      "width": 128,
+      "height": 128,
+      "alpha": true
+    },
+    {
+      "name": "tinted",
+      "source": "icon-atlas.png",
+      "cell": {
+        "left": 1145,
+        "top": 229,
+        "width": 229,
+        "height": 229
+      },
+      "output": "public/assets/icon-tinted.webp",
+      "width": 128,
+      "height": 128,
+      "alpha": true
+    },
+    {
+      "name": "pump",
+      "source": "icon-atlas.png",
+      "cell": {
+        "left": 0,
+        "top": 458,
+        "width": 229,
+        "height": 229
+      },
+      "output": "public/assets/icon-pump.webp",
+      "width": 128,
+      "height": 128,
+      "alpha": true
+    },
+    {
+      "name": "shower",
+      "source": "icon-atlas.png",
+      "cell": {
+        "left": 229,
+        "top": 458,
+        "width": 229,
+        "height": 229
+      },
+      "output": "public/assets/icon-shower.webp",
+      "width": 128,
+      "height": 128,
+      "alpha": true
+    },
+    {
+      "name": "bed",
+      "source": "icon-atlas.png",
+      "cell": {
+        "left": 458,
+        "top": 458,
+        "width": 229,
+        "height": 229
+      },
+      "output": "public/assets/icon-bed.webp",
+      "width": 128,
+      "height": 128,
+      "alpha": true
+    },
+    {
+      "name": "office",
+      "source": "icon-atlas.png",
+      "cell": {
+        "left": 687,
+        "top": 458,
+        "width": 229,
+        "height": 229
+      },
+      "output": "public/assets/icon-office.webp",
+      "width": 128,
+      "height": 128,
+      "alpha": true
+    },
+    {
+      "name": "roller",
+      "source": "icon-atlas.png",
+      "cell": {
+        "left": 916,
+        "top": 458,
+        "width": 229,
+        "height": 229
+      },
+      "output": "public/assets/icon-roller.webp",
+      "width": 128,
+      "height": 128,
+      "alpha": true
+    },
+    {
+      "name": "blueprint",
+      "source": "icon-atlas.png",
+      "cell": {
+        "left": 1145,
+        "top": 458,
+        "width": 229,
+        "height": 229
+      },
+      "output": "public/assets/icon-blueprint.webp",
+      "width": 128,
+      "height": 128,
+      "alpha": true
+    },
+    {
+      "name": "shield",
+      "source": "icon-atlas.png",
+      "cell": {
+        "left": 0,
+        "top": 687,
+        "width": 229,
+        "height": 229
+      },
+      "output": "public/assets/icon-shield.webp",
+      "width": 128,
+      "height": 128,
+      "alpha": true
+    },
+    {
+      "name": "clock",
+      "source": "icon-atlas.png",
+      "cell": {
+        "left": 229,
+        "top": 687,
+        "width": 229,
+        "height": 229
+      },
+      "output": "public/assets/icon-clock.webp",
+      "width": 128,
+      "height": 128,
+      "alpha": true
+    },
+    {
+      "name": "ruler",
+      "source": "icon-atlas.png",
+      "cell": {
+        "left": 458,
+        "top": 687,
+        "width": 229,
+        "height": 229
+      },
+      "output": "public/assets/icon-ruler.webp",
+      "width": 128,
+      "height": 128,
+      "alpha": true
+    },
+    {
+      "name": "layers",
+      "source": "icon-atlas.png",
+      "cell": {
+        "left": 687,
+        "top": 687,
+        "width": 229,
+        "height": 229
+      },
+      "output": "public/assets/icon-layers.webp",
+      "width": 128,
+      "height": 128,
+      "alpha": true
+    },
+    {
+      "name": "key",
+      "source": "icon-atlas.png",
+      "cell": {
+        "left": 916,
+        "top": 687,
+        "width": 229,
+        "height": 229
+      },
+      "output": "public/assets/icon-key.webp",
+      "width": 128,
+      "height": 128,
+      "alpha": true
+    },
+    {
+      "name": "dialogue",
+      "source": "icon-atlas.png",
+      "cell": {
+        "left": 1145,
+        "top": 687,
+        "width": 229,
+        "height": 229
+      },
+      "output": "public/assets/icon-dialogue.webp",
+      "width": 128,
+      "height": 128,
+      "alpha": true
+    },
+    {
+      "name": "sun",
+      "source": "icon-atlas.png",
+      "cell": {
+        "left": 0,
+        "top": 916,
+        "width": 229,
+        "height": 229
+      },
+      "output": "public/assets/icon-sun.webp",
+      "width": 128,
+      "height": 128,
+      "alpha": true
+    },
+    {
+      "name": "leaf",
+      "source": "icon-atlas.png",
+      "cell": {
+        "left": 229,
+        "top": 916,
+        "width": 229,
+        "height": 229
+      },
+      "output": "public/assets/icon-leaf.webp",
+      "width": 128,
+      "height": 128,
+      "alpha": true
+    },
+    {
+      "name": "excavator",
+      "source": "icon-atlas.png",
+      "cell": {
+        "left": 458,
+        "top": 916,
+        "width": 229,
+        "height": 229
+      },
+      "output": "public/assets/icon-excavator.webp",
+      "width": 128,
+      "height": 128,
+      "alpha": true
+    },
+    {
+      "name": "parking",
+      "source": "icon-atlas.png",
+      "cell": {
+        "left": 687,
+        "top": 916,
+        "width": 229,
+        "height": 229
+      },
+      "output": "public/assets/icon-parking.webp",
+      "width": 128,
+      "height": 128,
+      "alpha": true
+    },
+    {
+      "name": "phone",
+      "source": "icon-atlas.png",
+      "cell": {
+        "left": 916,
+        "top": 916,
+        "width": 229,
+        "height": 229
+      },
+      "output": "public/assets/icon-phone.webp",
+      "width": 128,
+      "height": 128,
+      "alpha": true
+    },
+    {
+      "name": "map",
+      "source": "icon-atlas.png",
+      "cell": {
+        "left": 1145,
+        "top": 916,
+        "width": 229,
+        "height": 229
+      },
+      "output": "public/assets/icon-map.webp",
+      "width": 128,
+      "height": 128,
+      "alpha": true
+    }
+  ],
+  "fonts": [
+    {
+      "family": "libre-baskerville",
+      "weight": 400,
+      "style": "normal",
+      "source": "@fontsource/libre-baskerville/files/libre-baskerville-latin-400-normal.woff2",
+      "output": "public/assets/fonts/libre-baskerville-400.woff2"
+    },
+    {
+      "family": "libre-baskerville",
+      "weight": 700,
+      "style": "normal",
+      "source": "@fontsource/libre-baskerville/files/libre-baskerville-latin-700-normal.woff2",
+      "output": "public/assets/fonts/libre-baskerville-700.woff2"
+    },
+    {
+      "family": "libre-baskerville",
+      "weight": 400,
+      "style": "italic",
+      "source": "@fontsource/libre-baskerville/files/libre-baskerville-latin-400-italic.woff2",
+      "output": "public/assets/fonts/libre-baskerville-400-italic.woff2"
+    },
+    {
+      "family": "inter",
+      "weight": 400,
+      "style": "normal",
+      "source": "@fontsource/inter/files/inter-latin-400-normal.woff2",
+      "output": "public/assets/fonts/inter-400.woff2"
+    },
+    {
+      "family": "inter",
+      "weight": 500,
+      "style": "normal",
+      "source": "@fontsource/inter/files/inter-latin-500-normal.woff2",
+      "output": "public/assets/fonts/inter-500.woff2"
+    },
+    {
+      "family": "inter",
+      "weight": 600,
+      "style": "normal",
+      "source": "@fontsource/inter/files/inter-latin-600-normal.woff2",
+      "output": "public/assets/fonts/inter-600.woff2"
+    },
+    {
+      "family": "inter",
+      "weight": 700,
+      "style": "normal",
+      "source": "@fontsource/inter/files/inter-latin-700-normal.woff2",
+      "output": "public/assets/fonts/inter-700.woff2"
+    }
+  ]
+}
