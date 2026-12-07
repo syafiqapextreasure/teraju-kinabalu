@@ -1,5 +1,11 @@
 # Functional browser verification
 
+## Header and partition image follow-up
+
+The Servis disclosure now uses an aligned SVG chevron with a transparent background in both hover and expanded states. Nine widths from 360 to 2560 px passed menu bounds, 44px touch-target, keyboard, Escape and hover checks. Four distinct ImageGen partition photographs replace repeated icons, with lossless WebP at 640, 1024 and 1536 px. Seven widths from 360 to 2560 px passed image loading, card clipping, page overflow and all four calculator-selection checks. Three existing Playwright navigation/partition cases passed. Generation prompts and asset dimensions are recorded in `partition-image-prompts.json` and `partition-assets.json`.
+
+## Initial build verification
+
 Playwright ran both browser suites in headless Edge after the three design comparison rounds. All 12 Playwright cases passed on the Node preview at port 4173 and on the local Cloudflare Workers runtime at port 8787. One case contains ten additional mobile, keyboard, form and reduced-motion probes.
 
 | Area | Verified behavior |

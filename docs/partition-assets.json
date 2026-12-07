@@ -1,0 +1,98 @@
+[
+  {
+    "source": "assets/raw/partition-gypsum.png",
+    "output": "public/assets/partition-gypsum.webp",
+    "width": 1536,
+    "height": 1024,
+    "bytes": 1225496,
+    "compression": "lossless WebP"
+  },
+  {
+    "source": "assets/raw/partition-gypsum.png",
+    "output": "public/assets/partition-gypsum-1024.webp",
+    "width": 1024,
+    "height": 683,
+    "bytes": 580314,
+    "compression": "lossless WebP"
+  },
+  {
+    "source": "assets/raw/partition-gypsum.png",
+    "output": "public/assets/partition-gypsum-640.webp",
+    "width": 640,
+    "height": 427,
+    "bytes": 221686,
+    "compression": "lossless WebP"
+  },
+  {
+    "source": "assets/raw/partition-moisture.png",
+    "output": "public/assets/partition-moisture.webp",
+    "width": 1536,
+    "height": 1024,
+    "bytes": 1475880,
+    "compression": "lossless WebP"
+  },
+  {
+    "source": "assets/raw/partition-moisture.png",
+    "output": "public/assets/partition-moisture-1024.webp",
+    "width": 1024,
+    "height": 683,
+    "bytes": 658588,
+    "compression": "lossless WebP"
+  },
+  {
+    "source": "assets/raw/partition-moisture.png",
+    "output": "public/assets/partition-moisture-640.webp",
+    "width": 640,
+    "height": 427,
+    "bytes": 245202,
+    "compression": "lossless WebP"
+  },
+  {
+    "source": "assets/raw/partition-acoustic.png",
+    "output": "public/assets/partition-acoustic.webp",
+    "width": 1536,
+    "height": 1024,
+    "bytes": 1751930,
+    "compression": "lossless WebP"
+  },
+  {
+    "source": "assets/raw/partition-acoustic.png",
+    "output": "public/assets/partition-acoustic-1024.webp",
+    "width": 1024,
+    "height": 683,
+    "bytes": 811482,
+    "compression": "lossless WebP"
+  },
+  {
+    "source": "assets/raw/partition-acoustic.png",
+    "output": "public/assets/partition-acoustic-640.webp",
+    "width": 640,
+    "height": 427,
+    "bytes": 317058,
+    "compression": "lossless WebP"
+  },
+  {
+    "source": "assets/raw/partition-cement.png",
+    "output": "public/assets/partition-cement.webp",
+    "width": 1536,
+    "height": 1024,
+    "bytes": 1771752,
+    "compression": "lossless WebP"
+  },
+  {
+    "source": "assets/raw/partition-cement.png",
+    "output": "public/assets/partition-cement-1024.webp",
+    "width": 1024,
+    "height": 683,
+    "bytes": 773932,
+    "compression": "lossless WebP"
+  },
+  {
+    "source": "assets/raw/partition-cement.png",
+    "output": "public/assets/partition-cement-640.webp",
+    "width": 640,
+    "height": 427,
+    "bytes": 277562,
+    "compression": "lossless WebP"
+  }
+]

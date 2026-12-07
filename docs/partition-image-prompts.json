@@ -1,0 +1,27 @@
+{
+  "tool": "Built-in image_gen",
+  "useCase": "photorealistic-natural",
+  "sharedPrompt": "Create one high quality 1536x1024 landscape material photograph for a premium Malaysian contractor website product-selection card. Photograph at eye height with realistic three-quarter perspective, deep depth of field, balanced warm natural light, crisp fine detail, professional and clean construction, accurate realistic materials. Fill frame with the partition assembly; preserve primary material in central 80% for responsive cropping. No text, no logos, no infographics, no inset collage, no border, no watermarks.",
+  "subjects": [
+    {
+      "name": "partition-gypsum",
+      "prompt": "Standard gypsum plasterboard partition: pale ivory paper-faced boards fixed to galvanized metal studs, the wall almost complete with tidy narrow white joint compound seams and regularly spaced screw fixing points. One open end reveals clean white gypsum board core and silver vertical stud. Bright neutral modern residential interior behind, warm cream concrete floor. The gypsum material and precise workmanship are the clear subject.",
+      "asset": "public/assets/partition-gypsum.webp"
+    },
+    {
+      "name": "partition-moisture",
+      "prompt": "Moisture-resistant gypsum partition: unmistakable green paper-faced plasterboard panels attached to galvanized studs in a neat bathroom under renovation. A dry prepared floor and simple modern shower area in background. Tidy white taped joints, no splashes, the green board panels are the main subject. Close angled view of actual green board texture and edges; distinguish clearly from white standard drywall.",
+      "asset": "public/assets/partition-moisture.webp"
+    },
+    {
+      "name": "partition-acoustic",
+      "prompt": "Acoustic partition with rockwool: close angled view of a professionally assembled metal stud partition wall cross-section, dense golden olive mineral rock wool batts snugly filling the cavities between straight silver steel studs. Part of the right side is closed with two layers of pale plasterboard revealing layered board edges. Warm elegant office interior beyond. Material fibers, studs and plasterboard layers tack sharp, no people.",
+      "asset": "public/assets/partition-acoustic.webp"
+    },
+    {
+      "name": "partition-cement",
+      "prompt": "Cement board partition: close angled view of large grey fiber cement board panels attached neatly to galvanized metal framing inside a bright modern utility room. Distinct fine gritty grey cement board surface, tidy straight panel seams and discreet screw heads. One side exposes the thin dense grey board edge and silver studs. Pale stone floor and natural daylight, no paint over the cement boards.",
+      "asset": "public/assets/partition-cement.webp"
+    }
+  ]
+}
