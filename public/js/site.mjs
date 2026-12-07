@@ -206,6 +206,7 @@ function updateFloorPreview(variant) {
 function syncSelection(){
  const v=variant();
  if(!v)return;
+ $('[data-variant-field]',calculator).hidden=calculator.elements.variant.options.length<2;
  if(calculator.elements.category)selectedByCategory.set(v.category,v.id);
  setPressed($$('[data-select-variant]'),v.id,'selectVariant');
  setPressed($$('[data-ceiling-tab]'),v.category,'ceilingTab');

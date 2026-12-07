@@ -144,14 +144,20 @@ test('design and build changes categories, remembers the package, and rejects an
   await page.goto('/servis/design-build');
   const calc = calculator(page);
   await expect(calc.result).toHaveText('RM756,000.00');
+  await expect(calc.field('variant')).toBeVisible();
+  await expect(calc.field('variant').locator('option')).toHaveText(['Modern Standard', 'Modern Premium', 'Luxury Design']);
   await calc.field('variant').selectOption('bungalow-luxury');
   await expect(calc.result).toHaveText('RM864,000.00');
   await calc.field('category').selectOption('house');
   await expect(calc.field('variant')).toHaveValue('single-storey');
+  await expect(calc.field('variant')).toBeHidden();
+  await expect(page.getByText('Pakej', { exact: true })).toBeHidden();
   await expect(calc.result).toHaveText('Dari RM450,000.00');
   await calc.field('category').selectOption('bungalow');
+  await expect(calc.field('variant')).toBeVisible();
   await expect(calc.field('variant')).toHaveValue('bungalow-luxury');
   await calc.field('category').selectOption('shop');
+  await expect(calc.field('variant')).toBeHidden();
   await calc.field('quantity').fill('1500');
   await expect(calc.result).toHaveText('RM630,000.00');
   await calc.field('quantity').fill('');
@@ -180,6 +186,8 @@ test('civil converts square feet before rounding and restores estimate links aft
 test('flooring uses an SPC threshold and independent tone/rate choices, then switches to Epoxy minimums', async ({ page }) => {
   await page.goto('/servis/lantai');
   const calc = calculator(page);
+  await expect(calc.field('variant')).toBeHidden();
+  await expect(page.getByText('Jenis kemasan', { exact: true })).toBeHidden();
   await expect(calc.result).toHaveText('RM5,450.00');
   await page.locator('[data-tone="Gelap"]').click();
   await expect(calc.field('tone')).toHaveValue('Gelap');
@@ -196,6 +204,7 @@ test('flooring uses an SPC threshold and independent tone/rate choices, then swi
   await expect(calc.error).toBeHidden();
   await page.locator('[data-floor-tab="epoxy"]').click();
   await expect(calc.field('tone')).toBeHidden();
+  await expect(calc.field('variant')).toBeVisible();
   await expect(calc.field('variant').locator('option')).toHaveCount(4);
   await calc.field('unit').selectOption('sqft');
   await calc.field('quantity').fill('20');
@@ -271,6 +280,15 @@ test('SPC and Epoxy tabs show only their own panels and update the room preview'
   await calc.field('category').selectOption('spc');
   await expect(preview).toHaveAttribute('src', '/assets/floor-spc-dark.webp');
   await expect(calc.field('variant').locator('option')).toHaveCount(1);
+  await expect(calc.field('variant')).toBeHidden();
+  await expect(calc.field('tone')).toBeVisible();
+  await expect(calc.field('rate')).toBeVisible();
+  await expect(calc.result).toHaveText('RM5,450.00');
+  await calc.field('category').selectOption('epoxy');
+  await expect(calc.field('variant')).toBeVisible();
+  await expect(calc.field('variant')).toHaveValue('epoxy-flake');
+  await spc.click();
+  await expect(calc.field('variant')).toBeHidden();
 });
 
 test('the room preview exposes a skeleton while a requested floor image loads', async ({ page }) => {

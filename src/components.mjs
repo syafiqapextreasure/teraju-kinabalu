@@ -75,7 +75,7 @@ export function calculator(group, selected, quantity, rate = '') {
   <form class="calculator" data-calculator="${group}" novalidate>
    <div class="calculator-fields">
     ${categoryField}
-    <label class="field">${variantLabel}<select name="variant">${options(availableVariants.map((choice) => [choice.id, choice.label]), selected)}</select></label>
+    <label class="field" data-variant-field${availableVariants.length < 2 ? ' hidden' : ''}>${variantLabel}<select name="variant">${options(availableVariants.map((choice) => [choice.id, choice.label]), selected)}</select></label>
     ${floorFields}
     ${quantityField}
     <label class="field">Lokasi projek<select name="location">${options(districts, 'Kota Kinabalu')}</select></label>
