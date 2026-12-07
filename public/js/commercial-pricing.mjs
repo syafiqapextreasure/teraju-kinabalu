@@ -4,8 +4,8 @@ export const commercialBusinessName = 'Teraju Kinabalu (M) Sdn. Bhd.';
 export const rentalPeriod = 'sebulan';
 
 export const restaurantOptions = {
-  hainanese: { label: 'Restoran Nasi Ayam Hainan', sampleArea: 1200, rate: 350 },
-  seafood: { label: 'Restoran Makanan Laut Mewah', sampleArea: 2500, rate: 340 },
+  hainanese: { label: 'Restoran Nasi Ayam Hainan', sampleArea: 1200, rate: 280 },
+  seafood: { label: 'Restoran Makanan Laut Mewah', sampleArea: 2500, rate: 350 },
   shop: { label: 'Renovasi Kedai' },
   other: { label: 'Restoran Lain' },
 };

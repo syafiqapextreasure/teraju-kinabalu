@@ -11,21 +11,21 @@ import {
 } from '../public/js/commercial-pricing.mjs';
 
 test('restaurant samples use the two approved rates and project areas', () => {
-  for (const [type, rate, expected] of [['hainanese', 350, 420_000], ['seafood', 340, 850_000]]) {
+  for (const [type, rate, expected] of [['hainanese', 280, 336_000], ['seafood', 350, 875_000]]) {
     const result = calculateRestaurant({ type, area: restaurantOptions[type].sampleArea });
     assert.equal(result.valid, true);
     assert.equal(result.rate, rate);
     assert.equal(result.amount, expected);
   }
-  assert.equal(calculateRestaurant({ type: 'hainanese', area: '1,200' }).amount, 420_000);
+  assert.equal(calculateRestaurant({ type: 'hainanese', area: '1,200' }).amount, 336_000);
 });
 
 test('restaurant floor area uses the same rate after exact metric conversion', () => {
   const result = calculateRestaurant({ type: 'seafood', area: '232.2576', unit: 'm2' });
   assert.equal(result.valid, true);
   assert.ok(Math.abs(result.squareFeet - 2500) < 1e-10);
-  assert.ok(Math.abs(result.amount - 850_000) < 1e-7);
-  assert.equal(result.formula, '2,500 kps × RM340/kps');
+  assert.ok(Math.abs(result.amount - 875_000) < 1e-7);
+  assert.equal(result.formula, '2,500 kps × RM350/kps');
 });
 
 test('quote-only restaurant and shop options produce no rate or computed amount', () => {
@@ -87,7 +87,7 @@ test('commercial enquiry URLs preserve the selected branch and distinguish const
   assert.equal(restaurantLink.pathname, '/60138525688');
   assert.match(restaurantLink.searchParams.get('text'), /Salam Teraju Kinabalu \(M\) Sdn\. Bhd\./);
   assert.match(restaurantLink.searchParams.get('text'), /Lokasi projek: Semporna/);
-  assert.match(restaurantLink.searchParams.get('text'), /Anggaran renovasi: RM420,000\.00/);
+  assert.match(restaurantLink.searchParams.get('text'), /Anggaran renovasi: RM336,000\.00/);
 
   const court = calculateFoodCourt({ occupiedStalls: 6, rentPerStall: 3000 });
   const courtMessage = foodCourtEnquiry(court, { location: 'Kota Kinabalu', branch: 'HQ Kota Kinabalu' });

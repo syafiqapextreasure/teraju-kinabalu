@@ -17,7 +17,7 @@ Updated 7 December 2026 from the owner's supplied information and artwork.
 | `/servis/food-court-kios` | New 12-stall food court page with separate construction cost and monthly rental scenario. |
 | `/inspirasi` | New commercial category and seven additional images, including the pool bungalow. |
 
-Restaurant calculation: Hainanese **RM350/kps**, so **1,200 kps = RM420,000**; luxury seafood **RM340/kps**, so **2,500 kps = RM850,000**. Other shop and restaurant types require a scope-based quotation. The general restaurant starting figure of **RM250,000** is presented as a whole-project estimate, never an invented area rate.
+Restaurant calculation: Hainanese **RM280/kps**, so **1,200 kps = RM336,000**; luxury seafood **RM350/kps**, so **2,500 kps = RM875,000**. Other shop and restaurant types require a scope-based quotation. The general restaurant starting figure of **RM250,000** is presented as a whole-project estimate, never an invented area rate.
 
 Food court construction: **RM1,200,000 for all 12 stalls/kiosks**. Suggested rent: **RM3,000 per stall per month**. Full occupancy therefore produces **RM36,000 gross monthly rent** before expenses. Visitors can change rent and occupancy from 0–12; this does not change the fixed construction reference or imply guaranteed occupancy or net profit.
 
