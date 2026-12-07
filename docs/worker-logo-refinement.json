@@ -1,0 +1,19 @@
+{
+  "tool": "Built-in ImageGen",
+  "assets": [
+    {
+      "name": "hero-plumbing-v3",
+      "previous": "hero-plumbing-v2",
+      "source": "C:/Users/user/.codex/generated_images/01a24706-177b-7092-a9ce-2847eda2e18a/exec-5e0c77e2-b3cd-4ebc-a553-b843a852f9f2.png",
+      "prompt": "Use case: precise-object-edit. Image 1 is the edit target; image 2 is the current company roof/four-window logo reference. Fix ONLY the oversized embroidered badge on the plumber's chest. Remove the huge rectangular badge and restore continuous navy fabric, natural seams and folds. Replace with small discreet direct embroidery above the chest pocket, about 6 cm wide in real life, exactly 45 percent of the old badge width and height. No thick border, no large rectangular backing. Gold roof mark, tiny white text 'TERAJU KINABALU' and '(M) SDN. BHD.' beneath. Text should naturally be small at this camera distance; do not enlarge it for readability. Embroidery follows curved fabric, subdued thread sheen, realistic stitching, not a flat sticker. Preserve face, pose, hands, Malaysian flag, entire uniform design, tank reflections, pump, pipework, background, sunlight, aspect ratio and framing. Photorealistic high quality landscape 1536x1024.",
+      "output": "public/assets/hero-plumbing-v3.webp"
+    },
+    {
+      "name": "hero-civil-v3",
+      "previous": "hero-civil-v2",
+      "source": "C:/Users/user/.codex/generated_images/01a24706-177b-7092-a9ce-2847eda2e18a/exec-742d3eed-abc9-44d5-a060-0bd8f0b32125.png",
+      "prompt": "Use case: precise-object-edit. Image1 target photograph, image2 current gold roof/four-window company mark. Correct ONLY oversized sleeve branding on all four paving crew members. Remove large rectangular sleeve badges, restore underlying navy cloth and natural folds. Replace each with discreet small direct embroidery on upper sleeve, about 5 cm wide in real life, 45 percent of existing badge width and height. Foreground worker embroidery should occupy less than one-third the sleeve width, with abundant navy fabric around it. Gold roof mark and tiny white text 'TERAJU KINABALU' and '(M) SDN. BHD.' below. At this realistic scale lettering need not be easily readable; do not enlarge it to force readability. No rectangular backing or thick border. Follow cloth curvature and stitch texture with subtle thread sheen, not pasted-on artwork. Apply same physical size consistently to second kneeling worker, sweeper and driver, naturally smaller with distance. Preserve all faces, poses, anatomy, hands, workwear, reflective strips, blocks, tools, vehicle, architecture, landscaping, light, color, crop and full landscape composition. Only uniform marks change. Sharp photorealistic 1536x1024.",
+      "output": "public/assets/hero-civil-v3.webp"
+    }
+  ]
+}
