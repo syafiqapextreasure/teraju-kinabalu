@@ -1,0 +1,53 @@
+{
+  "tool": "Built-in image_gen",
+  "assets": [
+    {
+      "name": "luxury-pool",
+      "prompt": "Edit/extract the central luxury modern two-storey bungalow architecture AND swimming pool from this reference poster into ONE clean ultra sharp high quality landscape 1536x1024 website photograph. Remove ALL poster typography, branding, badges, borders, inset pictures and overlay labels. Preserve the distinctive building identity: white cantilever slab, black glass frames, warm wood soffit, tall corner glazing and vertical slats, palms. Clearly show turquoise swimming pool across foreground. Reconstruct only occluded background/architecture naturally. Photoreal architectural editorial image, beautiful dusk sky, warm interior gold lighting, straight vertical lines. Pool must be prominent. No text, no logos, no watermark, no collage.",
+      "reference": "C:/Users/user/AppData/Local/Temp/codex-clipboard-b845451d-371c-40b3-acf6-100dabe49be3.png",
+      "source": "C:\\Users\\user\\.codex\\generated_images\\01a24706-177b-7092-a9ce-2847eda2e18a\\exec-e9fde56a-b399-4b82-9dfe-d6de2e1ca179.png"
+    },
+    {
+      "name": "hero-restaurant",
+      "prompt": "Extract and enhance the modern restaurant interior from the central image in this poster into a clean single landscape website photograph 1536x1024. Warm elegant Malaysian restaurant, wood slatted ceiling, glowing glass pendants, black framed glass dividers, grey upholstered chairs, wooden dining tables, greenery, cream stone. Preserve the design character. Wide professional architectural photo with crisp details, navy and warm gold mood, no people needed. Remove all poster text, price overlays, logo, borders, badges and collage. No written text of any kind.",
+      "reference": "C:/Users/user/AppData/Local/Temp/codex-clipboard-8a44f055-34e1-465b-b569-fefcb879d5b8.png",
+      "source": "C:\\Users\\user\\.codex\\generated_images\\01a24706-177b-7092-a9ce-2847eda2e18a\\exec-84e1954e-601e-450c-9865-dd24172325e9.png"
+    },
+    {
+      "name": "hero-foodcourt",
+      "prompt": "Extract and enhance the main central outdoor food court building from this poster into a clean single landscape 1536x1024 architectural website photograph. Same modern Malaysian open-air food court with long black steel flat roof, warm wood soffit, ceiling fans, rows of food stalls, communal tables and black chairs, planting, tropical evening blue sky. Keep broad facade and spatial composition, exact signage FOOD COURT permitted above entrance. No other readable text, no pricing, no brand name, no poster graphics or badges, no collage. Sharp high quality realistic architecture.",
+      "reference": "C:/Users/user/AppData/Local/Temp/codex-clipboard-07eeb223-cda9-425f-893b-333a94ac804a.png",
+      "source": "C:\\Users\\user\\.codex\\generated_images\\01a24706-177b-7092-a9ce-2847eda2e18a\\exec-eb4311ef-bdc6-4412-ae73-872deb09e68d.png"
+    },
+    {
+      "name": "hero-aircond-v3",
+      "prompt": "Precise localized text edit ONLY on the back of this technician shirt. Preserve the worker, pose, room, air conditioner, embroidery house mark, camera framing, colors and lighting exactly. Replace the embroidered company name beneath the gold house with two centered crisp white lines: first line TERAJU KINABALU, second line (M) SDN. BHD. Remove the word ENTERPRISE completely. Embroidery should follow shirt fabric perspective naturally. Output same landscape dimensions, sharp high quality.",
+      "reference": "C:/Users/user/Documents/Codex/2026-12-06/https-terajukinabalu-techstudio-site-x20/website/public/assets/hero-aircond-v2.webp",
+      "source": "C:\\Users\\user\\.codex\\generated_images\\01a24706-177b-7092-a9ce-2847eda2e18a\\exec-846a7ff9-3d2b-489d-a23f-d00ab531a75b.png"
+    },
+    {
+      "name": "commercial-chicken",
+      "prompt": "Extract and enhance the Hainanese chicken rice restaurant architecture from this poster into one single clean high quality landscape1536x1024 photograph. Preserve warm wood feature wall, rattan hanging lamps, pale marble counter with wood grooves and lighting beneath, glazed chicken rice display, black chairs and wooden tables at left, stainless commercial kitchen to right. Focus restaurant interior design, not a food closeup. Remove all branding, typography, prices, overlays, logos, badges, borders and poster collage. Crisp realistic materials and straight perspective, warm welcoming lighting. No text.",
+      "reference": "C:/Users/user/AppData/Local/Temp/codex-clipboard-81111524-bba7-44c7-b9eb-af883467ee23.png",
+      "source": "C:\\Users\\user\\.codex\\generated_images\\01a24706-177b-7092-a9ce-2847eda2e18a\\exec-6567d433-7ac5-42ed-8169-d2bcec366ba5.png"
+    },
+    {
+      "name": "commercial-seafood",
+      "prompt": "Extract and enhance luxury seafood restaurant central architecture from this poster into a single clean high quality landscape1536x1024 photograph. Preserve round dining tables, cream upholstered dining chairs, dramatic warm gold circular ceiling lights, black marble, timber slats, blue lit glass live seafood aquarium wall prominently right, refined bright hospitable interior. Realistic modest size crabs/lobsters within aquarium, no huge impossible fish. Remove all posters text brand logos badges price graphics frames collages. No text at all. Professional interior photography, sharp details.",
+      "reference": "C:/Users/user/AppData/Local/Temp/codex-clipboard-54be939e-f863-416d-9ff4-085eecd9b60a.png",
+      "source": "C:\\Users\\user\\.codex\\generated_images\\01a24706-177b-7092-a9ce-2847eda2e18a\\exec-2c64cf28-38f9-47a3-a83b-12dd73e74612.png"
+    },
+    {
+      "name": "commercial-stalls",
+      "prompt": "Enhance this exact food stall counter photograph into a very sharp high quality1536x1024 landscape website image. Preserve three consecutive stall counters with black vertical flutes, warm golden edge light, dark thin metal display frames, pale tiled walls and grey floor. Preserve arrangement and camera angle. Clean elegant commercial interiors. Remove all written signage words and food photo signage from upper panels; use plain charcoal panels lit with track lights. No branding, no price, no text. Show material detail naturally.",
+      "reference": "C:/Users/user/AppData/Local/Temp/codex-clipboard-81e84cc4-9d38-4f9c-8cb7-df9536822d61.png",
+      "source": "C:\\Users\\user\\.codex\\generated_images\\01a24706-177b-7092-a9ce-2847eda2e18a\\exec-e6f5edf6-573a-4135-8afa-4733c1780339.png"
+    },
+    {
+      "name": "commercial-shop",
+      "prompt": "Photorealistic professional architectural interior photograph of a newly renovated modern boutique shop in Kota Kinabalu, Sabah. Full room view from entrance, inviting glass storefront daylight, warm ivory stone counter at right, light oak shelves and black metal display rails with restrained neutral apparel, refined ceiling recessed warm gold lighting, cream tile floor. Clearly a retail shop fit-out, not restaurant, not home. Cohesive premium navy ivory gold website mood but realistic architecture. Landscape1536x1024, ultra sharp detail, straight verticals, no people, no logos, no text, no collage.",
+      "reference": null,
+      "source": "C:\\Users\\user\\.codex\\generated_images\\01a24706-177b-7092-a9ce-2847eda2e18a\\exec-7ed28f34-ca42-4641-930f-63ffeefba1a6.png"
+    }
+  ]
+}

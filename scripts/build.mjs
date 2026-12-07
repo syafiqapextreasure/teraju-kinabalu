@@ -17,6 +17,8 @@ const businessId = `${site.origin}/#organization`;
 const websiteId = `${site.origin}/#website`;
 const sabah = { '@type': 'AdministrativeArea', name: 'Sabah' };
 const serviceByRoute = {
+  restaurant: 'Interior Design & Renovasi Kedai Restoran',
+  foodcourt: 'Design & Build Food Court & Kios',
   build: 'Design & Build',
   interior: 'Interior Design',
   renovation: 'Full Renovation',
@@ -31,6 +33,8 @@ const serviceByRoute = {
   aircond: 'Servis Aircond',
 };
 const pagePresentation = {
+  restaurant: ['Renovasi Kedai & Restoran', 'hero-restaurant'],
+  foodcourt: ['Food Court & Kios', 'hero-foodcourt'],
   home: ['Utama', 'hero-home'],
   services: ['Servis', 'office'],
   build: ['Design & Build', 'hero-build'],
@@ -50,7 +54,7 @@ const pagePresentation = {
   plumbing: ['Paip, Pam & Tangki', 'hero-plumbing'],
   cabinets: ['Kabinet & Wardrobe', 'hero-cabinets'],
   tinted: ['Tinted', 'hero-tinted'],
-  aircond: ['Servis Aircond', 'hero-aircond-v2'],
+  aircond: ['Servis Aircond', 'hero-aircond-v3'],
 };
 const fontFiles = [
   ['inter', '400', 'normal'], ['inter', '500', 'normal'], ['inter', '600', 'normal'], ['inter', '700', 'normal'],

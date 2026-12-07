@@ -1,0 +1,194 @@
+[
+  {
+    "name": "luxury-pool",
+    "output": "public/assets/luxury-pool.webp",
+    "width": 1536,
+    "height": 1024,
+    "bytes": 2390394,
+    "compression": "lossless WebP"
+  },
+  {
+    "name": "luxury-pool",
+    "output": "public/assets/luxury-pool-1024.webp",
+    "width": 1024,
+    "height": 683,
+    "bytes": 1136984,
+    "compression": "lossless WebP"
+  },
+  {
+    "name": "luxury-pool",
+    "output": "public/assets/luxury-pool-640.webp",
+    "width": 640,
+    "height": 427,
+    "bytes": 473954,
+    "compression": "lossless WebP"
+  },
+  {
+    "name": "hero-restaurant",
+    "output": "public/assets/hero-restaurant.webp",
+    "width": 1536,
+    "height": 1024,
+    "bytes": 2157192,
+    "compression": "lossless WebP"
+  },
+  {
+    "name": "hero-restaurant",
+    "output": "public/assets/hero-restaurant-1024.webp",
+    "width": 1024,
+    "height": 683,
+    "bytes": 1004090,
+    "compression": "lossless WebP"
+  },
+  {
+    "name": "hero-restaurant",
+    "output": "public/assets/hero-restaurant-640.webp",
+    "width": 640,
+    "height": 427,
+    "bytes": 411874,
+    "compression": "lossless WebP"
+  },
+  {
+    "name": "hero-foodcourt",
+    "output": "public/assets/hero-foodcourt.webp",
+    "width": 1536,
+    "height": 1024,
+    "bytes": 1982810,
+    "compression": "lossless WebP"
+  },
+  {
+    "name": "hero-foodcourt",
+    "output": "public/assets/hero-foodcourt-1024.webp",
+    "width": 1024,
+    "height": 683,
+    "bytes": 968004,
+    "compression": "lossless WebP"
+  },
+  {
+    "name": "hero-foodcourt",
+    "output": "public/assets/hero-foodcourt-640.webp",
+    "width": 640,
+    "height": 427,
+    "bytes": 402202,
+    "compression": "lossless WebP"
+  },
+  {
+    "name": "hero-aircond-v3",
+    "output": "public/assets/hero-aircond-v3.webp",
+    "width": 1536,
+    "height": 1024,
+    "bytes": 1417662,
+    "compression": "lossless WebP"
+  },
+  {
+    "name": "hero-aircond-v3",
+    "output": "public/assets/hero-aircond-v3-1024.webp",
+    "width": 1024,
+    "height": 683,
+    "bytes": 679752,
+    "compression": "lossless WebP"
+  },
+  {
+    "name": "hero-aircond-v3",
+    "output": "public/assets/hero-aircond-v3-640.webp",
+    "width": 640,
+    "height": 427,
+    "bytes": 277492,
+    "compression": "lossless WebP"
+  },
+  {
+    "name": "commercial-chicken",
+    "output": "public/assets/commercial-chicken.webp",
+    "width": 1536,
+    "height": 1024,
+    "bytes": 1887568,
+    "compression": "lossless WebP"
+  },
+  {
+    "name": "commercial-chicken",
+    "output": "public/assets/commercial-chicken-1024.webp",
+    "width": 1024,
+    "height": 683,
+    "bytes": 883308,
+    "compression": "lossless WebP"
+  },
+  {
+    "name": "commercial-chicken",
+    "output": "public/assets/commercial-chicken-640.webp",
+    "width": 640,
+    "height": 427,
+    "bytes": 363794,
+    "compression": "lossless WebP"
+  },
+  {
+    "name": "commercial-seafood",
+    "output": "public/assets/commercial-seafood.webp",
+    "width": 1536,
+    "height": 1024,
+    "bytes": 2489218,
+    "compression": "lossless WebP"
+  },
+  {
+    "name": "commercial-seafood",
+    "output": "public/assets/commercial-seafood-1024.webp",
+    "width": 1024,
+    "height": 683,
+    "bytes": 1177748,
+    "compression": "lossless WebP"
+  },
+  {
+    "name": "commercial-seafood",
+    "output": "public/assets/commercial-seafood-640.webp",
+    "width": 640,
+    "height": 427,
+    "bytes": 486868,
+    "compression": "lossless WebP"
+  },
+  {
+    "name": "commercial-stalls",
+    "output": "public/assets/commercial-stalls.webp",
+    "width": 1536,
+    "height": 1024,
+    "bytes": 1588496,
+    "compression": "lossless WebP"
+  },
+  {
+    "name": "commercial-stalls",
+    "output": "public/assets/commercial-stalls-1024.webp",
+    "width": 1024,
+    "height": 683,
+    "bytes": 756028,
+    "compression": "lossless WebP"
+  },
+  {
+    "name": "commercial-stalls",
+    "output": "public/assets/commercial-stalls-640.webp",
+    "width": 640,
+    "height": 427,
+    "bytes": 307278,
+    "compression": "lossless WebP"
+  },
+  {
+    "name": "commercial-shop",
+    "output": "public/assets/commercial-shop.webp",
+    "width": 1536,
+    "height": 1024,
+    "bytes": 1602096,
+    "compression": "lossless WebP"
+  },
+  {
+    "name": "commercial-shop",
+    "output": "public/assets/commercial-shop-1024.webp",
+    "width": 1024,
+    "height": 683,
+    "bytes": 748404,
+    "compression": "lossless WebP"
+  },
+  {
+    "name": "commercial-shop",
+    "output": "public/assets/commercial-shop-640.webp",
+    "width": 640,
+    "height": 427,
+    "bytes": 297638,
+    "compression": "lossless WebP"
+  }
+]

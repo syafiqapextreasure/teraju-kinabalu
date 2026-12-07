@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { business, gallery, routes } from '../src/data.mjs';
+import { allServices, business, gallery, routes } from '../src/data.mjs';
 
 const origin = new URL(business.site).origin;
 const serviceRoutes = new Set(routes.filter(({ path }) => path.startsWith('/servis/')).map(({ id }) => id));
@@ -31,14 +31,14 @@ async function expectPublishablePage(page, route) {
   }
   const graph = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent())['@graph'];
   const company = graph.find((entry) => entry['@type'] === 'Organization');
-  expect(company.name).toBe('Teraju Kinabalu Enterprise');
+  expect(company.name).toBe('Teraju Kinabalu (M) Sdn. Bhd.');
   expect(company.areaServed.name).toBe('Sabah');
   expect(graph.filter((entry) => entry['@type'] === 'GeneralContractor').map((entry) => entry.address.addressLocality)).toEqual(['Kota Kinabalu', 'Semporna']);
   if (route.id !== 'home') expect(graph.some((entry) => entry['@type'] === 'BreadcrumbList')).toBe(true);
   if (serviceRoutes.has(route.id)) expect(graph.some((entry) => entry['@type'] === 'Service')).toBe(true);
 }
 
-test('all 20 pages have crawlable links, distinct images, clean copy, and load without client errors', async ({ page, request, baseURL }) => {
+test('all pages have crawlable links, distinct images, clean copy, and load without client errors', async ({ page, request, baseURL }) => {
   const errors = [];
   const missingAssets = [];
   const titles = new Set();
@@ -52,13 +52,13 @@ test('all 20 pages have crawlable links, distinct images, clean copy, and load w
   });
 
   const knownRoutes = new Set(routes.map((route) => route.path));
-  expect(knownRoutes.size).toBe(20);
+  expect(knownRoutes.size).toBe(22);
   for (const route of routes) {
     await expectPublishablePage(page, route);
     titles.add(await page.title());
     descriptions.add(route.description);
     ids.set(route.path, await page.locator('[id]').evaluateAll((elements) => elements.map((element) => element.id)));
-    expect(await page.content(), route.path).not.toMatch(/\bposter\b|visual\s+konsep/i);
+    expect(await page.content(), route.path).not.toMatch(/\bposter\b|visual\s+konsep|\benterprise\b/i);
     const photos = await page.locator('main img:not(.icon)').evaluateAll((images) => images.map((image) => image.getAttribute('src')).filter(Boolean));
     const duplicates = photos.filter((photo, index) => photos.indexOf(photo) !== index);
     expect(duplicates, `${route.path} repeats a content image`).toEqual([]);
@@ -102,7 +102,7 @@ test('clean URLs redirect consistently and an unknown route serves an actual noi
   const robots = await (await request.get('/robots.txt')).text();
   const sitemap = await (await request.get('/sitemap.xml')).text();
   expect(robots).toContain(`Sitemap: ${origin}/sitemap.xml`);
-  expect(sitemap.match(/<loc>/g)).toHaveLength(19);
+  expect(sitemap.match(/<loc>/g)).toHaveLength(routes.length - 1);
   expect(sitemap).not.toContain('/privasi');
   expect(sitemap).toContain(`${origin}/servis/partition`);
   expect(sitemap).toContain(`${origin}/servis/siling`);
@@ -309,14 +309,14 @@ test('the room preview exposes a skeleton while a requested floor image loads', 
   await expect(media).toHaveClass(/\bis-loaded\b/);
 });
 
-test('the services menu contains thirteen destinations and supports hover and keyboard navigation', async ({ page }) => {
+test('the services menu contains all service destinations and supports hover and keyboard navigation', async ({ page }) => {
   await page.goto('/');
   const control = page.locator('.services-toggle');
   const dropdown = page.locator('#services-dropdown');
   await expect(dropdown).toBeHidden();
   await page.locator('.service-menu').hover();
   await expect(dropdown).toBeVisible();
-  await expect(dropdown.locator('a')).toHaveCount(13);
+  await expect(dropdown.locator('a')).toHaveCount(allServices.length + 1);
   await page.getByRole('heading', { level: 1 }).click();
   await expect(dropdown).toBeHidden();
 
@@ -332,7 +332,7 @@ test('the services menu contains thirteen destinations and supports hover and ke
 test('services cards reveal a reachable action and touch toggling never navigates early', async ({ page, browser, baseURL }) => {
   await page.goto('/servis');
   const cards = page.locator('.service-flip');
-  await expect(cards).toHaveCount(12);
+  await expect(cards).toHaveCount(allServices.length);
   const card = cards.first();
   const back = card.locator('.service-flip-back');
   const control = card.locator('.flip-toggle');

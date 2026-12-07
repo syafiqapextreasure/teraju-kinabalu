@@ -1,10 +1,11 @@
+import {initCommercialCalculators} from './commercial-calculator.mjs';
 import {catalog, calculate, formatEstimate, estimateSummary, units, formatCurrency} from './pricing.mjs';
 
 const $=(selector,root=document)=>root.querySelector(selector);
 const $$=(selector,root=document)=>[...root.querySelectorAll(selector)];
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const scrollToNode=node=>node?.scrollIntoView({behavior:reduced.matches?'instant':'smooth',block:'start'});
-const serviceNames={build:'Design & Build',interior:'Interior Design',renovation:'Full Renovation',pavement:'Kejuruteraan Awam',civil:'Kejuruteraan Awam',hotel:'Renovasi Hotel',floor:'Lantai SPC & Epoxy',partition:'Partition',ceiling:'Siling',aircond:'Aircond',cabinets:'Kabinet & Wardrobe',kabinet:'Kabinet & Wardrobe',plumbing:'Paip, Pam & Tangki','paip-pam':'Paip, Pam & Tangki',tinted:'Tinted'};
+const serviceNames={restaurant:'Renovasi Kedai & Restoran',foodcourt:'Food Court & Kios',build:'Design & Build',interior:'Interior Design',renovation:'Full Renovation',pavement:'Kejuruteraan Awam',civil:'Kejuruteraan Awam',hotel:'Renovasi Hotel',floor:'Lantai SPC & Epoxy',partition:'Partition',ceiling:'Siling',aircond:'Aircond',cabinets:'Kabinet & Wardrobe',kabinet:'Kabinet & Wardrobe',plumbing:'Paip, Pam & Tangki','paip-pam':'Paip, Pam & Tangki',tinted:'Tinted'};
 const contacts={kk:'60168641233',semporna:'60138525688'};
 const branchForLocation=location=>location==='Semporna'?'semporna':'kk';
 const branchNames={kk:'Kota Kinabalu',semporna:'Semporna'};
@@ -369,3 +370,5 @@ if(!reduced.matches&&'IntersectionObserver' in window){
  const observer=new IntersectionObserver(entries=>entries.forEach(({target,isIntersecting})=>{if(isIntersecting){target.animate([{opacity:.85,transform:'translateY(8px)'},{opacity:1,transform:'translateY(0)'}],{duration:360,easing:'ease-out'});observer.unobserve(target)}}),{threshold:.08});
  $$('.photo-card,.flow-steps>div,.section-title').forEach(el=>observer.observe(el));
 }
+
+initCommercialCalculators();

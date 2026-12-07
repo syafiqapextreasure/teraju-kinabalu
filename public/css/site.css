@@ -867,6 +867,36 @@ h1,h2,h3 {text-transform:capitalize}
 .brand-copy small {width:max-content;max-width:100%;justify-content:center;gap:.22em}
 .brand-copy small::before,.brand-copy small::after {width:.9em;flex:0 0 .9em}
 
+/* Commercial projects retain the shared ivory, navy and gold composition. */
+.commercial-related {align-items:center}
+.commercial-related>.media {aspect-ratio:3/2}
+.commercial-related>.media img {height:100%;object-fit:cover}
+.commercial-packages .card-body {display:flex;flex-direction:column;align-items:flex-start;gap:.55rem}
+.commercial-packages .card-body p {margin:0}
+.commercial-packages .rate {padding:.25em .5em;border-radius:.28rem;background:var(--champagne);color:var(--navy);font-weight:700}
+.commercial-packages .help-note {font-size:.86rem;line-height:1.5}
+.commercial-facts>.info-panel {border:1px solid var(--line);border-radius:var(--radius);background:#f8e9c6;padding:clamp(1rem,2vw,2rem);min-width:0}
+.commercial-facts .info-panel>.kicker {color:var(--navy)}
+p.commercial-project-note {display:block;line-height:1.55}
+p.commercial-project-note>strong {display:inline;font-size:inherit;line-height:inherit;border:0}
+.commercial-facts h3 {font-size:clamp(1.45rem,2.55vw,3rem);letter-spacing:-.05em;overflow-wrap:anywhere}
+.commercial-facts h3 span {display:block;font:500 .55em/1.5 var(--sans);letter-spacing:0}
+.commercial-scope {padding-left:1.2em}
+.commercial-scope li+li {margin-top:.45em}
+.commercial-calculator .estimate-value[data-estimate-kind="invalid"] {font-size:clamp(1.5rem,2.5vw,3rem)}
+.commercial-calculator .calculator-result>.kicker:not(:first-child) {margin-top:.8rem;padding-top:.8rem;border-top:1px solid #d5b56a77;width:100%}
+@media(min-width:651px) and (max-width:1100px) {
+  .commercial-calculator .calculator-fields>.field {grid-template-columns:1fr;gap:.3rem}
+}
+@media(max-width:800px) {
+  .commercial-calculator .calculator {grid-template-columns:1fr}
+}
+.branch-card .map-note {font-size:.78rem;line-height:1.4}
+.branch-card.navy-band .map-note {color:#e7edf2;font-size:.92rem}
+@media(min-width:651px) {
+  .site-footer:has(+.back-top:not([hidden])) .footer-links nav {padding-inline-end:calc(44px + .55rem)}
+}
+
 /* The service hub link remains independently reachable beside its menu control. */
 .service-menu {display:inline-flex;align-items:center;position:relative}
 .service-menu>a {color:inherit;text-decoration:none}

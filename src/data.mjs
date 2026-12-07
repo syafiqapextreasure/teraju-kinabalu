@@ -1,25 +1,27 @@
 export const business = {
- name:'Teraju Kinabalu Enterprise', tag:'Design & Build · Interior Design · Full Renovation · Kejuruteraan Awam',
+ name:'Teraju Kinabalu (M) Sdn. Bhd.', tag:'Design & Build · Interior Design · Full Renovation · Kejuruteraan Awam',
  site:process.env.SITE_URL || 'https://teraju-kinabalu.mail-82f.workers.dev',
  branches:[
   {id:'kk',name:'Kota Kinabalu',title:'HQ Kota Kinabalu',phone:'013-8725678',tel:'+60138725678',whatsapp:'016-8641233',wa:'60168641233',address:'Lot J-55-3A, Tingkat 4, Blok J, KK Times Square, Off Coastal Highway, 88100 Kota Kinabalu, Sabah'},
-  {id:'semporna',name:'Semporna',title:'Cawangan Semporna',phone:'016-9455688',tel:'+60169455688',whatsapp:'013-8525688',wa:'60138525688',address:'Taman Pelangi Type B, Phase 9, 91308 Semporna, Sabah'}
+  {id:'semporna',name:'Semporna',title:'Cawangan Semporna',phone:'016-9455688',tel:'+60169455688',whatsapp:'013-8525688',wa:'60138525688',address:'Lot A27, Lrg. 4, Taman Pelangi Type B Phase 9, 91308 Semporna, Sabah',mapQuery:'4.4547,118.5872',mapNote:'Pin menunjukkan kawasan Taman Pelangi. Hubungi cawangan untuk panduan ke Lot A27, Lorong 4.'}
  ]
 };
 export const routes=[
- {id:'home',path:'/',title:'Kontraktor Sabah | Design & Build, Renovasi & Interior Design',description:'Teraju Kinabalu Enterprise: Design & Build, interior design, full renovation dan kerja awam di seluruh Sabah. HQ Kota Kinabalu dan cawangan Semporna.'},
+ {id:'home',path:'/',title:'Kontraktor Sabah | Design & Build, Renovasi & Interior Design',description:'Teraju Kinabalu (M) Sdn. Bhd.: Design & Build, interior design, full renovation dan kerja awam di seluruh Sabah. HQ Kota Kinabalu dan cawangan Semporna.'},
  {id:'services',path:'/servis',title:'Perkhidmatan Kontraktor & Renovasi Sabah',description:'Terokai servis bina rumah, interior design, renovasi penuh, kerja awam, hotel, lantai SPC, epoxy, siling dan aircond di Sabah.'},
  {id:'build',path:'/servis/design-build',title:'Kontraktor Bina Rumah Sabah | Design & Build & Anggaran',description:'Rancang pembinaan rumah, banglo dan premis di Sabah. Banding pakej Design & Build dan kira anggaran berdasarkan keluasan binaan.'},
  {id:'interior',path:'/servis/interior-design',title:'Interior Design Kota Kinabalu & Sabah | Reka Bentuk Dalaman',description:'Perancangan ruang, visual 2D dan 3D, material, kabinet dan perabot tempahan untuk kediaman, pejabat serta hotel di Sabah.'},
  {id:'renovation',path:'/servis/full-renovation',title:'Kontraktor Renovasi Rumah & Premis Sabah',description:'Full renovation rumah dan premis: susun atur, wet works, extension, lantai, siling, kabinet, elektrik dan paip mengikut skop projek.'},
  {id:'civil',path:'/servis/kejuruteraan-awam',title:'Pavement, Interlocking & Premix Sabah | Kalkulator Anggaran',description:'Pemasangan interlocking paver, concrete pavement, premix dan crusher run untuk jalan masuk, parkir serta kawasan komersial di Sabah.'},
  {id:'hotel',path:'/servis/renovasi-hotel',title:'Interior Design & Renovasi Hotel Sabah',description:'Rancang renovasi bilik hotel, bilik air, lobi, lounge dan koridor bersama Teraju Kinabalu. Skop mengikut operasi premis anda.'},
+ {id:'restaurant',path:'/servis/renovasi-kedai-restoran',title:'Interior Design & Renovasi Kedai Restoran Sabah | Kalkulator',description:'Reka bentuk kedai, kafe, restoran nasi ayam dan seafood di Sabah. Lihat skop renovasi, contoh harga dan kalkulator keluasan.'},
+ {id:'foodcourt',path:'/servis/food-court-kios',title:'Design & Build Food Court 12 Kios Sabah | Kos & Sewaan',description:'Rancang pembinaan food court 12 gerai dengan anggaran RM1.2 juta. Kira sewa kasar bulanan berdasarkan cadangan RM3,000 setiap gerai.'},
  {id:'inspiration',path:'/inspirasi',title:'Inspirasi Rumah Moden & Interior Sabah',description:'Galeri inspirasi banglo, ruang tamu, dapur, bilik hotel, pejabat dan pavement untuk membantu anda merancang ruang.'},
  {id:'detail',path:'/inspirasi/banglo-moden',title:'Konsep Banglo Moden Tropika | Teraju Kinabalu',description:'Terokai konsep banglo moden dengan cahaya semula jadi, aliran ruang terbuka dan kemasan hangat. Visual inspirasi untuk perbincangan projek.'},
- {id:'about',path:'/tentang-kami',title:'Tentang Teraju Kinabalu | Kontraktor Bumiputera Sabah',description:'Kenali Teraju Kinabalu Enterprise, kontraktor di Sabah berdaftar CIDB Malaysia dan PUKONSA serta syarikat bertaraf Bumiputera.'},
+ {id:'about',path:'/tentang-kami',title:'Tentang Teraju Kinabalu | Kontraktor Bumiputera Sabah',description:'Kenali Teraju Kinabalu (M) Sdn. Bhd., kontraktor di Sabah berdaftar CIDB Malaysia dan PUKONSA serta syarikat bertaraf Bumiputera.'},
  {id:'coverage',path:'/liputan-sabah',title:'Kontraktor Seluruh Sabah | Kota Kinabalu & Semporna',description:'Liputan servis seluruh Sabah melalui HQ Kota Kinabalu dan cawangan Semporna. Kongsi lokasi untuk perancangan lawatan dan skop projek.'},
  {id:'contact',path:'/hubungi',title:'Hubungi & Mohon Sebut Harga | Teraju Kinabalu Sabah',description:'Bincang projek pembinaan, renovasi atau kemasan anda. WhatsApp Kota Kinabalu 016-8641233 atau Semporna 013-8525688.'},
- {id:'privacy',path:'/privasi',title:'Privasi Pertanyaan | Teraju Kinabalu Enterprise',description:'Ketahui bagaimana maklumat pertanyaan anda digunakan apabila menghubungi Teraju Kinabalu melalui website dan WhatsApp.'},
+ {id:'privacy',path:'/privasi',title:'Privasi Pertanyaan | Teraju Kinabalu (M) Sdn. Bhd.',description:'Ketahui bagaimana maklumat pertanyaan anda digunakan apabila menghubungi Teraju Kinabalu melalui website dan WhatsApp.'},
  {id:'floor',path:'/servis/lantai',title:'SPC Flooring & Lantai Epoxy Sabah | Pilihan & Kalkulator',description:'Pilih lantai SPC 4.5mm + 1mm foam atau epoxy asas, anti-slip, UV dan flake. Semak aksesori, minimum tempahan dan anggaran pemasangan.'},
  {id:'ceiling',path:'/servis/siling',title:'Plaster & PVC Ceiling Sabah | Kalkulator Siling',description:'Banding plaster ceiling, L-box dan lima jenis PVC ceiling. Kira anggaran siling mengikut keluasan atau kaki panjang.'},
  {id:'partition',path:'/servis/partition',title:'Partition Gypsum & Cement Board Sabah | Kalkulator',description:'Pilih partition gypsum, tahan lembap, akustik rockwool atau cement board. Kira anggaran bekal dan pasang di Sabah.'},
@@ -35,16 +37,25 @@ export const mainServices=[
  {name:'Kejuruteraan Awam',icon:'excavator',image:'paver',path:'/servis/kejuruteraan-awam',description:'Pavement, saliran dan kerja awam berkaitan.'}
 ];
 export const allServices=[...mainServices,
+ {name:'Renovasi Kedai & Restoran',icon:'office',image:'hero-restaurant',path:'/servis/renovasi-kedai-restoran',description:'Interior design dan renovasi kedai, kafe, restoran nasi ayam serta seafood, lengkap dengan kalkulator anggaran.'},
+ {name:'Food Court & Kios',icon:'blueprint',image:'hero-foodcourt',path:'/servis/food-court-kios',description:'Design & Build food court 12 gerai, dengan kos pembinaan dan simulasi sewaan bulanan yang berasingan.'},
  {name:'Renovasi Hotel',icon:'bed',image:'hotel-lobby',path:'/servis/renovasi-hotel',description:'Bilik tetamu, bilik air, lobi dan koridor, dengan pelaksanaan mengikut operasi hotel.'},
  {name:'Lantai SPC & Epoxy',icon:'floor',image:'hero-floor',path:'/servis/lantai',description:'Pilih tona SPC atau kemasan epoxy, lihat padanan ruang dan kira anggaran pemasangan.'},
  {name:'Partition',icon:'layers',image:'hero-ceiling',path:'/servis/partition',description:'Gypsum, tahan lembap, rockwool dan cement board untuk pembahagian ruang yang praktikal.'},
  {name:'Siling',icon:'ceiling',image:'plaster-room',path:'/servis/siling',description:'Plaster, L-box dan PVC ceiling dalam pelbagai rekaan, lengkap dengan kalkulator kos.'},
  {name:'Paip, Pam & Tangki',icon:'pump',image:'pump',path:'/servis/paip-pam-tangki',description:'Pemasangan, penyelenggaraan dan pembaikan paip, pam air serta tangki untuk rumah dan premis.'},
  {name:'Kabinet & Wardrobe',icon:'cabinet',image:'wardrobe',path:'/servis/kabinet-wardrobe',description:'Kabinet dapur, wardrobe dan perabot tempahan yang memaksimumkan ruang penyimpanan.'},
- {name:'Aircond',icon:'aircond',image:'hero-aircond-v2',path:'/servis/aircond',description:'Servis biasa, chemical wash, pemasangan dan buka pasang semula dengan anggaran kos yang jelas.'},
+ {name:'Aircond',icon:'aircond',image:'hero-aircond-v3',path:'/servis/aircond',description:'Servis biasa, chemical wash, pemasangan dan buka pasang semula dengan anggaran kos yang jelas.'},
  {name:'Tinted',icon:'tinted',image:'tinted',path:'/servis/tinted',description:'Filem tingkap untuk keselesaan, kawalan silau dan privasi kediaman serta pejabat.'}
 ];
 export const gallery=[
+ {title:'Luxury Bungalow Dengan Swimming Pool',image:'luxury-pool',category:'Kediaman',path:'/servis/design-build#pakej-banglo'},
+ {title:'Restoran Moden',image:'hero-restaurant',category:'Komersial',path:'/servis/renovasi-kedai-restoran'},
+ {title:'Hainanese Chicken Rice Restaurant',image:'commercial-chicken',category:'Komersial',path:'/servis/renovasi-kedai-restoran#pakej-restoran'},
+ {title:'Luxury Seafood Restaurant',image:'commercial-seafood',category:'Komersial',path:'/servis/renovasi-kedai-restoran#pakej-restoran'},
+ {title:'Kedai & Ruang Niaga',image:'commercial-shop',category:'Komersial',path:'/servis/renovasi-kedai-restoran'},
+ {title:'Food Court 12 Gerai',image:'hero-foodcourt',category:'Komersial',path:'/servis/food-court-kios'},
+ {title:'Kaunter Gerai & Kios',image:'commercial-stalls',category:'Komersial',path:'/servis/food-court-kios'},
  {title:'Banglo Moden',image:'hero-home',category:'Kediaman',path:'/inspirasi/banglo-moden'},
  {title:'Ruang Tamu',image:'hero-interior',category:'Interior',path:'/inspirasi/banglo-moden#galeri'},
  {title:'Dapur & Kabinet',image:'kitchen',category:'Interior',path:'/servis/interior-design#material'},

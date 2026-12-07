@@ -1,18 +1,20 @@
 # Website specification — December 2026 revision
 
-Teraju Kinabalu Enterprise provides Design & Build, Interior Design, Full Renovation, civil engineering, hotel renovation, flooring, partition, ceiling, plumbing/pumps/tanks, cabinets/wardrobes, aircond and window tinting throughout Sabah. The owner states the company is registered with CIDB Malaysia and PUKONSA and has Bumiputera status. The site does not add registration numbers, grades, customer statistics or completed-project claims.
+Teraju Kinabalu (M) Sdn. Bhd. provides Design & Build, Interior Design, Full Renovation, civil engineering, hotel renovation, flooring, partition, ceiling, plumbing/pumps/tanks, cabinets/wardrobes, aircond and window tinting throughout Sabah. The owner states the company is registered with CIDB Malaysia and PUKONSA and has Bumiputera status. The site does not add registration numbers, grades, customer statistics or completed-project claims.
 
 ## Sitemap
 
 | Page | Clean route | Main interaction |
 | --- | --- | --- |
-| Utama | `/` | Twelve photographic service cards, coverage map, enquiry CTA |
-| Semua Servis | `/servis` | Twelve service cards with hover/touch detail flip |
+| Utama | `/` | Fourteen photographic service cards, coverage map, enquiry CTA |
+| Semua Servis | `/servis` | Fourteen service cards with hover/touch detail flip |
 | Design & Build | `/servis/design-build` | Construction package calculator |
 | Interior Design | `/servis/interior-design` | Space planning, finishes, cabinetry scope |
 | Full Renovation | `/servis/full-renovation` | Scope, process, gallery and FAQ |
 | Kejuruteraan Awam | `/servis/kejuruteraan-awam` | Four pavement options and calculator |
 | Renovasi Hotel | `/servis/renovasi-hotel` | Hotel rooms, lobby, corridors and renovation scope |
+| Kedai & Restoran | `/servis/renovasi-kedai-restoran` | Shop, restaurant and cafe interiors; Hainanese/seafood calculator |
+| Food Court & Kios | `/servis/food-court-kios` | Fixed 12-stall construction baseline and monthly rental scenarios |
 | Lantai SPC & Epoxy | `/servis/lantai` | Exclusive tabs, eight room previews, floor calculator |
 | Partition | `/servis/partition` | Four partition materials and independent calculator |
 | Siling | `/servis/siling` | PVC, plaster and L-box calculator |
@@ -20,7 +22,7 @@ Teraju Kinabalu Enterprise provides Design & Build, Interior Design, Full Renova
 | Kabinet & Wardrobe | `/servis/kabinet-wardrobe` | Custom cabinet/wardrobe scope and quotation |
 | Aircond | `/servis/aircond` | Service/installation calculator |
 | Tinted | `/servis/tinted` | Property types, film selection and quotation |
-| Inspirasi | `/inspirasi` | 18 unique images; residential, interior, hotel, civil filters |
+| Inspirasi | `/inspirasi` | 25 unique images; residential, interior, hotel, commercial and civil filters |
 | Banglo Moden | `/inspirasi/banglo-moden` | Design inspiration detail |
 | Tentang Kami | `/tentang-kami` | Company credentials and two Google Maps locations |
 | Liputan Sabah | `/liputan-sabah` | Geographic map, town selection and branch maps |
@@ -33,13 +35,17 @@ Teraju Kinabalu Enterprise provides Design & Build, Interior Design, Full Renova
 
 Navy #061D49, gold #E5B83D, ivory #FBF7EE and champagne accents; shared logo, navigation, quote button, footer, decorative curves, gold rules and navy contour backgrounds. Self-hosted Libre Baskerville headings and Inter body text. Titles capitalize each word without changing existing acronyms. Body text grows with desktop width and remains readable on tablet and phone.
 
-The Servis menu contains the hub and all twelve service pages. A separate disclosure button opens the dropdown on touch and keyboard; desktop hover also works. Escape dismisses it. Masonry cards contain a direct service link and a disclosure control, with hover/keyboard/touch detail states and reduced-motion support.
+The Servis menu contains the hub and all fourteen service pages. A separate disclosure button opens the dropdown on touch and keyboard; desktop hover also works. Escape dismisses it. Masonry cards contain a direct service link and a disclosure control, with hover/keyboard/touch detail states and reduced-motion support.
 
 Photographs are not repeated within a page. New assets are lossless WebP with responsive hero variants. Image loading has skeleton, loaded and failure states; native images remain visible without JavaScript. The gallery remains inspiration rather than a claimed project record. Visible concept/source labels have been removed.
 
 ## Product and calculator behavior
 
-All amounts come from the owner's supplied business materials. Totals are indicative; a final quotation depends on dimensions, materials, site conditions, access and scope. No new prices are invented for plumbing, cabinetry or tinted services.
+All amounts come from the owner's supplied business materials. Totals are indicative; a final quotation depends on dimensions, materials, site conditions, access and scope. No new prices are invented for plumbing, cabinetry, tinted or generic shop services.
+
+- Restaurant renovation: Hainanese chicken rice RM280/kps (1,200 kps → RM336,000); luxury seafood RM340/kps (2,500 kps → RM850,000). Whole-project modern restaurant guidance starts at RM250,000, with scope assessed separately. Generic shop/restaurant choices request a quotation rather than inventing an area rate.
+- Food court: construction baseline RM1,200,000 for 12 stalls. Proposed rent RM3,000 per stall per month. Calculator accepts 0–12 occupied stalls and adjustable rent, separates fixed construction from gross rental, and identifies expenses/vacancy. Full occupancy at the proposed rate is RM36,000/month. No linear construction rate or investment return is promised.
+- Luxury bungalow: the supplied swimming-pool architecture is featured in the Luxury Design card and inspiration gallery. Pool specification and scope are confirmed in the quotation.
 
 - Construction: one-storey house from RM250/kps; bungalow Standard RM350, Premium RM420, Luxury RM480/kps; three-storey shop RM420/kps. Calculate total floor area across storeys.
 - Pavement: interlocking 80mm RM110–140/m²; concrete 100mm RM95–125/m²; premix 50mm RM45–60/m²; premix with crusher run RM120–155/m². Large excavation, disposal, kerbs and drainage are separate.
@@ -53,9 +59,9 @@ Switching flooring tabs hides all inactive product content and keeps the calcula
 
 ## Coverage and enquiries
 
-The map uses Sabah's sourced boundary and projected town coordinates, with gold animated arcs from Kota Kinabalu or Semporna. Arcs show service reach, not driving directions. Source attribution remains visible. Both office locations use complete-address Google Maps queries and external map links.
+The map uses Sabah's sourced boundary and projected town coordinates, with gold animated arcs from Kota Kinabalu or Semporna. Arcs show service reach, not driving directions. Source attribution remains visible. HQ uses its complete-address Google Maps query. Semporna uses the owner-supplied approximate Taman Pelangi coordinate (4.4547, 118.5872), with a visible area-pin note. The full branch address is Lot A27, Lrg. 4, Taman Pelangi Type B Phase 9, 91308 Semporna, Sabah; it is not represented as a verified exact lot coordinate.
 
-HQ WhatsApp: 016-8641233. Semporna WhatsApp: 013-8525688. Enquiry fields collect name, phone, project location, service, branch, budget and summary. The customer reviews and sends the prepared message inside WhatsApp. No backend submission or automatic message sending occurs. Calculator data uses browser session storage and can be removed.
+HQ WhatsApp: 016-8641233. Semporna WhatsApp: 013-8525688. Enquiry fields collect name, phone, project location, service, branch, budget and summary. The customer reviews and sends the prepared message inside WhatsApp. No backend submission or automatic message sending occurs. The original service calculators support session-storage handoff to the enquiry form. New commercial calculators prepare branch-specific WhatsApp links directly without sending.
 
 ## Delivery and search
 
