@@ -11,13 +11,13 @@ import {
 } from '../public/js/commercial-pricing.mjs';
 
 test('restaurant samples use the two approved rates and project areas', () => {
-  for (const [type, rate, expected] of [['hainanese', 280, 336_000], ['seafood', 340, 850_000]]) {
+  for (const [type, rate, expected] of [['hainanese', 350, 420_000], ['seafood', 340, 850_000]]) {
     const result = calculateRestaurant({ type, area: restaurantOptions[type].sampleArea });
     assert.equal(result.valid, true);
     assert.equal(result.rate, rate);
     assert.equal(result.amount, expected);
   }
-  assert.equal(calculateRestaurant({ type: 'hainanese', area: '1,200' }).amount, 336_000);
+  assert.equal(calculateRestaurant({ type: 'hainanese', area: '1,200' }).amount, 420_000);
 });
 
 test('restaurant floor area uses the same rate after exact metric conversion', () => {
@@ -87,7 +87,7 @@ test('commercial enquiry URLs preserve the selected branch and distinguish const
   assert.equal(restaurantLink.pathname, '/60138525688');
   assert.match(restaurantLink.searchParams.get('text'), /Salam Teraju Kinabalu \(M\) Sdn\. Bhd\./);
   assert.match(restaurantLink.searchParams.get('text'), /Lokasi projek: Semporna/);
-  assert.match(restaurantLink.searchParams.get('text'), /Anggaran renovasi: RM336,000\.00/);
+  assert.match(restaurantLink.searchParams.get('text'), /Anggaran renovasi: RM420,000\.00/);
 
   const court = calculateFoodCourt({ occupiedStalls: 6, rentPerStall: 3000 });
   const courtMessage = foodCourtEnquiry(court, { location: 'Kota Kinabalu', branch: 'HQ Kota Kinabalu' });

@@ -52,8 +52,8 @@ async function whatsAppDraft(contact, number) {
 test('restaurant rates, sample quantities and metric conversions work on the integrated page', async ({ page }) => {
   await page.goto(restaurantPath);
   const calc = calculator(page, 'restaurant');
-  await expect(calc.value).toHaveText('RM336,000.00');
-  await expect(calc.formula).toHaveText('1,200 kps × RM280/kps');
+  await expect(calc.value).toHaveText('RM420,000.00');
+  await expect(calc.formula).toHaveText('1,200 kps × RM350/kps');
 
   await calc.field('type').selectOption('seafood');
   await expect(calc.field('area')).toHaveValue('2500');
@@ -112,7 +112,7 @@ test('restaurant rejects invalid area and routes drafts automatically by project
   await calc.field('type').selectOption('hainanese');
   await calc.field('area').fill('1200');
   const hqDraft = await whatsAppDraft(calc.contact, '60168641233');
-  expect(hqDraft).toContain('Anggaran renovasi: RM336,000.00');
+  expect(hqDraft).toContain('Anggaran renovasi: RM420,000.00');
   expect(hqDraft).toContain('Lokasi projek: Kota Kinabalu');
 });
 

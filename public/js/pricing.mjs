@@ -42,7 +42,7 @@ export const catalog = {
       { id: 'single-storey', label: 'Rumah 1 Tingkat', category: 'house', low: 250, high: null, kind: 'from', unit: 'sqft' },
       { id: 'bungalow-standard', label: 'Modern Standard', category: 'bungalow', low: 350, high: 350, kind: 'fixed', unit: 'sqft' },
       { id: 'bungalow-premium', label: 'Modern Premium', category: 'bungalow', low: 420, high: 420, kind: 'fixed', unit: 'sqft' },
-      { id: 'bungalow-luxury', label: 'Luxury Design', category: 'bungalow', low: 480, high: 480, kind: 'fixed', unit: 'sqft' },
+      { id: 'bungalow-luxury', label: 'Luxury Design', category: 'bungalow', low: 650, high: 650, kind: 'fixed', unit: 'sqft' },
       { id: 'shop-three-storey', label: 'Kedai 3 Tingkat', category: 'shop', low: 420, high: 420, kind: 'fixed', unit: 'sqft' },
     ],
   },

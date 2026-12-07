@@ -44,12 +44,12 @@ Photographs are not repeated within a page. New assets are lossless WebP with re
 
 All amounts come from the owner's supplied business materials. Totals are indicative; a final quotation depends on dimensions, materials, site conditions, access and scope. No new prices are invented for plumbing, cabinetry, tinted or generic shop services.
 
-- Restaurant renovation: Hainanese chicken rice RM280/kps (1,200 kps → RM336,000); luxury seafood RM340/kps (2,500 kps → RM850,000). Whole-project modern restaurant guidance starts at RM250,000, with scope assessed separately. Generic shop/restaurant choices request a quotation rather than inventing an area rate.
+- Restaurant renovation: Hainanese chicken rice RM350/kps (1,200 kps → RM420,000); luxury seafood RM340/kps (2,500 kps → RM850,000). Whole-project modern restaurant guidance starts at RM250,000, with scope assessed separately. Generic shop/restaurant choices request a quotation rather than inventing an area rate.
 - Painting: Dulux / ICI interior RM4.00/kps, exterior RM5.20/kps; Nippon Paint interior RM3.50/kps, exterior RM4.70/kps. Calculate paintable surface area, not floor area. Major repairs, skim coat and special scaffolding are assessed separately. See [painting service and worker image details](painting-service.md).
 - Food court: construction baseline RM1,200,000 for 12 stalls. Proposed rent RM3,000 per stall per month. Calculator accepts 0–12 occupied stalls and adjustable rent, separates fixed construction from gross rental, and identifies expenses/vacancy. Full occupancy at the proposed rate is RM36,000/month. No linear construction rate or investment return is promised.
 - Luxury bungalow: the supplied swimming-pool architecture is featured in the Luxury Design card and inspiration gallery. Pool specification and scope are confirmed in the quotation.
 
-- Construction: one-storey house from RM250/kps; bungalow Standard RM350, Premium RM420, Luxury RM480/kps; three-storey shop RM420/kps. Calculate total floor area across storeys.
+- Construction: one-storey house from RM250/kps; bungalow Standard RM350, Premium RM420, Luxury dengan kolam renang RM650/kps; three-storey shop RM420/kps. Calculate total floor area across storeys.
 - Pavement: interlocking 80mm RM110–140/m²; concrete 100mm RM95–125/m²; premix 50mm RM45–60/m²; premix with crusher run RM120–155/m². Large excavation, disposal, kerbs and drainage are separate.
 - SPC: 4.5mm with 1mm foam, RM10.90 promotional or RM11.90 regular per kps; minimum 300 kps. Includes skirting, foam, profile ending and plastic sheet; colour-matched silicone and solid PVC skirting described.
 - Epoxy: basic RM15–22, anti-slip RM18–25, UV RM22–30, decorative flake RM28–38 per kps; small-job minimum RM650. It does not replace waterproofing.

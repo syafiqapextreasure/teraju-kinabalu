@@ -147,7 +147,7 @@ test('design and build changes categories, remembers the package, and rejects an
   await expect(calc.field('variant')).toBeVisible();
   await expect(calc.field('variant').locator('option')).toHaveText(['Modern Standard', 'Modern Premium', 'Luxury Design']);
   await calc.field('variant').selectOption('bungalow-luxury');
-  await expect(calc.result).toHaveText('RM864,000.00');
+  await expect(calc.result).toHaveText('RM1,170,000.00');
   await calc.field('category').selectOption('house');
   await expect(calc.field('variant')).toHaveValue('single-storey');
   await expect(calc.field('variant')).toBeHidden();

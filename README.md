@@ -50,7 +50,7 @@ npx wrangler deploy
 
 ## Estimates and enquiries
 
-Restaurant rates: RM280/kps for Hainanese chicken rice and RM340/kps for luxury seafood. Other shop/restaurant scopes require a quotation. Food-court construction is RM1,200,000 for 12 stalls; proposed rent is RM3,000/stall/month, giving RM36,000/month gross at full occupancy. Construction and rental are separate.
+Restaurant rates: RM350/kps for Hainanese chicken rice and RM340/kps for luxury seafood. Other shop/restaurant scopes require a quotation. Food-court construction is RM1,200,000 for 12 stalls; proposed rent is RM3,000/stall/month, giving RM36,000/month gross at full occupancy. Construction and rental are separate.
 
 
 Eight calculators cover restaurant renovation, food-court monthly rental, construction, pavement, SPC/epoxy flooring, partition, ceiling and aircond. Rates retain the owner's supplied amounts and are presented as indicative estimates; the final quotation follows site and scope assessment. SPC has a 300 kps minimum; epoxy and specified partition/plaster options have an indicative RM650 minimum charge. L-Box uses linear measurement. The PVC minimum is confirmed by quotation. Aircond installation prices cover labour only.

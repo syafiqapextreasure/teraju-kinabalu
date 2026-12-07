@@ -9,6 +9,7 @@ import {
 } from '../public/js/pricing.mjs';
 
 const approvedExamples = [
+  ['build', 'bungalow-luxury', 1800, 'sqft', undefined, 1170000, 1170000, 'fixed'],
   ['build', 'bungalow-premium', '1,800', 'sqft', undefined, 756000, 756000, 'fixed'],
   ['build', 'shop-three-storey', 1500, 'kps', undefined, 630000, 630000, 'fixed'],
   ['build', 'single-storey', 1000, 'sqft', undefined, 250000, null, 'from'],
