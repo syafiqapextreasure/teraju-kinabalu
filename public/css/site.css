@@ -1014,6 +1014,9 @@ img.is-loading {background-image:linear-gradient(105deg,#e7ddcc 22%,#f9f1e2 43%,
 .branch-card:has(>.branch-map) {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);align-items:start;align-content:center;gap:.35rem .8rem;padding:.7rem}
 .branch-card:has(>.branch-map)>.branch-map {grid-column:1;grid-row:1/span 9;align-self:center}
 .branch-card:has(>.branch-map)>:not(.branch-map) {grid-column:2}
+.branch-card:has(>.branch-map)>:is(h2,h3):not(.branch-map) {grid-column:1/-1;grid-row:1;font-size:clamp(1.15rem,2vw,2rem);line-height:1.2;white-space:nowrap;margin:0 0 .35rem}
+.branch-card:has(>.branch-map)>.branch-map {grid-row:2/span 9}
+.branch-card.navy-band>.map-note {color:#fff}
 @media(max-width:800px) {
   .branch-card:has(>.branch-map) {grid-template-columns:1fr}
   .branch-card:has(>.branch-map)>.branch-map,.branch-card:has(>.branch-map)>:not(.branch-map) {grid-column:1;grid-row:auto}
