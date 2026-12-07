@@ -4,6 +4,29 @@ import { business, routes } from '../src/data.mjs';
 const restaurantPath = '/servis/renovasi-kedai-restoran';
 const foodCourtPath = '/servis/food-court-kios';
 
+test('returning visitors bypass a cached script from before commercial calculators existed', async ({ page }) => {
+  await page.route('**/js/site.mjs', route => route.fulfill({
+    contentType: 'text/javascript', body: 'window.staleCalculatorScript = true;',
+  }));
+  await page.goto(restaurantPath);
+  const calc = calculator(page, 'restaurant');
+  await calc.field('type').selectOption('seafood');
+  await expect(calc.value).toHaveText('RM850,000.00');
+  await calc.field('area').fill('1200');
+  await calc.form.getByRole('button', { name: 'Kira Anggaran' }).click();
+  await expect(calc.value).toHaveText('RM408,000.00');
+  await expect(calc.formula).toHaveText('1,200 kps × RM340/kps');
+  expect(await page.evaluate(() => window.staleCalculatorScript)).toBeUndefined();
+  await page.goto(foodCourtPath);
+  const food = calculator(page, 'food-court');
+  await food.field('occupiedStalls').fill('6');
+  await food.field('rentPerStall').fill('2500');
+  await food.form.getByRole('button', { name: 'Kira Anggaran' }).click();
+  await expect(food.value).toHaveText('RM15,000.00');
+  await expect(food.result.getByText('RM1,200,000.00', { exact: true })).toBeVisible();
+  expect(await page.evaluate(() => window.staleCalculatorScript)).toBeUndefined();
+});
+
 function calculator(page, name) {
   const form = page.locator(`[data-commercial-calculator="${name}"]`);
   return {
@@ -59,7 +82,7 @@ test('the seafood example card opens the calculator with its matching package', 
   await expect(calc.value).toHaveText('RM850,000.00');
 });
 
-test('restaurant rejects invalid area and points each quote-only draft to the selected branch', async ({ page }) => {
+test('restaurant rejects invalid area and routes drafts automatically by project location', async ({ page }) => {
   await page.goto(restaurantPath);
   const calc = calculator(page, 'restaurant');
   for (const invalid of ['0', '-20', '']) {
@@ -84,12 +107,13 @@ test('restaurant rejects invalid area and points each quote-only draft to the se
   }
   await expect(page.getByText(/ini ialah anggaran keseluruhan projek/i)).toContainText('RM250,000');
 
-  await calc.field('branch').selectOption('kk');
+  await expect(calc.form.locator('select[name="branch"]')).toHaveCount(0);
+  await calc.field('location').selectOption('Kota Kinabalu');
   await calc.field('type').selectOption('hainanese');
   await calc.field('area').fill('1200');
   const hqDraft = await whatsAppDraft(calc.contact, '60168641233');
   expect(hqDraft).toContain('Anggaran renovasi: RM336,000.00');
-  expect(hqDraft).toContain('Lokasi projek: Semporna');
+  expect(hqDraft).toContain('Lokasi projek: Kota Kinabalu');
 });
 
 test('food court keeps the construction amount fixed for twelve stalls and computes monthly gross rent', async ({ page }) => {

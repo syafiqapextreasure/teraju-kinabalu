@@ -35,3 +35,9 @@ Eight assets were generated or edited with the built-in ImageGen tool. They are 
 - Corrections included map-note contrast, footer button clearance, readable commercial fact labels, natural text flow for the restaurant starting-price note and wider calculator fields on tablets.
 
 Local browser evidence is stored under ignored `qa/brand-review` and `qa/commercial-terra`. No enquiry messages were sent during testing.
+
+## Returning-visitor calculator fix
+
+The original stable JavaScript URLs allowed browsers to retain the pre-commercial bundle for an hour while showing newly deployed HTML. A regression with that stale entry point reproduced the frozen RM336,000 result. Builds now assign a content revision to the entry point, every imported module and the stylesheet; legacy script/style URLs must revalidate. Both commercial calculators are checked with stale unversioned scripts simulated.
+
+The restaurant calculator no longer displays a branch dropdown. Its WhatsApp destination follows the project location automatically: Semporna uses the Semporna branch, and other locations use HQ Kota Kinabalu.

@@ -15,12 +15,12 @@ import {
 const defaultLocation = 'Kota Kinabalu';
 const defaultBranch = business.branches.find(({ id }) => id === 'kk') ?? business.branches[0];
 
-function contactFields() {
+function contactFields(automaticBranch = false) {
   const branches = business.branches.map(({ id, title, wa }) => (
     `<option value="${esc(id)}" data-whatsapp="${esc(wa)}"${id === defaultBranch.id ? ' selected' : ''}>${esc(title)}</option>`
   )).join('');
   return `<label class="field">Lokasi projek<select name="location">${options(districts, defaultLocation)}</select></label>
-    <label class="field">Cawangan pilihan<select name="branch">${branches}</select></label>`;
+    ${automaticBranch ? `<input type="hidden" name="branch" value="${defaultBranch.id}" data-branches="${esc(JSON.stringify(business.branches.map(({id,title,wa})=>({id,title,wa}))))}">` : `<label class="field">Cawangan pilihan<select name="branch">${branches}</select></label>`}`;
 }
 
 function estimateAction(id) {
@@ -47,7 +47,7 @@ export function restaurantCalculator() {
         <label class="field">Keluasan<input name="area" type="number" min="0" step="any" inputmode="decimal" value="${example.area}" aria-describedby="commercial-restaurant-error" required></label>
         <label class="field">Unit<select name="unit" aria-describedby="commercial-restaurant-error">${options(areaUnits, example.unit)}</select></label>
       </div>
-      ${contactFields()}
+      ${contactFields(true)}
       ${estimateAction('commercial-restaurant-error')}
     </div>
     <div class="calculator-result" aria-live="polite" aria-atomic="true">

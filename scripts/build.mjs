@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { cp, mkdir, mkdtemp, readFile, rename, rm, writeFile } from 'node:fs/promises';
+import { cp, mkdir, mkdtemp, readFile, readdir, rename, rm, writeFile } from 'node:fs/promises';
 import { basename, dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { business, routes } from '../src/data.mjs';
@@ -151,7 +151,7 @@ function documentHead(route, jsonLd, indexable) {
   ${jsonLd ? `<script type="application/ld+json">${jsonLd}</script>` : ''}`;
 }
 
-function document(page, head, content) {
+function document(page, head, content, revision) {
   // Capitalize heading words while retaining acronyms, numbers and markup.
   content = content.replace(/(<h[1-6]\b[^>]*>)([\s\S]*?)(<\/h[1-6]>)/g, (_, open, text, close) => open + text.split(/(<[^>]*>)/g).map(part => part.startsWith('<') ? part : part.replace(/(^|[\s—–/])([a-zà-ž])/g, (match, space, char) => space + char.toLocaleUpperCase('ms-MY'))).join('') + close);
   return `<!doctype html>
@@ -161,8 +161,8 @@ function document(page, head, content) {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#061d49">
   <link rel="icon" href="/assets/brand-mark.webp" type="image/webp">
-  <link rel="stylesheet" href="/css/site.css">
-  <script type="module" src="/js/site.mjs"></script>
+  <link rel="stylesheet" href="/css/site-${revision}.css">
+  <script type="module" src="/js/site-${revision}.mjs"></script>
   ${head}
 </head>
 <body data-page="${esc(page)}">
@@ -196,7 +196,7 @@ export function securityHeaders(hashes = []) {
 
 function generatedHeaders(hashes) {
   const common = Object.entries(securityHeaders(hashes)).map(([name, value]) => `  ${name}: ${value}`).join('\n');
-  const cache = ['/assets/*', '/css/*', '/js/*'].map((pattern) => `${pattern}\n  Cache-Control: public, max-age=3600`).join('\n\n');
+  const cache = '/assets/*\n  Cache-Control: public, max-age=3600\n\n/css/*\n  Cache-Control: no-cache\n\n/js/*\n  Cache-Control: no-cache';
   return `/*\n${common}\n\n${cache}\n`;
 }
 
@@ -228,6 +228,17 @@ export async function build() {
   try {
     await cp(join(projectDirectory, 'public'), stage, { recursive: true });
     await copyFonts(stage);
+    // Version the entire module graph, so cached entry points and imports cannot
+    // leave newly deployed markup wired to a previous calculator implementation.
+    const moduleNames = (await readdir(join(stage, 'js'))).filter(name => name.endsWith('.mjs')).sort();
+    const modules = await Promise.all(moduleNames.map(async name => [name, await readFile(join(stage, 'js', name), 'utf8')]));
+    const css = await readFile(join(stage, 'css/site.css'), 'utf8');
+    const revision = createHash('sha256').update(JSON.stringify(modules)).update(css).digest('hex').slice(0, 16);
+    for (const [name, source] of modules) {
+      const versioned = source.replace(/(['"])\.\/([\w-]+)\.mjs\1/g, (_, quote, dependency) => `${quote}./${dependency}-${revision}.mjs${quote}`);
+      await writeFile(join(stage, 'js', name.replace('.mjs', `-${revision}.mjs`)), versioned);
+    }
+    await writeFile(join(stage, 'css', `site-${revision}.css`), css);
 
     for (const route of routes) {
       const indexable = route.id !== 'privacy';
@@ -235,11 +246,11 @@ export async function build() {
       if (jsonLd) hashes.push(`'sha256-${createHash('sha256').update(jsonLd).digest('base64')}'`);
       const folder = join(stage, route.path.slice(1));
       await mkdir(folder, { recursive: true });
-      await writeFile(join(folder, 'index.html'), document(route.id, documentHead(route, jsonLd, indexable), pageRenderers[route.id]()));
+      await writeFile(join(folder, 'index.html'), document(route.id, documentHead(route, jsonLd, indexable), pageRenderers[route.id](), revision));
     }
 
     const notFound = '<section class="section"><div class="shell"><p>404</p><h1>Halaman tidak ditemui.</h1><p>Pilih Utama atau terokai servis kami untuk meneruskan.</p><a class="button" href="/">Kembali ke Utama</a></div></section>';
-    await writeFile(join(stage, '404.html'), document('404', `<title>Halaman tidak ditemui | ${esc(business.name)}</title>\n  <meta name="robots" content="noindex">`, notFound));
+    await writeFile(join(stage, '404.html'), document('404', `<title>Halaman tidak ditemui | ${esc(business.name)}</title>\n  <meta name="robots" content="noindex">`, notFound, revision));
 
     const sitemap = indexableRoutes.map(({ path }) => `  <url><loc>${esc(absolute(path))}</loc></url>`).join('\n');
     await Promise.all([

@@ -86,10 +86,11 @@ function initCalculator(form) {
         : '';
     }
 
-    const selection = branch.selectedOptions[0];
-    const contactDetails = { location: location.value, branch: selection?.textContent.trim() };
+    const selection = branch.selectedOptions?.[0];
+    const automaticBranch = branch.dataset.branches ? JSON.parse(branch.dataset.branches).find(item => item.id === branch.value) : null;
+    const contactDetails = { location: location.value, branch: automaticBranch?.title || selection?.textContent.trim() };
     const message = restaurant ? restaurantEnquiry(result, contactDetails) : foodCourtEnquiry(result, contactDetails);
-    const href = commercialWhatsAppHref(selection?.dataset.whatsapp, message);
+    const href = commercialWhatsAppHref(automaticBranch?.wa || selection?.dataset.whatsapp, message);
     contactLabel.textContent = quote ? 'Minta Sebut Harga' : restaurant ? 'Bincang Anggaran Ini' : 'Bincang Projek Ini';
     if (href) {
       contact.href = href;
