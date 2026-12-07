@@ -31,8 +31,8 @@ for (const [group, variant, quantity, unit, rate, low, high, kind] of approvedEx
   });
 }
 
-test('all six catalogs expose their approved variants and stable identifiers', () => {
-  assert.deepEqual(Object.values(catalog).map(({ variants }) => variants.length), [5, 4, 5, 4, 8, 5]);
+test('all service catalogs expose their approved variants and stable identifiers', () => {
+  assert.deepEqual(Object.values(catalog).map(({ variants }) => variants.length), [4, 5, 4, 5, 4, 8, 5]);
   for (const [group, service] of Object.entries(catalog)) {
     assert.equal(new Set(service.variants.map(({ id }) => id)).size, service.variants.length);
     for (const variant of service.variants) {

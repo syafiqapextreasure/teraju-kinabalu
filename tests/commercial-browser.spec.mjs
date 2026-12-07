@@ -157,7 +157,8 @@ test('food court invalid occupancy and rent suppress handoff until the estimate 
     await expect(calc.contact).not.toHaveAttribute('href');
   }
   await calc.field('rentPerStall').fill('3000');
-  await calc.field('branch').selectOption('semporna');
+  await expect(calc.form.locator('select[name="branch"]')).toHaveCount(0);
+  await calc.field('location').selectOption('Semporna');
   await expect(calc.error).toBeHidden();
   const message = await whatsAppDraft(calc.contact, '60138525688');
   expect(message).toContain('Anggaran pembinaan untuk 12 gerai: RM1,200,000.00');

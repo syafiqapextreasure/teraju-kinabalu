@@ -6,12 +6,13 @@ Teraju Kinabalu (M) Sdn. Bhd. provides Design & Build, Interior Design, Full Ren
 
 | Page | Clean route | Main interaction |
 | --- | --- | --- |
-| Utama | `/` | Fourteen photographic service cards, coverage map, enquiry CTA |
-| Semua Servis | `/servis` | Fourteen service cards with hover/touch detail flip |
+| Utama | `/` | Fifteen photographic service cards, coverage map, enquiry CTA |
+| Semua Servis | `/servis` | Fifteen service cards with hover/touch detail flip |
 | Design & Build | `/servis/design-build` | Construction package calculator |
 | Interior Design | `/servis/interior-design` | Space planning, finishes, cabinetry scope |
 | Full Renovation | `/servis/full-renovation` | Scope, process, gallery and FAQ |
 | Kejuruteraan Awam | `/servis/kejuruteraan-awam` | Four pavement options and calculator |
+| Mengecat & Repainting | `/servis/mengecat` | Dulux / ICI and Nippon interior/exterior surface-area calculator |
 | Renovasi Hotel | `/servis/renovasi-hotel` | Hotel rooms, lobby, corridors and renovation scope |
 | Kedai & Restoran | `/servis/renovasi-kedai-restoran` | Shop, restaurant and cafe interiors; Hainanese/seafood calculator |
 | Food Court & Kios | `/servis/food-court-kios` | Fixed 12-stall construction baseline and monthly rental scenarios |
@@ -35,7 +36,7 @@ Teraju Kinabalu (M) Sdn. Bhd. provides Design & Build, Interior Design, Full Ren
 
 Navy #061D49, gold #E5B83D, ivory #FBF7EE and champagne accents; shared logo, navigation, quote button, footer, decorative curves, gold rules and navy contour backgrounds. Self-hosted Libre Baskerville headings and Inter body text. Titles capitalize each word without changing existing acronyms. Body text grows with desktop width and remains readable on tablet and phone.
 
-The Servis menu contains the hub and all fourteen service pages. A separate disclosure button opens the dropdown on touch and keyboard; desktop hover also works. Escape dismisses it. Masonry cards contain a direct service link and a disclosure control, with hover/keyboard/touch detail states and reduced-motion support.
+The Servis menu contains the hub and all fifteen service pages. A separate disclosure button opens the dropdown on touch and keyboard; desktop hover also works. Escape dismisses it. Masonry cards contain a direct service link and a disclosure control, with hover/keyboard/touch detail states and reduced-motion support.
 
 Photographs are not repeated within a page. New assets are lossless WebP with responsive hero variants. Image loading has skeleton, loaded and failure states; native images remain visible without JavaScript. The gallery remains inspiration rather than a claimed project record. Visible concept/source labels have been removed.
 
@@ -44,6 +45,7 @@ Photographs are not repeated within a page. New assets are lossless WebP with re
 All amounts come from the owner's supplied business materials. Totals are indicative; a final quotation depends on dimensions, materials, site conditions, access and scope. No new prices are invented for plumbing, cabinetry, tinted or generic shop services.
 
 - Restaurant renovation: Hainanese chicken rice RM280/kps (1,200 kps → RM336,000); luxury seafood RM340/kps (2,500 kps → RM850,000). Whole-project modern restaurant guidance starts at RM250,000, with scope assessed separately. Generic shop/restaurant choices request a quotation rather than inventing an area rate.
+- Painting: Dulux / ICI interior RM4.00/kps, exterior RM5.20/kps; Nippon Paint interior RM3.50/kps, exterior RM4.70/kps. Calculate paintable surface area, not floor area. Major repairs, skim coat and special scaffolding are assessed separately. See [painting service and worker image details](painting-service.md).
 - Food court: construction baseline RM1,200,000 for 12 stalls. Proposed rent RM3,000 per stall per month. Calculator accepts 0–12 occupied stalls and adjustable rent, separates fixed construction from gross rental, and identifies expenses/vacancy. Full occupancy at the proposed rate is RM36,000/month. No linear construction rate or investment return is promised.
 - Luxury bungalow: the supplied swimming-pool architecture is featured in the Luxury Design card and inspiration gallery. Pool specification and scope are confirmed in the quotation.
 

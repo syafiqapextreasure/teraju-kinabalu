@@ -868,6 +868,13 @@ h1,h2,h3 {text-transform:capitalize}
 .brand-copy small::before,.brand-copy small::after {width:.9em;flex:0 0 .9em}
 
 /* Commercial projects retain the shared ivory, navy and gold composition. */
+.painting-brand {padding:clamp(1rem,2vw,2rem);border:1px solid var(--line);border-radius:var(--radius);background:#fffaf0}
+.painting-brand>.kicker {color:var(--navy)}
+.painting-brand h3 {font-size:clamp(1.5rem,2.8vw,3rem)}
+.painting-rates {display:grid;gap:.5rem;margin-top:.6rem}
+.painting-rates>button {display:flex;justify-content:space-between;align-items:center;gap:.6rem;padding:.6rem .8rem;min-height:48px;border:1px solid var(--line);border-radius:.4rem;background:var(--champagne);color:var(--navy);width:100%;text-align:left}
+.painting-rates strong {font-size:1.15em;white-space:nowrap}
+.painting-rates small {font-size:.75em;margin-left:.15em}
 .commercial-related {align-items:center}
 .commercial-related>.media {aspect-ratio:3/2}
 .commercial-related>.media img {height:100%;object-fit:cover}

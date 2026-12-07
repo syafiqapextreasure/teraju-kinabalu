@@ -1,6 +1,6 @@
 # Teraju Kinabalu (M) Sdn. Bhd.
 
-Responsive Bahasa Melayu website with 22 prerendered pages and 14 independently presented services across Sabah. All pages follow the approved navy, gold and ivory design family. The deployment target is **Cloudflare Workers Static Assets**.
+Responsive Bahasa Melayu website with 23 prerendered pages and 15 independently presented services across Sabah. All pages follow the approved navy, gold and ivory design family. The deployment target is **Cloudflare Workers Static Assets**.
 
 ## Run locally
 
@@ -40,7 +40,7 @@ npx wrangler deploy
 
 ## Editing content
 
-- `src/data.mjs`: business contacts, 22 route titles/descriptions, 14 service links and gallery entries.
+- `src/data.mjs`: business contacts, 23 route titles/descriptions, 15 service links and gallery entries.
 - `src/pages.mjs`: page-specific content and section order.
 - `src/components.mjs`: shared header, footer, cards, map and calculator markup.
 - `public/css/site.css`: approved colour family, curves, waves, responsive type and motion.

@@ -7,6 +7,7 @@ export const business = {
  ]
 };
 export const routes=[
+ {id:'painting',path:'/servis/mengecat',title:'Servis Mengecat & Repainting Sabah | Dulux, Nippon & Kalkulator',description:'Kerja mengecat dalaman dan luaran di Sabah menggunakan Dulux/ICI atau Nippon Paint. Kira anggaran mengikut jenama dan luas permukaan cat.'},
  {id:'home',path:'/',title:'Kontraktor Sabah | Design & Build, Renovasi & Interior Design',description:'Teraju Kinabalu (M) Sdn. Bhd.: Design & Build, interior design, full renovation dan kerja awam di seluruh Sabah. HQ Kota Kinabalu dan cawangan Semporna.'},
  {id:'services',path:'/servis',title:'Perkhidmatan Kontraktor & Renovasi Sabah',description:'Terokai servis bina rumah, interior design, renovasi penuh, kerja awam, hotel, lantai SPC, epoxy, siling dan aircond di Sabah.'},
  {id:'build',path:'/servis/design-build',title:'Kontraktor Bina Rumah Sabah | Design & Build & Anggaran',description:'Rancang pembinaan rumah, banglo dan premis di Sabah. Banding pakej Design & Build dan kira anggaran berdasarkan keluasan binaan.'},
@@ -37,6 +38,7 @@ export const mainServices=[
  {name:'Kejuruteraan Awam',icon:'excavator',image:'paver',path:'/servis/kejuruteraan-awam',description:'Pavement, saliran dan kerja awam berkaitan.'}
 ];
 export const allServices=[...mainServices,
+ {name:'Mengecat & Repainting',icon:'roller',image:'hero-painting-v2',path:'/servis/mengecat',description:'Cat dalaman dan luaran dengan pilihan Dulux/ICI atau Nippon Paint, lengkap dengan kalkulator luas permukaan.'},
  {name:'Renovasi Kedai & Restoran',icon:'office',image:'hero-restaurant',path:'/servis/renovasi-kedai-restoran',description:'Interior design dan renovasi kedai, kafe, restoran nasi ayam serta seafood, lengkap dengan kalkulator anggaran.'},
  {name:'Food Court & Kios',icon:'blueprint',image:'hero-foodcourt',path:'/servis/food-court-kios',description:'Design & Build food court 12 gerai, dengan kos pembinaan dan simulasi sewaan bulanan yang berasingan.'},
  {name:'Renovasi Hotel',icon:'bed',image:'hotel-lobby',path:'/servis/renovasi-hotel',description:'Bilik tetamu, bilik air, lobi dan koridor, dengan pelaksanaan mengikut operasi hotel.'},
@@ -72,7 +74,7 @@ export const gallery=[
  {title:'Koridor Hotel',image:'hotel-corridor',category:'Hotel',path:'/servis/renovasi-hotel'},
  {title:'Suite Hotel',image:'hotel-suite',category:'Hotel',path:'/servis/renovasi-hotel'},
  {title:'Concrete Pavement',image:'concrete-sharp',category:'Kerja Awam',path:'/servis/kejuruteraan-awam'},
- {title:'Premix Asphalt',image:'premix-sharp',category:'Kerja Awam',path:'/servis/kejuruteraan-awam'},
+ {title:'Premix Asphalt',image:'premix-sharp-v2',category:'Kerja Awam',path:'/servis/kejuruteraan-awam'},
  {title:'Premix & Crusher Run',image:'crusher-sharp',category:'Kerja Awam',path:'/servis/kejuruteraan-awam'}
 ];
 export const districts=['Kota Kinabalu','Semporna','Penampang','Putatan','Tuaran','Papar','Kota Belud','Ranau','Kundasang','Sandakan','Tawau','Lahad Datu','Keningau','Beaufort','Kudat','Kota Marudu','Tenom','Sipitang','Daerah lain di Sabah'];

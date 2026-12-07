@@ -1,0 +1,39 @@
+{
+  "tool": "Built-in ImageGen",
+  "originalPrompts": [
+    "Use case: photorealistic-natural. Asset type: sharp premium Malaysian construction-company website hero photograph, landscape 1536x1024. A professional Malaysian painter in navy and gold workwear with a small gold roof emblem on chest, seen in three-quarter front profile, repainting a modern white and warm-grey two-storey tropical bungalow exterior with a roller on extension pole, standing securely on ground. Fresh even exterior coating, architectural glass, subtle palms, immaculate protective drop cloths. Warm natural late-afternoon light, realistic plaster texture and precise architectural detail, rich navy/gold/ivory harmony. Frame painter and beautiful facade to suit a right-side website hero crop. No advertising text, no watermarks, no company-name lettering, no paint product packaging or invented brand logos. One coherent photograph, no collage.",
+    "Use case: photorealistic-natural. Asset type: landscape 1536x1024 sharp premium website service photograph. Interior repainting in a beautiful Malaysian modern home, a professional Malaysian painter in navy work shirt with gold piping and gloves, applying smooth warm ivory paint to a living-room wall with a roller. Furnishings carefully covered with clean drop cloths, skirting taped neatly, daylight from large tropical garden-facing windows, warm oak flooring protected. A tidy paint tray, neutral unlabelled bucket. Composition emphasizes the wall surface and workmanship, balanced realistic room proportions, natural texture and soft light. Calm refined navy/gold/ivory aesthetic. No lettering, no invented product labels, no watermarks, no collage, no text overlays."
+  ],
+  "assets": [
+    {
+      "name": "hero-painting-v2",
+      "source": "C:/Users/user/.codex/generated_images/01a24706-177b-7092-a9ce-2847eda2e18a/exec-e9ac4e06-7d31-4157-a85c-ddee35758981.png",
+      "prompt": "Precise localized branding edit. Image1 is the target photograph, image2 is the exact gold roof-and-four-window brand mark, image3 is the approved uniform branding reference. Replace the partial chest roof mark with a clearly visible embroidered company patch on the painter's chest. Match image2 roof silhouette and four window panes. Include exact text in two lines: \"TERAJU KINABALU\" and \"(M) SDN. BHD.\" Use gold roof and crisp white company lettering on navy fabric, realistically follow cloth folds and perspective. Do not use ENTERPRISE. Preserve every other detail: worker identity, pose, hands, tools, building/room, colors, lighting, crop and framing. Landscape 1536x1024 sharp high quality. No other changes.",
+      "output": "public/assets/hero-painting-v2.webp"
+    },
+    {
+      "name": "painting-interior-v2",
+      "source": "C:/Users/user/.codex/generated_images/01a24706-177b-7092-a9ce-2847eda2e18a/exec-a2e47de6-b9ba-4bbc-afe1-4dd6848dd386.png",
+      "prompt": "Precise localized branding edit. Image1 is the target photograph, image2 is the exact gold roof-and-four-window brand mark, image3 is the approved uniform branding reference. Place a large legible embroidered company logo centered on the upper back of the painter's navy shirt. Match image2 roof silhouette and four window panes. Include exact text in two lines: \"TERAJU KINABALU\" and \"(M) SDN. BHD.\" Use gold roof and crisp white company lettering on navy fabric, realistically follow cloth folds and perspective. Do not use ENTERPRISE. Preserve every other detail: worker identity, pose, hands, tools, building/room, colors, lighting, crop and framing. Landscape 1536x1024 sharp high quality. No other changes.",
+      "output": "public/assets/painting-interior-v2.webp"
+    },
+    {
+      "name": "hero-plumbing-v2",
+      "source": "C:/Users/user/.codex/generated_images/01a24706-177b-7092-a9ce-2847eda2e18a/exec-58519d35-e92e-45fe-af77-0fb3379594d5.png",
+      "prompt": "Precise localized uniform edit. Image1 target photo. Image2 exact gold roof with four square windows logo. Image3 approved company uniform reference. Replace the technician's small chest logo with a larger clear patch, legible at this camera distance. Match gold roof silhouette including four square window panes; exact two-line lettering \"TERAJU KINABALU\" and \"(M) SDN. BHD.\" in white below roof on navy patch. Realistic cloth, stitching and perspective. Never use Enterprise. Preserve original scene, faces, body positions, building, tools, pipework/paving, vehicles, lighting and composition. Only change uniform markings. 1536x1024 high quality.",
+      "output": "public/assets/hero-plumbing-v2.webp"
+    },
+    {
+      "name": "hero-civil-v2",
+      "source": "C:/Users/user/.codex/generated_images/01a24706-177b-7092-a9ce-2847eda2e18a/exec-ad6b6491-6c86-4938-b46b-d486e73b5e1b.png",
+      "prompt": "Precise localized uniform edit. Image1 target photo. Image2 exact gold roof with four square windows logo. Image3 approved company uniform reference. Add branding to ALL FOUR workers: both kneeling pavers, standing sweeper and roller driver. Put navy patches on visible sleeves or chest/back of their safety vests; maintain reflective strips. Foreground worker should have a prominent navy-and-gold branded upper sleeve patch; background workers' patches naturally scale with distance. Match gold roof silhouette including four square window panes; exact two-line lettering \"TERAJU KINABALU\" and \"(M) SDN. BHD.\" in white below roof on navy patch. Realistic cloth, stitching and perspective. Never use Enterprise. Preserve original scene, faces, body positions, building, tools, pipework/paving, vehicles, lighting and composition. Only change uniform markings. 1536x1024 high quality.",
+      "output": "public/assets/hero-civil-v2.webp"
+    },
+    {
+      "name": "premix-sharp-v2",
+      "source": "C:/Users/user/.codex/generated_images/01a24706-177b-7092-a9ce-2847eda2e18a/exec-c8dd2c85-9c3b-42ad-bbb8-df14c2a211b4.png",
+      "prompt": "Precise localized uniform branding edit. Image1 target road-roller photo, image2 exact gold roof/four square windows brand mark, image3 approved uniform. Add a clearly visible navy embroidered company patch to the roller operator upper sleeve and visible chest area of safety vest, preserving reflective strips. Exact gold roof with four square window panes, white text \"TERAJU KINABALU\" and \"(M) SDN. BHD.\" underneath, scaled naturally with distance. No Enterprise. Keep worker identity, orange vest, roller machine, asphalt texture, palms, building, composition, sharpness and all lighting unchanged. Only add branding. 1536x1024.",
+      "output": "public/assets/premix-sharp-v2.webp"
+    }
+  ]
+}

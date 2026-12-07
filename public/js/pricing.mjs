@@ -24,6 +24,16 @@ const unitAliases = {
 const smallJob = { minimumCharge: 650 };
 
 export const catalog = {
+  painting: {
+    id: 'painting', label: 'Mengecat & Repainting',
+    notes: ['Keluasan ialah permukaan yang dicat, bukan keluasan lantai.', 'Harga tertakluk kepada pemeriksaan tapak, keadaan permukaan, ketinggian bangunan dan keluasan kerja.', 'Pembaikan besar, skim coat dan perancah khas dikira berasingan.', 'Siri produk, warna, bilangan lapisan dan skop persediaan permukaan disahkan dalam sebut harga.'],
+    variants: [
+      { id: 'dulux-interior', label: 'Dulux / ICI — Dalaman', low: 4, high: 4, kind: 'fixed', unit: 'sqft' },
+      { id: 'dulux-exterior', label: 'Dulux / ICI — Luaran', low: 5.2, high: 5.2, kind: 'fixed', unit: 'sqft' },
+      { id: 'nippon-interior', label: 'Nippon Paint — Dalaman', low: 3.5, high: 3.5, kind: 'fixed', unit: 'sqft' },
+      { id: 'nippon-exterior', label: 'Nippon Paint — Luaran', low: 4.7, high: 4.7, kind: 'fixed', unit: 'sqft' },
+    ],
+  },
   build: {
     id: 'build',
     label: 'Design & Build',

@@ -70,7 +70,7 @@ export function foodCourtCalculator() {
       <label class="field">Sewa setiap gerai (RM/bulan)<input name="rentPerStall" type="number" min="0" step="0.01" inputmode="decimal" value="${rentPerStall}" aria-describedby="commercial-food-error" required></label>
       <label class="field">Bilangan gerai disewa<input name="occupiedStalls" type="number" min="0" max="${capacity}" step="1" inputmode="numeric" value="${capacity}" aria-describedby="commercial-food-error" required></label>
       <p class="help-note">Kapasiti keseluruhan ${capacity} gerai. Ubah kadar sewa bulanan dan bilangan gerai disewa untuk membandingkan senario.</p>
-      ${contactFields()}
+      ${contactFields(true)}
       ${estimateAction('commercial-food-error')}
     </div>
     <div class="calculator-result" aria-live="polite" aria-atomic="true">
