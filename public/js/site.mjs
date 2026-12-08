@@ -5,7 +5,7 @@ const $=(selector,root=document)=>root.querySelector(selector);
 const $$=(selector,root=document)=>[...root.querySelectorAll(selector)];
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const scrollToNode=node=>node?.scrollIntoView({behavior:reduced.matches?'instant':'smooth',block:'start'});
-const serviceNames={painting:'Mengecat & Repainting',restaurant:'Renovasi Kedai & Restoran',foodcourt:'Food Court & Kios',build:'Design & Build',interior:'Interior Design',renovation:'Full Renovation',pavement:'Kejuruteraan Awam',civil:'Kejuruteraan Awam',hotel:'Renovasi Hotel',floor:'Lantai SPC & Epoxy',partition:'Partition',ceiling:'Siling',aircond:'Aircond',cabinets:'Kabinet & Wardrobe',kabinet:'Kabinet & Wardrobe',plumbing:'Paip, Pam & Tangki','paip-pam':'Paip, Pam & Tangki',tinted:'Tinted'};
+const serviceNames={tiles:'Tiles, Marble & Granite',painting:'Mengecat & Repainting',restaurant:'Renovasi Kedai & Restoran',foodcourt:'Food Court & Kios',build:'Design & Build',interior:'Interior Design',renovation:'Full Renovation',pavement:'Kejuruteraan Awam',civil:'Kejuruteraan Awam',hotel:'Renovasi Hotel',floor:'Lantai SPC & Epoxy',partition:'Partition',ceiling:'Siling',aircond:'Aircond',cabinets:'Kabinet & Wardrobe',kabinet:'Kabinet & Wardrobe',plumbing:'Paip, Pam & Tangki','paip-pam':'Paip, Pam & Tangki',tinted:'Tinted'};
 const contacts={kk:'60168641233',semporna:'60138525688'};
 const branchForLocation=location=>location==='Semporna'?'semporna':'kk';
 const branchNames={kk:'Kota Kinabalu',semporna:'Semporna'};
@@ -178,7 +178,7 @@ function setUnitOptions(v){
   select.replaceChildren(...choices.map(id=>new Option(units[id].label,id)));
   select.value=choices.includes(previous)?previous:v.unit;
  }
- if(calculator.dataset.calculator==='ceiling')$('[data-quantity-label]',calculator).textContent=v.unit==='ft'?'Panjang':'Keluasan';
+ if(['ceiling','tiles'].includes(calculator.dataset.calculator))$('[data-quantity-label]',calculator).textContent=v.unit==='ft'?'Panjang':'Keluasan';
 }
 
 function updateFloorPreview(variant) {

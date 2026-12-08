@@ -1,3 +1,4 @@
+import {additionalCatalog} from './additional-pricing.mjs';
 export const estimateNotice = 'Anggaran awal untuk perancangan projek.';
 export const quotationNotice = 'Sebut harga akhir selepas penilaian.';
 
@@ -24,6 +25,7 @@ const unitAliases = {
 const smallJob = { minimumCharge: 650 };
 
 export const catalog = {
+  ...additionalCatalog,
   painting: {
     id: 'painting', label: 'Mengecat & Repainting',
     notes: ['Keluasan ialah permukaan yang dicat, bukan keluasan lantai.', 'Harga tertakluk kepada pemeriksaan tapak, keadaan permukaan, ketinggian bangunan dan keluasan kerja.', 'Pembaikan besar, skim coat dan perancah khas dikira berasingan.', 'Siri produk, warna, bilangan lapisan dan skop persediaan permukaan disahkan dalam sebut harga.'],

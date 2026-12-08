@@ -17,6 +17,7 @@ const businessId = `${site.origin}/#organization`;
 const websiteId = `${site.origin}/#website`;
 const sabah = { '@type': 'AdministrativeArea', name: 'Sabah' };
 const serviceByRoute = {
+  tiles: 'Pemasangan Tiles, Marble, Granite & Skirting',
   painting: 'Mengecat & Repainting Dalaman dan Luaran',
   restaurant: 'Interior Design & Renovasi Kedai Restoran',
   foodcourt: 'Design & Build Food Court & Kios',
@@ -34,6 +35,7 @@ const serviceByRoute = {
   aircond: 'Servis Aircond',
 };
 const pagePresentation = {
+  tiles: ['Tiles, Marble & Granite', 'hero-tiles'],
   painting: ['Mengecat & Repainting', 'hero-painting-v2'],
   restaurant: ['Renovasi Kedai & Restoran', 'hero-restaurant'],
   foodcourt: ['Food Court & Kios', 'hero-foodcourt'],
@@ -90,8 +92,9 @@ function structuredData(route) {
     '@type': 'Organization',
     '@id': businessId,
     name: business.name,
+    identifier: { '@type': 'PropertyValue', propertyID: 'Company Registration No', value: business.registrationNumber },
     url: absolute('/'),
-    logo: absolute('/assets/brand-mark.webp'),
+    logo: absolute('/assets/brand-puncak-emblem.webp'),
     areaServed: sabah,
     location: business.branches.map((branch) => ({ '@id': `${absolute('/hubungi')}#${branch.id}` })),
   };
@@ -162,7 +165,7 @@ function document(page, head, content, revision) {
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#061d49">
-  <link rel="icon" href="/assets/brand-mark.webp" type="image/webp">
+  <link rel="icon" href="/assets/brand-puncak-emblem.webp" type="image/webp">
   <link rel="stylesheet" href="/css/site-${revision}.css">
   <script type="module" src="/js/site-${revision}.mjs"></script>
   ${head}

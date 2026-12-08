@@ -1,0 +1,48 @@
+{
+  "mode": "Built-in ImageGen",
+  "selectedLogo": "puncak-kinabalu",
+  "emblem": {"source":"exec-71102e44-a8c1-467f-9290-b07ca0333aba.png","prompt":"Use case: background-extraction. Edit the supplied company logo. Extract ONLY the gold mountain-and-roof emblem with its four white window squares on the left. Remove all words and letters. Preserve the emblem design exactly, including its asymmetric rocky peaks, gold colors and roofline, do not redesign it. Center the complete emblem with generous transparent margins in a square image. Genuinely transparent background. Crisp clean edges. No text, no extra decoration. This is the favicon and small brand emblem matching the approved logo."},
+  "generated": "2026-12-08",
+  "photos": [
+    {
+      "name": "hero-tiles",
+      "source": "exec-45cb0791-3730-4130-bcea-df1a2e19a198.png",
+      "prompt": "Use case: photorealistic-natural. Premium Malaysian construction and interior website photograph, landscape 1536x1024, photorealistic, crisp fine material texture, restrained warm gold/ivory lighting, physically realistic straight architecture, no text no logo no watermark no collage. Wide elegant tropical contemporary living room with enormous ivory porcelain floor tiles, very fine grout joints prominent in lower half, beautiful beige sectional sofa on left, warm walnut panel wall and tall tropical garden-facing glazing on right, sunlight, no rug obscuring floor, luxurious but believable. Wide architectural photograph at waist level. Clearly distinguish rectangular tile edges."
+    },
+    {
+      "name": "tile-ceramic",
+      "source": "exec-83a6582e-9235-464b-b351-5ff522e7f6e5.png",
+      "prompt": "Use case: photorealistic-natural. Premium Malaysian construction and interior website photograph, landscape 1536x1024, photorealistic, crisp fine material texture, restrained warm gold/ivory lighting, physically realistic straight architecture, no text no logo no watermark no collage. Close low-angle view of a modern bright dining room's warm light beige ceramic tiled floor, moderately sized square tiles with precise thin grey grout, table and chairs softly visible in upper background, floor occupies seventy percent of frame, realistic matte ceramic surface and natural daylight."
+    },
+    {
+      "name": "tile-marble",
+      "source": "exec-aa209b31-6b87-433d-9c82-c9cfa047c74c.png",
+      "prompt": "Use case: photorealistic-natural. Premium Malaysian construction and interior website photograph, landscape 1536x1024, photorealistic, crisp fine material texture, restrained warm gold/ivory lighting, physically realistic straight architecture, no text no logo no watermark no collage. Close low-angle architectural material photograph of a refined foyer floor made of polished white marble slabs with natural restrained grey flowing veining, realistic fine seams and soft reflections, cream walls with oak door and small green plant in upper background, floor fills seventy percent of frame, no people."
+    },
+    {
+      "name": "tile-granite",
+      "source": "exec-e2a09d47-460a-4032-b6bc-2bbaeaf90266.png",
+      "prompt": "Use case: photorealistic-natural. Premium Malaysian construction and interior website photograph, landscape 1536x1024, photorealistic, crisp fine material texture, restrained warm gold/ivory lighting, physically realistic straight architecture, no text no logo no watermark no collage. Low-angle premium architectural photograph of a polished charcoal black granite floor with tiny natural silver crystalline speckling and subtle slab seams, elegant modern warm cream commercial lobby beyond, restrained brass and walnut accents at upper edge, clear believable granite texture, floor fills seventy percent, no people."
+    }
+  ],
+  "logos": [
+    {
+      "name": "puncak-kinabalu",
+      "title": "Puncak Kinabalu",
+      "source": "exec-73bfe9e8-310c-4736-b90e-bfbfbb8f32b4.png",
+      "prompt": "Use case: logo-brand. Create ONE polished horizontal website header logo lockup, landscape 1536x1024 with generous transparent margins, genuinely transparent background. Gold emblem left, exact company name on right in TWO aligned lines: 'TERAJU KINABALU' then '(M) SDN. BHD.' White lettering designed for a deep navy header, precise beautiful typography, crisp sharp clean edges. Company is a premium Sabah Malaysian construction, interior design and renovation firm. Gold #E5B83D with subtle warm highlights, white wordmark. Balanced compact horizontal proportions, emblem same total height as two-line name. No poster, no mockup, no extra text, no registration number, no slogan, no watermark. Brand name must be correctly spelled. Emblem: distinctive stylized Mount Kinabalu twin rocky peaks merging subtly into a roofline, small square window negative space beneath. Elegant confident architectural geometry. Wordmark refined bold high-contrast serif, smaller spaced second line. Clean flat premium identity, minimal decoration."
+    },
+    {
+      "name": "monogram-tk",
+      "title": "Monogram TK",
+      "source": "exec-8d66a1ee-285a-4332-8b26-603037491d76.png",
+      "prompt": "Use case: logo-brand. Create ONE polished horizontal website header logo lockup, landscape 1536x1024 with generous transparent margins, genuinely transparent background. Gold emblem left, exact company name on right in TWO aligned lines: 'TERAJU KINABALU' then '(M) SDN. BHD.' White lettering designed for a deep navy header, precise beautiful typography, crisp sharp clean edges. Company is a premium Sabah Malaysian construction, interior design and renovation firm. Gold #E5B83D with subtle warm highlights, white wordmark. Balanced compact horizontal proportions, emblem same total height as two-line name. No poster, no mockup, no extra text, no registration number, no slogan, no watermark. Brand name must be correctly spelled. Emblem: custom interlocking geometric TK monogram forming vertical architectural columns inside an open square, clever negative space and strong readable silhouette. No mountain or house symbol. Wordmark modern bold sans serif, slightly tracked second line. Contemporary timeless corporate identity, entirely flat design."
+    },
+    {
+      "name": "bumbung-moden",
+      "title": "Bumbung Moden",
+      "source": "exec-bd91edb1-47eb-4ce6-a3b5-74e759674aef.png",
+      "prompt": "Use case: logo-brand. Create ONE polished horizontal website header logo lockup, landscape 1536x1024 with generous transparent margins, genuinely transparent background. Gold emblem left, exact company name on right in TWO aligned lines: 'TERAJU KINABALU' then '(M) SDN. BHD.' White lettering designed for a deep navy header, precise beautiful typography, crisp sharp clean edges. Company is a premium Sabah Malaysian construction, interior design and renovation firm. Gold #E5B83D with subtle warm highlights, white wordmark. Balanced compact horizontal proportions, emblem same total height as two-line name. No poster, no mockup, no extra text, no registration number, no slogan, no watermark. Brand name must be correctly spelled. Emblem: graceful abstract double roofline combined with four window squares, asymmetric architectural strokes, contemporary recognizable roof mark with distinctive upward sweep. Wordmark elegant sturdy medium-contrast serif, smaller spaced second line between very short fine gold rules. Restrained flat shapes, no 3D bevels or oversized decoration."
+    }
+  ]
+}

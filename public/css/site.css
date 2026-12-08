@@ -1095,3 +1095,13 @@ img.is-loading {background-image:linear-gradient(105deg,#e7ddcc 22%,#f9f1e2 43%,
   .coverage-mini:has(>.button)>.map-art {grid-column:1;grid-row:2}
   .coverage-mini:has(>.button)>.button {grid-column:1;grid-row:3}
 }
+
+.company-registration{color:#fff;margin:.35rem 0 0;font-size:.9em;line-height:1.5}
+.brand-lockup{width:clamp(15rem,34vw,48rem);height:auto;display:block}
+.site-footer .brand-lockup{width:clamp(14rem,31vw,39rem)}
+@media(min-width:651px){.footer-main .footer-contact{display:grid;grid-template-columns:1.15em auto;column-gap:.35em;row-gap:.15em}.footer-main .footer-contact>span{white-space:nowrap}.footer-main .footer-contact>strong{grid-column:2}}
+@media(max-width:874px){.site-header .brand-lockup{width:min(72vw,25rem)}}
+@media(max-width:650px){.site-footer .brand-lockup{width:min(85vw,25rem)}}
+.material-rate{display:flex;align-items:center;justify-content:space-between;gap:.7rem;width:100%;padding:.65rem .8rem;margin-top:.6rem;border:1px solid var(--gold,#e5b83d);border-radius:8px;background:#f9df94;color:#061d49;text-align:left;min-height:48px;cursor:pointer}
+.material-rate strong{white-space:nowrap}.material-rate.selected{background:#061d49;color:#fff}.tile-skirting{display:grid;grid-template-columns:1.3fr 1fr;align-items:center;gap:1.5rem;padding:1.1rem;margin-top:1.2rem;background:#f6e7c4;border-radius:14px}.tile-materials .card-body{padding:1rem}.tile-materials h3{font-size:clamp(1.35rem,2vw,2.4rem)}
+@media(max-width:700px){.tile-skirting{grid-template-columns:1fr}.material-rate{flex-wrap:wrap}}

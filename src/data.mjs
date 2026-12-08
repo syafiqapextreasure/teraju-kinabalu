@@ -1,4 +1,5 @@
 export const business = {
+ registrationNumber:'381365-U',
  name:'Teraju Kinabalu (M) Sdn. Bhd.', tag:'Design & Build · Interior Design · Full Renovation · Kejuruteraan Awam',
  site:process.env.SITE_URL || 'https://teraju-kinabalu.mail-82f.workers.dev',
  branches:[
@@ -7,6 +8,7 @@ export const business = {
  ]
 };
 export const routes=[
+ {id:'tiles',path:'/servis/tiles-marble-granite',title:'Pemasangan Tiles, Marble & Granite Sabah | Kalkulator Upah',description:'Pemasangan lantai tiles, marble, granite dan skirting di seluruh Sabah. Banding julat upah dan kira anggaran mengikut keluasan atau panjang.'},
  {id:'painting',path:'/servis/mengecat',title:'Servis Mengecat & Repainting Sabah | Dulux, Nippon & Kalkulator',description:'Kerja mengecat dalaman dan luaran di Sabah menggunakan Dulux/ICI atau Nippon Paint. Kira anggaran mengikut jenama dan luas permukaan cat.'},
  {id:'home',path:'/',title:'Kontraktor Sabah | Design & Build, Renovasi & Interior Design',description:'Teraju Kinabalu (M) Sdn. Bhd.: Design & Build, interior design, full renovation dan kerja awam di seluruh Sabah. HQ Kota Kinabalu dan cawangan Semporna.'},
  {id:'services',path:'/servis',title:'Perkhidmatan Kontraktor & Renovasi Sabah',description:'Terokai servis bina rumah, interior design, renovasi penuh, kerja awam, hotel, lantai SPC, epoxy, siling dan aircond di Sabah.'},
@@ -26,7 +28,7 @@ export const routes=[
  {id:'floor',path:'/servis/lantai',title:'SPC Flooring & Lantai Epoxy Sabah | Pilihan & Kalkulator',description:'Pilih lantai SPC 4.5mm + 1mm foam atau epoxy asas, anti-slip, UV dan flake. Semak aksesori, minimum tempahan dan anggaran pemasangan.'},
  {id:'ceiling',path:'/servis/siling',title:'Plaster & PVC Ceiling Sabah | Kalkulator Siling',description:'Banding plaster ceiling, L-box dan lima jenis PVC ceiling. Kira anggaran siling mengikut keluasan atau kaki panjang.'},
  {id:'partition',path:'/servis/partition',title:'Partition Gypsum & Cement Board Sabah | Kalkulator',description:'Pilih partition gypsum, tahan lembap, akustik rockwool atau cement board. Kira anggaran bekal dan pasang di Sabah.'},
- {id:'plumbing',path:'/servis/paip-pam-tangki',title:'Servis Paip, Pam Air & Tangki Sabah',description:'Pemasangan dan pembaikan sistem paip, pam domestik dan industri serta tangki stainless steel di Sabah.'},
+ {id:'plumbing',path:'/servis/paip-pam-tangki',title:'Servis Paip, Pam Air & Tangki Sabah | Kalkulator Upah',description:'Semak anggaran upah pembaikan paip, pemasangan pam dan tangki air di Sabah. Kalkulator kerja domestik; bahan dan peralatan dikira berasingan.'},
  {id:'cabinets',path:'/servis/kabinet-wardrobe',title:'Kabinet Dapur & Wardrobe Tempahan Sabah',description:'Reka bentuk kabinet dapur, wardrobe dan perabot tempahan mengikut ukuran ruang. Konsultasi, bahan, kemasan dan pemasangan.'},
  {id:'tinted',path:'/servis/tinted',title:'Tinted Rumah & Pejabat Sabah | Sebut Harga',description:'Pemasangan filem tinted untuk rumah, banglo, kondominium dan pejabat. Bincang privasi, silau dan keperluan ruang anda.'},
  {id:'aircond',path:'/servis/aircond',title:'Servis & Pemasangan Aircond Sabah | Anggaran Harga',description:'Anggaran servis aircond, chemical wash, pemasangan 1.0HP dan 1.5HP serta buka dan pasang semula di Sabah.'}
@@ -37,12 +39,14 @@ export const mainServices=[
  {name:'Full Renovation',icon:'tools',image:'kitchen',path:'/servis/full-renovation',description:'Renovasi lengkap untuk menaik taraf ruang kediaman atau premis anda.'},
  {name:'Kejuruteraan Awam',icon:'excavator',image:'paver',path:'/servis/kejuruteraan-awam',description:'Pavement, saliran dan kerja awam berkaitan.'}
 ];
-export const allServices=[...mainServices,
+export const allServices=[
+ ...mainServices,
  {name:'Mengecat & Repainting',icon:'roller',image:'hero-painting-v2',path:'/servis/mengecat',description:'Cat dalaman dan luaran dengan pilihan Dulux/ICI atau Nippon Paint, lengkap dengan kalkulator luas permukaan.'},
  {name:'Renovasi Kedai & Restoran',icon:'office',image:'hero-restaurant',path:'/servis/renovasi-kedai-restoran',description:'Interior design dan renovasi kedai, kafe, restoran nasi ayam serta seafood, lengkap dengan kalkulator anggaran.'},
  {name:'Food Court & Kios',icon:'blueprint',image:'hero-foodcourt',path:'/servis/food-court-kios',description:'Design & Build food court 12 gerai, dengan kos pembinaan dan simulasi sewaan bulanan yang berasingan.'},
  {name:'Renovasi Hotel',icon:'bed',image:'hotel-lobby',path:'/servis/renovasi-hotel',description:'Bilik tetamu, bilik air, lobi dan koridor, dengan pelaksanaan mengikut operasi hotel.'},
  {name:'Lantai SPC & Epoxy',icon:'floor',image:'hero-floor',path:'/servis/lantai',description:'Pilih tona SPC atau kemasan epoxy, lihat padanan ruang dan kira anggaran pemasangan.'},
+ {name:'Tiles, Marble & Granite',icon:'floor',image:'tile-ceramic',path:'/servis/tiles-marble-granite',description:'Pemasangan tiles biasa, tiles saiz besar, marble, granite dan skirting dengan kalkulator upah.'},
  {name:'Partition',icon:'layers',image:'hero-ceiling',path:'/servis/partition',description:'Gypsum, tahan lembap, rockwool dan cement board untuk pembahagian ruang yang praktikal.'},
  {name:'Siling',icon:'ceiling',image:'plaster-room',path:'/servis/siling',description:'Plaster, L-box dan PVC ceiling dalam pelbagai rekaan, lengkap dengan kalkulator kos.'},
  {name:'Paip, Pam & Tangki',icon:'pump',image:'pump',path:'/servis/paip-pam-tangki',description:'Pemasangan, penyelenggaraan dan pembaikan paip, pam air serta tangki untuk rumah dan premis.'},

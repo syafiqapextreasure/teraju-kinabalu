@@ -1,6 +1,6 @@
 # Teraju Kinabalu (M) Sdn. Bhd.
 
-Responsive Bahasa Melayu website with 23 prerendered pages and 15 independently presented services across Sabah. All pages follow the approved navy, gold and ivory design family. The deployment target is **Cloudflare Workers Static Assets**.
+Responsive Bahasa Melayu website with 24 prerendered pages and 16 independently presented services across Sabah. All pages follow the approved navy, gold and ivory design family. The deployment target is **Cloudflare Workers Static Assets**.
 
 ## Run locally
 
@@ -40,7 +40,7 @@ npx wrangler deploy
 
 ## Editing content
 
-- `src/data.mjs`: business contacts, 23 route titles/descriptions, 15 service links and gallery entries.
+- `src/data.mjs`: business contacts, 24 route titles/descriptions, 16 service links and gallery entries.
 - `src/pages.mjs`: page-specific content and section order.
 - `src/components.mjs`: shared header, footer, cards, map and calculator markup.
 - `public/css/site.css`: approved colour family, curves, waves, responsive type and motion.
@@ -53,7 +53,9 @@ npx wrangler deploy
 Restaurant rates: RM280/kps for Hainanese chicken rice and RM350/kps for luxury seafood. Other shop/restaurant scopes require a quotation. Food-court construction is RM1,200,000 for 12 stalls; proposed rent is RM3,000/stall/month, giving RM36,000/month gross at full occupancy. Construction and rental are separate.
 
 
-Eight calculators cover restaurant renovation, food-court monthly rental, construction, pavement, SPC/epoxy flooring, partition, ceiling and aircond. Rates retain the owner's supplied amounts and are presented as indicative estimates; the final quotation follows site and scope assessment. SPC has a 300 kps minimum; epoxy and specified partition/plaster options have an indicative RM650 minimum charge. L-Box uses linear measurement. The PVC minimum is confirmed by quotation. Aircond installation prices cover labour only.
+Eleven calculators cover restaurant renovation, food-court monthly rental, construction, pavement, SPC/epoxy flooring, tiles/stone, partition, ceiling, painting, plumbing and aircond. Rates retain the owner's supplied amounts and are presented as indicative estimates; the final quotation follows site and scope assessment. SPC has a 300 kps minimum; epoxy and specified partition/plaster options have an indicative RM650 minimum charge. L-Box and tile skirting use linear measurement. The PVC minimum is confirmed by quotation. Aircond, tiles/stone and plumbing installation prices cover labour only.
+
+The owner selected the first flooring poster's five rates. See [materials, plumbing and selected logo](docs/material-services.md) for price scope and asset details. The footer and company schema include the supplied Company Registration No: 381365-U.
 
 Customers can switch between SPC and epoxy tabs, then preview four SPC tones or four epoxy finishes in the same room. Inactive product content is hidden. Stock and specifications are confirmed during quotation. The calculator carries its selected variant, quantity, units, rate and assumptions into an enquiry.
 

@@ -1,13 +1,13 @@
 # Website specification — December 2026 revision
 
-Teraju Kinabalu (M) Sdn. Bhd. provides Design & Build, Interior Design, Full Renovation, civil engineering, hotel renovation, flooring, partition, ceiling, plumbing/pumps/tanks, cabinets/wardrobes, aircond and window tinting throughout Sabah. The owner states the company is registered with CIDB Malaysia and PUKONSA and has Bumiputera status. The site does not add registration numbers, grades, customer statistics or completed-project claims.
+Teraju Kinabalu (M) Sdn. Bhd. provides Design & Build, Interior Design, Full Renovation, civil engineering, hotel renovation, flooring, partition, ceiling, plumbing/pumps/tanks, cabinets/wardrobes, aircond and window tinting throughout Sabah. Company Registration No: 381365-U is supplied by the owner and displayed in the footer and organization schema. The owner states the company is registered with CIDB Malaysia and PUKONSA and has Bumiputera status. No contractor grades, customer statistics or completed-project claims are invented.
 
 ## Sitemap
 
 | Page | Clean route | Main interaction |
 | --- | --- | --- |
-| Utama | `/` | Fifteen photographic service cards, coverage map, enquiry CTA |
-| Semua Servis | `/servis` | Fifteen service cards with hover/touch detail flip |
+| Utama | `/` | Sixteen photographic service cards, coverage map, enquiry CTA |
+| Semua Servis | `/servis` | Sixteen service cards with hover/touch detail flip |
 | Design & Build | `/servis/design-build` | Construction package calculator |
 | Interior Design | `/servis/interior-design` | Space planning, finishes, cabinetry scope |
 | Full Renovation | `/servis/full-renovation` | Scope, process, gallery and FAQ |
@@ -17,9 +17,10 @@ Teraju Kinabalu (M) Sdn. Bhd. provides Design & Build, Interior Design, Full Ren
 | Kedai & Restoran | `/servis/renovasi-kedai-restoran` | Shop, restaurant and cafe interiors; Hainanese/seafood calculator |
 | Food Court & Kios | `/servis/food-court-kios` | Fixed 12-stall construction baseline and monthly rental scenarios |
 | Lantai SPC & Epoxy | `/servis/lantai` | Exclusive tabs, eight room previews, floor calculator |
+| Tiles, Marble & Granite | `/servis/tiles-marble-granite` | Five labour rates, area/length calculator and material images |
 | Partition | `/servis/partition` | Four partition materials and independent calculator |
 | Siling | `/servis/siling` | PVC, plaster and L-box calculator |
-| Paip, Pam & Tangki | `/servis/paip-pam-tangki` | Plumbing, pumps, tanks and quotation |
+| Paip, Pam & Tangki | `/servis/paip-pam-tangki` | Seven domestic labour rates and quantity calculator |
 | Kabinet & Wardrobe | `/servis/kabinet-wardrobe` | Custom cabinet/wardrobe scope and quotation |
 | Aircond | `/servis/aircond` | Service/installation calculator |
 | Tinted | `/servis/tinted` | Property types, film selection and quotation |
@@ -36,13 +37,16 @@ Teraju Kinabalu (M) Sdn. Bhd. provides Design & Build, Interior Design, Full Ren
 
 Navy #061D49, gold #E5B83D, ivory #FBF7EE and champagne accents; shared logo, navigation, quote button, footer, decorative curves, gold rules and navy contour backgrounds. Self-hosted Libre Baskerville headings and Inter body text. Titles capitalize each word without changing existing acronyms. Body text grows with desktop width and remains readable on tablet and phone.
 
-The Servis menu contains the hub and all fifteen service pages. A separate disclosure button opens the dropdown on touch and keyboard; desktop hover also works. Escape dismisses it. Masonry cards contain a direct service link and a disclosure control, with hover/keyboard/touch detail states and reduced-motion support.
+The Servis menu contains the hub and all sixteen service pages. A separate disclosure button opens the dropdown on touch and keyboard; desktop hover also works. Escape dismisses it. Masonry cards contain a direct service link and a disclosure control, with hover/keyboard/touch detail states and reduced-motion support. The owner selected the ImageGen Puncak Kinabalu logo from three samples; the exact approved lockup appears in the header and footer.
 
 Photographs are not repeated within a page. New assets are lossless WebP with responsive hero variants. Image loading has skeleton, loaded and failure states; native images remain visible without JavaScript. The gallery remains inspiration rather than a claimed project record. Visible concept/source labels have been removed.
 
 ## Product and calculator behavior
 
-All amounts come from the owner's supplied business materials. Totals are indicative; a final quotation depends on dimensions, materials, site conditions, access and scope. No new prices are invented for plumbing, cabinetry, tinted or generic shop services.
+All amounts come from the owner's supplied business materials. Totals are indicative; a final quotation depends on dimensions, materials, site conditions, access and scope. No new prices are invented for cabinetry, tinted or generic shop services.
+
+- Tiles/stone: owner selected the first poster's labour-only ranges: standard tiles RM4.50–7/kps, large tiles RM6–9/kps, marble RM10–16/kps, granite RM10–18/kps; skirting RM5–8/linear foot. The conflicting second poster is not used. Area and length dimensions remain separate. Other materials request a quotation.
+- Plumbing: domestic labour-only ranges per basic job/unit: leak repair RM80–180, new pipe RM150–350, pump installation RM200–450, tank installation RM400–850, combined tank/pump RM550–1,000, float replacement RM120–250, site inspection RM50–80. Materials, equipment, electrical and extra work are excluded. Inspection is a separate selection. No per-metre pipe rate or official Sabah tariff is implied.
 
 - Restaurant renovation: Hainanese chicken rice RM280/kps (1,200 kps → RM336,000); luxury seafood RM350/kps (2,500 kps → RM875,000). Whole-project modern restaurant guidance starts at RM250,000, with scope assessed separately. Generic shop/restaurant choices request a quotation rather than inventing an area rate.
 - Painting: Dulux / ICI interior RM4.00/kps, exterior RM5.20/kps; Nippon Paint interior RM3.50/kps, exterior RM4.70/kps. Calculate paintable surface area, not floor area. Major repairs, skim coat and special scaffolding are assessed separately. See [painting service and worker image details](painting-service.md).

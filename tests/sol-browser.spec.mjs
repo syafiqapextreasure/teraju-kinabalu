@@ -52,7 +52,7 @@ test('all pages have crawlable links, distinct images, clean copy, and load with
   });
 
   const knownRoutes = new Set(routes.map((route) => route.path));
-  expect(knownRoutes.size).toBe(23);
+  expect(knownRoutes.size).toBe(24);
   for (const route of routes) {
     await expectPublishablePage(page, route);
     titles.add(await page.title());
